@@ -136,6 +136,27 @@
       margin-top: 8px;
     }
 
+    /* --- Kazanılan zaman --- */
+    #zamanSatiri {
+      margin-top: 12px; text-align: center; font-size: 12px; color: #aaa;
+    }
+    #zamanSatiri b { color: #4caf50; font-weight: 600; }
+
+    /* --- Tek seferlik destek notu --- */
+    #destekNotu {
+      margin-top: 12px; padding: 10px 12px; border-radius: 6px;
+      background: linear-gradient(135deg, #1d3550, #23303d); border: 1px solid #2f4b66;
+      font-size: 12.5px; line-height: 1.45;
+    }
+    #destekNotu[hidden] { display: none; }
+    #destekNotu .not-dugmeler { display: flex; gap: 6px; margin-top: 8px; }
+    #destekNotu .not-dugmeler button {
+      flex: 1; padding: 6px 4px; border-radius: 4px; cursor: pointer; font-size: 12px;
+      border: 1px solid #3ea6ff; background: #3ea6ff; color: #0f0f0f; font-weight: bold;
+    }
+    #destekNotu .not-dugmeler button.ikincil { background: transparent; color: #cfd6dd; border-color: #555; font-weight: normal; }
+    #destekNotu .not-dugmeler button[hidden] { display: none; }
+
     .alt-dugme {
       width: 100%; margin-top: 12px; padding: 8px;
       background-color: #121212; color: #f1f1f1;
@@ -173,6 +194,18 @@
       <span id="sesDegeri">%100</span>
     </div>
     <div id="panelMesaji">Video aranıyor…</div>
+  </div>
+
+  <div id="zamanSatiri"></div>
+
+  <div id="destekNotu" hidden>
+    🎉 Hızlandırarak <b id="destekNotuSure"></b> kazandın!<br>
+    <span id="destekNotuMetni">İşine yaradıysa geliştiriciye bir kahve ısmarlayabilirsin.</span>
+    <div class="not-dugmeler">
+      <button id="destekOlBtn">☕ Destek ol</button>
+      <button id="puanVerBtn" hidden>⭐ Puan ver</button>
+      <button id="notuKapatBtn" class="ikincil">Kapat</button>
+    </div>
   </div>
 
   <button class="alt-dugme" id="ayarlarBtn">⚙️ Ayarlar</button>

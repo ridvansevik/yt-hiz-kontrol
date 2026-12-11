@@ -46,6 +46,10 @@ YouTube'da, kurs sitelerinde ve video oynatan her sayfada hızı klavyeden yöne
 • Yeni videolar ve Shorts geçişleri otomatik olarak doğru hızla başlar
 • Site oynatıcıyı 1x'e geri alırsa hız yeniden uygulanır
 
+⏱️ KAZANDIĞIN ZAMAN
+• Hızlandırarak bu ay ve toplamda ne kadar zaman kazandığını gör
+• Aylık döküm Ayarlar sayfasında; sayaç yalnızca senin tarayıcında tutulur
+
 🎛️ KULLANIŞLI POPUP
 • Anlık hız, hazır hız düğmeleri (0.75x–3x), kaydırıcı ve ses yükseltme
 • Eklenti simgesinin üzerinde o sekmenin hızı

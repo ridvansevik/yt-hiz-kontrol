@@ -173,6 +173,68 @@ chrome.storage.onChanged.addListener((degisiklikler, alan) => {
   siteSatirlariniGoster();
 });
 
+// ================= KAZANILAN ZAMAN VE DESTEK NOTU =================
+let zamanIstatistigi = { ...BOS_ZAMAN_ISTATISTIGI };
+
+// Mağazadan kurulan eklentinin manifest'inde update_url olur; elle (paketlenmemiş)
+// yüklenende olmaz. Puan bağlantısı yalnızca mağaza kurulumunda anlamlı.
+const MAGAZADAN_KURULDU = !!chrome.runtime.getManifest().update_url;
+const MAGAZA_PUAN_ADRESI = `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`;
+
+function zamaniGoster() {
+  const buAy = (zamanIstatistigi.aylar || {})[ayAnahtari()] || 0;
+  const satir = document.getElementById('zamanSatiri');
+  if (buAy >= 60) {
+    satir.innerHTML = '';
+    satir.append('⏱️ Bu ay hızlandırarak ');
+    const kalin = document.createElement('b');
+    kalin.textContent = sureyiBicimle(buAy);
+    satir.append(kalin, ' kazandın');
+    satir.title = `Toplam: ${sureyiBicimle(zamanIstatistigi.toplamSn)}`;
+  } else {
+    satir.textContent = '⏱️ Hızlandırdıkça kazandığın zaman burada görünür';
+    satir.title = '';
+  }
+
+  // Destek notu: bağlantı tanımlıysa, eşik aşıldıysa ve daha önce kapatılmadıysa bir kez
+  const not = document.getElementById('destekNotu');
+  const goster = !!DESTEK_BAGLANTISI && !zamanIstatistigi.destekNotuKapandi &&
+    zamanIstatistigi.toplamSn >= DESTEK_NOTU_ESIGI_SN;
+  not.hidden = !goster;
+  if (goster) {
+    document.getElementById('destekNotuSure').textContent = sureyiBicimle(zamanIstatistigi.toplamSn);
+    document.getElementById('puanVerBtn').hidden = !MAGAZADAN_KURULDU;
+    document.getElementById('destekNotuMetni').textContent = MAGAZADAN_KURULDU
+      ? 'İşine yaradıysa geliştiriciye bir kahve ısmarlayabilir ya da mağazada puan verebilirsin.'
+      : 'İşine yaradıysa geliştiriciye bir kahve ısmarlayabilirsin.';
+  }
+}
+
+// Not bir kez kapatılınca (ya da bir düğmesine basılınca) bir daha gösterilmez
+function destekNotunuKapat() {
+  chrome.storage.local.get({ zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
+    chrome.storage.local.set({ zamanIstatistigi: { ...yerel.zamanIstatistigi, destekNotuKapandi: true } });
+  });
+  document.getElementById('destekNotu').hidden = true;
+}
+
+document.getElementById('destekOlBtn').addEventListener('click', () => {
+  chrome.tabs.create({ url: DESTEK_BAGLANTISI });
+  destekNotunuKapat();
+});
+document.getElementById('puanVerBtn').addEventListener('click', () => {
+  chrome.tabs.create({ url: MAGAZA_PUAN_ADRESI });
+  destekNotunuKapat();
+});
+document.getElementById('notuKapatBtn').addEventListener('click', destekNotunuKapat);
+
+chrome.storage.onChanged.addListener((degisiklikler, alan) => {
+  if (alan === 'local' && degisiklikler.zamanIstatistigi) {
+    zamanIstatistigi = degisiklikler.zamanIstatistigi.newValue || { ...BOS_ZAMAN_ISTATISTIGI };
+    zamaniGoster();
+  }
+});
+
 document.getElementById('ayarlarBtn').addEventListener('click', () => {
   chrome.runtime.openOptionsPage();
 });
@@ -186,9 +248,11 @@ chrome.tabs.query({ active: true, currentWindow: true }, (sekmeler) => {
   }
 
   chrome.storage.sync.get(VARSAYILAN_AYARLAR, (yuklenen) => {
-    chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    chrome.storage.local.get({ siteHizlari: {}, zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
       ayarlar = yuklenen;
       siteHizlari = yerel.siteHizlari;
+      zamanIstatistigi = yerel.zamanIstatistigi;
+      zamaniGoster();
       siteSatirlariniGoster();
       hizGonder({ tip: 'hizSor' });
     });

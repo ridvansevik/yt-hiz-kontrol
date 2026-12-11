@@ -30,3 +30,29 @@ const SAYI_SINIRLARI = Object.freeze({
 function alanAdiGecerli(site) {
   return typeof site === 'string' && site.length > 0 && site.length <= 253 && /^[a-z0-9.-]+$/i.test(site);
 }
+
+// ================= KAZANILAN ZAMAN VE DESTEK =================
+// Destek bağlantısı (ör. Kreosus sayfan). Boş kaldıkça destek notu ve "Destek ol"
+// bölümü hiç görünmez; platformu seçince adresi buraya yazman yeterli.
+const DESTEK_BAGLANTISI = '';
+
+// Hızlandırarak bu kadar zaman kazanılınca popup bir kez destek notu gösterir (saniye)
+const DESTEK_NOTU_ESIGI_SN = 10 * 60 * 60;
+
+// chrome.storage.local'deki "zamanIstatistigi" kaydının boş hali
+const BOS_ZAMAN_ISTATISTIGI = Object.freeze({ toplamSn: 0, aylar: {}, destekNotuKapandi: false });
+
+// "2026-12" gibi; aylık toplamların anahtarı (yerel saate göre)
+function ayAnahtari(tarih = new Date()) {
+  return `${tarih.getFullYear()}-${String(tarih.getMonth() + 1).padStart(2, '0')}`;
+}
+
+// 45 -> "45 sn", 750 -> "12 dk", 22320 -> "6 sa 12 dk"
+function sureyiBicimle(saniye) {
+  saniye = Math.floor(saniye || 0);
+  if (saniye < 60) return `${saniye} sn`;
+  const saat = Math.floor(saniye / 3600);
+  const dakika = Math.floor((saniye % 3600) / 60);
+  if (saat === 0) return `${dakika} dk`;
+  return dakika === 0 ? `${saat} sa` : `${saat} sa ${dakika} dk`;
+}

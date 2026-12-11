@@ -226,12 +226,69 @@ document.getElementById('kapaliSiteGirdisi').addEventListener('keydown', (e) => 
   if (e.key === 'Enter') kapaliSiteEkle();
 });
 
+// ================= KAZANILAN ZAMAN =================
+let zamanIstatistigi = { ...BOS_ZAMAN_ISTATISTIGI };
+
+function zamaniCiz() {
+  const aylar = zamanIstatistigi.aylar || {};
+  document.getElementById('zamanBuAy').textContent = sureyiBicimle(aylar[ayAnahtari()] || 0);
+  document.getElementById('zamanToplam').textContent = sureyiBicimle(zamanIstatistigi.toplamSn);
+
+  // Son 6 ay, en yeni üstte; çubuk uzunluğu en yüksek aya göre
+  const kutu = document.getElementById('zamanAylar');
+  kutu.innerHTML = '';
+  const AY_ADLARI = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  const anahtarlar = Object.keys(aylar).sort().reverse().slice(0, 6);
+  const enCok = Math.max(1, ...anahtarlar.map(a => aylar[a]));
+  anahtarlar.forEach(anahtar => {
+    const [yil, ay] = anahtar.split('-');
+    const satir = document.createElement('div');
+    satir.className = 'ay-satiri';
+    const ad = document.createElement('span');
+    ad.textContent = `${AY_ADLARI[Number(ay) - 1]} ${yil}`;
+    const cubuk = document.createElement('div');
+    cubuk.className = 'ay-cubugu';
+    const dolu = document.createElement('div');
+    dolu.style.width = `${Math.max(2, (aylar[anahtar] / enCok) * 100)}%`;
+    cubuk.appendChild(dolu);
+    const sure = document.createElement('span');
+    sure.textContent = sureyiBicimle(aylar[anahtar]);
+    satir.append(ad, cubuk, sure);
+    kutu.appendChild(satir);
+  });
+}
+
+document.getElementById('zamanSifirlaBtn').addEventListener('click', () => {
+  if (!confirm('Kazanılan zaman sayacı sıfırlansın mı? Bu geri alınamaz.')) return;
+  // Destek notunun kapatılmış olduğu bilgisi korunur
+  chrome.storage.local.set({
+    zamanIstatistigi: { ...BOS_ZAMAN_ISTATISTIGI, destekNotuKapandi: !!zamanIstatistigi.destekNotuKapandi }
+  }, () => bildir('🗑️ Sayaç sıfırlandı'));
+});
+
+// ================= DESTEK =================
+// Bağlantı ortak.js'te tanımlanınca görünür; puan düğmesi yalnızca mağazadan kurulumda
+if (DESTEK_BAGLANTISI) {
+  document.getElementById('destekBolumu').hidden = false;
+  document.getElementById('destekOlBtn').addEventListener('click', () => window.open(DESTEK_BAGLANTISI, '_blank'));
+  if (chrome.runtime.getManifest().update_url) {
+    const puan = document.getElementById('puanVerBtn');
+    puan.hidden = false;
+    puan.addEventListener('click', () =>
+      window.open(`https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`, '_blank'));
+  }
+}
+
 // ================= DIŞ DEĞİŞİKLİKLER =================
 // Popup'tan site kapatılırsa, içerik betiği hız kaydederse ya da yedek geri yüklenirse tazele
 chrome.storage.onChanged.addListener((degisiklikler, alan) => {
   if (alan === 'local' && degisiklikler.siteHizlari) {
     siteHizlari = degisiklikler.siteHizlari.newValue || {};
     siteHizlariniCiz();
+  }
+  if (alan === 'local' && degisiklikler.zamanIstatistigi) {
+    zamanIstatistigi = degisiklikler.zamanIstatistigi.newValue || { ...BOS_ZAMAN_ISTATISTIGI };
+    zamaniCiz();
   }
   if (alan === 'sync') {
     for (const anahtar in degisiklikler) ayarlar[anahtar] = degisiklikler[anahtar].newValue;
@@ -243,9 +300,11 @@ chrome.storage.onChanged.addListener((degisiklikler, alan) => {
 
 // ================= AÇILIŞ =================
 chrome.storage.sync.get(VARSAYILAN_AYARLAR, (yuklenen) => {
-  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+  chrome.storage.local.get({ siteHizlari: {}, zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
     ayarlar = yuklenen;
     siteHizlari = yerel.siteHizlari;
+    zamanIstatistigi = yerel.zamanIstatistigi;
+    zamaniCiz();
     formuDoldur();
     siteHizlariniCiz();
     kapaliSiteleriCiz();

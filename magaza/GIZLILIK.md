@@ -1,6 +1,6 @@
 # Gizlilik Politikası — Pro Video Hız Kontrolü
 
-Son güncelleme: 11 Aralık 2026
+Son güncelleme: 11 Aralık 2026 (kazanılan zaman sayacı eklendi)
 
 ## Kısaca
 Pro Video Hız Kontrolü **hiçbir kişisel veri toplamaz, kaydetmez, satmaz ya da paylaşmaz.**
@@ -14,6 +14,7 @@ Yalnızca eklentinin çalışması için gereken ayarlar, senin tarayıcında sa
 | Kısayollar, hız adımı, tercih hız, sarma süresi, açık/kapalı tercihleri | `chrome.storage.sync` | Ayarların hatırlanması. Chrome eşitleme açıksa Google hesabın üzerinden diğer cihazlarına eşitlenir; bu eşitlemeyi Google yapar, eklentinin geliştiricisi bu verilere erişemez. |
 | Eklentinin kapalı olduğu sitelerin alan adları (ör. `ornek.com`) | `chrome.storage.sync` | O sitelerde eklentinin devre dışı kalması. |
 | Siteye özel hızlar (alan adı ve hız, ör. `youtube.com: 1.75`) | `chrome.storage.local` | Her sitenin kendi hızıyla açılması. Yalnızca bu bilgisayarda kalır. |
+| Kazanılan zaman sayacı (toplam ve aylık süre, ör. `2026-12: 6 sa 12 dk`) | `chrome.storage.local` | Hızlandırarak ne kadar zaman kazandığını göstermek. Hangi videoyu ya da siteyi izlediğin kaydedilmez, yalnızca süre toplamı tutulur. Yalnızca bu bilgisayarda kalır; Ayarlar sayfasından sıfırlanabilir. |
 
 İzlediğin videolar, ziyaret ettiğin sayfaların adresleri ya da içerikleri **saklanmaz**.
 Siteye özel hız listesi yalnızca hızını değiştirdiğin sitelerin alan adlarını içerir;

@@ -100,6 +100,18 @@
     }
     .ekle-satiri input:focus { border-color: #3ea6ff; outline: none; }
 
+    /* --- Kazanılan zaman --- */
+    .ozet { display: flex; gap: 12px; margin-bottom: 16px; }
+    .ozet div { flex: 1; background: #121212; border-radius: 6px; padding: 12px 14px; }
+    .ozet b { display: block; font-size: 24px; color: #4caf50; font-weight: 600; margin-top: 2px; }
+    .ozet span { font-size: 12px; color: #999; }
+    .aylar { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .ay-satiri { display: grid; grid-template-columns: 80px 1fr 90px; align-items: center; gap: 10px; color: #bbb; }
+    .ay-cubugu { height: 10px; border-radius: 5px; background: #2a2a2a; overflow: hidden; }
+    .ay-cubugu div { height: 100%; background: #4caf50; border-radius: 5px; }
+    .ay-satiri span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+
     input[type="file"] { display: none; }
     #sonuc { font-size: 13px; min-height: 18px; white-space: pre-line; margin-top: 12px; }
     #sonuc.basarili { color: #4caf50; }
@@ -165,6 +177,30 @@
       </div>
       <div class="dugmeler">
         <button class="ikincil" id="varsayilanBtn">Kısayolları ve hız ayarlarını varsayılana döndür</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>⏱️ Kazandığın zaman</h2>
+      <p class="aciklama">Videoları 1x'ten hızlı izleyerek kazandığın süre. Sessiz oynayan önizlemeler sayılmaz.
+        Yalnızca bu bilgisayarda tutulur.</p>
+      <div class="ozet">
+        <div><span>Bu ay</span><b id="zamanBuAy">0 sn</b></div>
+        <div><span>Toplam</span><b id="zamanToplam">0 sn</b></div>
+      </div>
+      <div class="aylar" id="zamanAylar"></div>
+      <div class="dugmeler">
+        <button class="ikincil" id="zamanSifirlaBtn">Sayacı sıfırla</button>
+      </div>
+    </section>
+
+    <section id="destekBolumu" hidden>
+      <h2>☕ Destek ol</h2>
+      <p class="aciklama">Bu eklenti ücretsiz, reklamsız ve hiçbir veri toplamıyor. İşine yaradıysa
+        geliştiriciye bir kahve ısmarlayarak destek olabilirsin.</p>
+      <div class="dugmeler">
+        <button id="destekOlBtn">☕ Destek ol</button>
+        <button class="ikincil" id="puanVerBtn" hidden>⭐ Mağazada puan ver</button>
       </div>
     </section>
 

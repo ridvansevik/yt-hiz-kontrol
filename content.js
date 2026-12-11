@@ -143,9 +143,65 @@ function kokuDinle(kok) {
   kok.addEventListener('loadeddata', videoOlayi, true);
   kok.addEventListener('play', videoOlayi, true);
   kok.addEventListener('ratechange', hizDegisti, true);
+  kok.addEventListener('timeupdate', zamanOlc, true);
+  kok.addEventListener('seeking', konumuUnut, true);
   return true;
 }
 kokuDinle(document);
+
+// --- KAZANILAN ZAMAN ---
+// Video 1x'ten hızlı oynarken izleyicinin kazandığı süreyi ölçer: içerikte ilerlenen her
+// saniyenin (1 - 1/hız) kadarı kazançtır (2x'te yarısı). Yavaşlatmak kazançtan düşmez.
+// Sessiz videolar (ör. YouTube'da üzerine gelince oynayan önizlemeler) sayılmaz.
+// Toplamlar yalnızca bu tarayıcıda, chrome.storage.local'de tutulur.
+const sonKonumlar = new WeakMap(); // video -> bir önceki timeupdate'teki konum
+let biriken = 0;                   // Henüz kaydedilmemiş kazanç (saniye)
+
+function zamanOlc(e) {
+  const video = e.target;
+  if (!video || video.tagName !== 'VIDEO') return;
+  const konum = video.currentTime;
+  const onceki = sonKonumlar.get(video);
+  sonKonumlar.set(video, konum);
+
+  if (onceki === undefined || video.paused || video.muted || siteKapali()) return;
+  const hiz = video.playbackRate;
+  if (hiz <= 1) return;
+
+  const fark = konum - onceki;
+  // timeupdate saniyede birkaç kez gelir; arka plan sekmesinde seyrekleşebilir.
+  // Bundan büyük sıçramalar oynatma değil atlamadır, sayılmaz.
+  if (fark <= 0 || fark > hiz * 3) return;
+  biriken += fark * (1 - 1 / hiz);
+}
+
+// Sarma/atlama sırasında aradaki farkı kazanç sanmamak için
+function konumuUnut(e) {
+  if (e.target && e.target.tagName === 'VIDEO') sonKonumlar.delete(e.target);
+}
+
+function zamaniKaydet() {
+  if (biriken < 1) return;
+  const eklenecek = biriken;
+  biriken = 0;
+  try {
+    chrome.storage.local.get({ zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
+      const ist = yerel.zamanIstatistigi;
+      const ay = ayAnahtari();
+      ist.toplamSn = (ist.toplamSn || 0) + eklenecek;
+      ist.aylar = ist.aylar || {};
+      ist.aylar[ay] = (ist.aylar[ay] || 0) + eklenecek;
+      // Son 12 ayı tut
+      Object.keys(ist.aylar).sort().slice(0, -12).forEach(eski => delete ist.aylar[eski]);
+      chrome.storage.local.set({ zamanIstatistigi: ist });
+    });
+  } catch (hata) {
+    // Eklenti yeniden yüklendiyse bağlantı kopmuştur
+  }
+}
+setInterval(zamaniKaydet, 30000);
+window.addEventListener('pagehide', zamaniKaydet);
+document.addEventListener('visibilitychange', () => { if (document.hidden) zamaniKaydet(); });
 
 // --- VİDEO BULMA ---
 // Sayfadaki tüm videolar; bazı oynatıcıların (açık) shadow DOM'u içindekiler dahil.
