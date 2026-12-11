@@ -10,8 +10,20 @@
   "background": {
     "service_worker": "background.js"
   },
+  "icons": {
+    "16": "icons/simge16.png",
+    "32": "icons/simge32.png",
+    "48": "icons/simge48.png",
+    "128": "icons/simge128.png"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/simge16.png",
+      "32": "icons/simge32.png",
+      "48": "icons/simge48.png",
+      "128": "icons/simge128.png"
+    }
   },
   "content_scripts": [
     {
