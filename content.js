@@ -190,21 +190,15 @@ function konumuUnut(e) {
   if (e.target && (e.target.tagName === 'VIDEO' || e.target.tagName === 'AUDIO')) sonKonumlar.delete(e.target);
 }
 
+// Toplama işini arka plan yapar: sayfa kapanırken (pagehide) burada başlatılan bir
+// okuma-yazma yarıda kalırdı, mesaj ise kapanmadan önce yola çıkar. Ayrıca birden fazla
+// sekme aynı anda yazınca birbirinin kaydını ezmez.
 function zamaniKaydet() {
   if (biriken < 1) return;
-  const eklenecek = biriken;
+  const saniye = biriken;
   biriken = 0;
   try {
-    chrome.storage.local.get({ zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
-      const ist = yerel.zamanIstatistigi;
-      const ay = ayAnahtari();
-      ist.toplamSn = (ist.toplamSn || 0) + eklenecek;
-      ist.aylar = ist.aylar || {};
-      ist.aylar[ay] = (ist.aylar[ay] || 0) + eklenecek;
-      // Son 12 ayı tut
-      Object.keys(ist.aylar).sort().slice(0, -12).forEach(eski => delete ist.aylar[eski]);
-      chrome.storage.local.set({ zamanIstatistigi: ist });
-    });
+    chrome.runtime.sendMessage({ tip: 'zamanEkle', saniye }).catch(() => {});
   } catch (hata) {
     // Eklenti yeniden yüklendiyse bağlantı kopmuştur
   }
@@ -258,7 +252,6 @@ document.addEventListener('click', () => {
   clearTimeout(kesifZamanlayici);
   kesifZamanlayici = setTimeout(shadowKesfet, 300);
 }, true);
-// -------------------------------------
 
 // --- HIZ AYARLAMA ---
 // Hız hesabını doğru yapmak için o an oynayan (aktif) videoyu baz al, yoksa ilkini kullan
@@ -499,9 +492,9 @@ function rozetBildir(hiz, zorla = false) {
 // Popup'tan gelen istekler. Bu çerçevede video yoksa cevap vermiyoruz ki
 // videonun olduğu çerçeve (ör. gömülü oynatıcı) cevap verebilsin.
 chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
-  // Arka plandan: sekmenin başka bir çerçevesinde medya bulundu
+  // Arka plandan: sekmenin başka bir çerçevesinde medya bulundu (ya da artık hiç kalmadı)
   if (mesaj.tip === 'sekmeMedyasi') {
-    sekmedeMedyaVar = true;
+    sekmedeMedyaVar = mesaj.var !== false;
     return;
   }
   // Arka plandan: başka bir çerçevede basılan uyku modu tuşu
@@ -512,6 +505,12 @@ chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
 
   const videolar = tumVideolar();
   if (videolar.length === 0) return;
+
+  // Arka plandan: bu belgede hâlâ medya var mı yoklaması
+  if (mesaj.tip === 'medyaHalaVarMi') {
+    cevapla(true);
+    return;
+  }
 
   // Arka plandan: medyasız bir çerçevede basılıp buraya iletilen kısayol
   if (mesaj.tip === 'kisayol') {

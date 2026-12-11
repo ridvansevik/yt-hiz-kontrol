@@ -153,9 +153,13 @@ in your browser (and in your Google account if Chrome sync is on).
 | Alan | Dosya | Boyut |
 |---|---|---|
 | Mağaza simgesi | `../icons/simge128.png` | 128×128 |
-| Ekran görüntüsü 1 | `ekran1-popup.png` | 1280×800 |
-| Ekran görüntüsü 2 | `ekran2-ayarlar.png` | 1280×800 |
-| Küçük tanıtım kutucuğu | `tanitim-kucuk.png` | 440×280 |
+| Ekran görüntüsü 1 | `ekran1-popup-tr.png` / `-en.png` | 1280×800 |
+| Ekran görüntüsü 2 | `ekran2-ayarlar-tr.png` / `-en.png` | 1280×800 |
+| Ekran görüntüsü 3 | `ekran3-karsilama-tr.png` / `-en.png` | 1280×800 |
+| Küçük tanıtım kutucuğu | `tanitim-kucuk-tr.png` / `-en.png` | 440×280 |
+
+Varsayılan (İngilizce) mağaza sayfasına `-en` görsellerini yükle. Türkçe sayfayı ekledikten sonra
+dil seçiciyi Türkçe'ye çevirip `-tr` görsellerini ayrıca yükleyebilirsin.
 
 ---
 
@@ -170,7 +174,7 @@ Web sayfalarındaki HTML5 videoların oynatma hızını, sarmasını ve ses sevi
 
 **storage**
 ```
-Kullanıcının kısayol ayarlarını, siteye özel hızlarını ve eklentinin kapalı olduğu siteleri saklamak için.
+Kullanıcının kısayol ayarlarını, siteye özel hızlarını, eklentinin kapalı olduğu siteleri ve hızlandırarak kazandığı toplam süreyi saklamak için. Hepsi kullanıcının tarayıcısında kalır.
 ```
 
 **activeTab**
@@ -196,8 +200,10 @@ web geçmişi, kullanıcı etkinliği, web sitesi içeriği toplanmıyor). Ardı
 - Kullanıcı verilerini kredi değerliliğini belirlemek ya da borç vermek amacıyla kullanmıyorum/aktarmıyorum.
 
 ### Gizlilik politikası URL'si
-Veri toplanmadığı için zorunlu değil. Yine de istersen `GIZLILIK.md` dosyasını herkese açık bir
-yere (ör. GitHub deposu ya da GitHub Gist) koyup bağlantısını ekleyebilirsin.
+Veri toplanmadığı için zorunlu değil, ama eklemen önerilir: geniş izinli (her sitede çalışan)
+eklentilerde inceleyiciler ve kullanıcılar gizlilik politikasına bakıyor. `GIZLILIK.md` (Türkçe)
+ve `PRIVACY.md` (İngilizce) dosyalarını herkese açık bir yere (ör. GitHub Gist ya da GitHub
+Pages) koyup bağlantısını bu alana yapıştır.
 
 ---
 
