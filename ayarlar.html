@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <title>Ayarlar – Pro Video Hız Kontrolü</title>
+  <title data-i18n="ayarlarSayfaBasligi">Ayarlar – Pro Video Hız Kontrolü</title>
   <link rel="icon" href="icons/simge32.png">
   <style>
     body {
@@ -134,102 +134,102 @@
     <header>
       <img src="icons/simge128.png" alt="">
       <div>
-        <h1>Ayarlar</h1>
-        <p class="alt-baslik">Pro Video Hız Kontrolü · değişiklikler anında kaydedilir</p>
+        <h1 data-i18n="ayarlarBaslik">Ayarlar</h1>
+        <p class="alt-baslik" data-i18n="ayarlarAltBaslik">Pro Video Hız Kontrolü · değişiklikler anında kaydedilir</p>
       </div>
     </header>
 
     <section>
-      <h2>⌨️ Kısayollar</h2>
-      <p class="aciklama">Kutuya tıklayıp tuş kombinasyonuna bas. Kısayolu kapatmak için Backspace.
+      <h2 data-i18n="kisayollarBaslik">⌨️ Kısayollar</h2>
+      <p class="aciklama" data-i18n="kisayollarAciklama">Kutuya tıklayıp tuş kombinasyonuna bas. Kısayolu kapatmak için Backspace.
         Kısayollar yalnızca sayfada video varken ve bir yazı kutusunda değilken çalışır.</p>
-      <div class="satir"><label for="btnArttir">Hızlandır</label><input type="text" class="kisayol" id="btnArttir" readonly></div>
-      <div class="satir"><label for="btnAzalt">Yavaşlat</label><input type="text" class="kisayol" id="btnAzalt" readonly></div>
-      <div class="satir"><label for="btnSifirla">1x'e sıfırla</label><input type="text" class="kisayol" id="btnSifirla" readonly></div>
-      <div class="satir"><label for="btnTercih">Tercih hıza geç / geri dön</label><input type="text" class="kisayol" id="btnTercih" readonly></div>
-      <div class="satir"><label for="btnIleri">İleri sar</label><input type="text" class="kisayol" id="btnIleri" readonly></div>
-      <div class="satir"><label for="btnGeri">Geri sar</label><input type="text" class="kisayol" id="btnGeri" readonly></div>
-      <div class="satir"><label for="btnAcKapa">Kısayolları aç / kapat (uyku modu)</label><input type="text" class="kisayol" id="btnAcKapa" readonly></div>
-      <div class="satir"><span>Shift + fare tekerleği</span><span style="color:#888;font-size:13px">hızı artırır / azaltır</span></div>
+      <div class="satir"><label for="btnArttir" data-i18n="hizlandir">Hızlandır</label><input type="text" class="kisayol" id="btnArttir" readonly></div>
+      <div class="satir"><label for="btnAzalt" data-i18n="yavaslat">Yavaşlat</label><input type="text" class="kisayol" id="btnAzalt" readonly></div>
+      <div class="satir"><label for="btnSifirla" data-i18n="kisayolSifirla">1x'e sıfırla</label><input type="text" class="kisayol" id="btnSifirla" readonly></div>
+      <div class="satir"><label for="btnTercih" data-i18n="kisayolTercih">Tercih hıza geç / geri dön</label><input type="text" class="kisayol" id="btnTercih" readonly></div>
+      <div class="satir"><label for="btnIleri" data-i18n="kisayolIleri">İleri sar</label><input type="text" class="kisayol" id="btnIleri" readonly></div>
+      <div class="satir"><label for="btnGeri" data-i18n="kisayolGeri">Geri sar</label><input type="text" class="kisayol" id="btnGeri" readonly></div>
+      <div class="satir"><label for="btnAcKapa" data-i18n="kisayolAcKapa">Kısayolları aç / kapat (uyku modu)</label><input type="text" class="kisayol" id="btnAcKapa" readonly></div>
+      <div class="satir"><span data-i18n="tekerlek">Shift + fare tekerleği</span><span style="color:#888;font-size:13px" data-i18n="tekerlekAciklama">hızı artırır / azaltır</span></div>
     </section>
 
     <section>
-      <h2>⚡ Hız</h2>
+      <h2 data-i18n="hizBaslik">⚡ Hız</h2>
       <div class="satir">
-        <label for="ayarAdim">Değişim adımı<small>Her basışta hız ne kadar değişsin (1x altında en fazla 0.1)</small></label>
+        <label for="ayarAdim"><span data-i18n="adimEtiket">Değişim adımı</span><small data-i18n="adimAciklama">Her basışta hız ne kadar değişsin (1x altında en fazla 0.1)</small></label>
         <input type="number" id="ayarAdim" step="0.05" min="0.05" max="1">
       </div>
       <div class="satir">
-        <label for="ayarTercihHiz">Tercih hız (x)</label>
+        <label for="ayarTercihHiz" data-i18n="tercihHizEtiket">Tercih hız (x)</label>
         <input type="number" id="ayarTercihHiz" step="0.05" min="0.1" max="16">
       </div>
       <div class="satir">
-        <label for="ayarSarma">Sarma süresi (sn)</label>
+        <label for="ayarSarma" data-i18n="sarmaEtiket">Sarma süresi (sn)</label>
         <input type="number" id="ayarSarma" step="1" min="1" max="600">
       </div>
       <div class="satir">
-        <label for="otomatikHiz">Son hızı hatırla<small>Yeni videolar son kullandığın hızla başlar</small></label>
+        <label for="otomatikHiz"><span data-i18n="sonHizEtiket">Son hızı hatırla</span><small data-i18n="sonHizAciklama">Yeni videolar son kullandığın hızla başlar</small></label>
         <input type="checkbox" id="otomatikHiz">
       </div>
       <div class="satir">
-        <label for="siteBazliHiz">Her siteye ayrı hız<small>Kapalıysa tüm sitelerde tek bir hız kullanılır</small></label>
+        <label for="siteBazliHiz"><span data-i18n="siteBazliEtiket">Her siteye ayrı hız</span><small data-i18n="siteBazliAciklama">Kapalıysa tüm sitelerde tek bir hız kullanılır</small></label>
         <input type="checkbox" id="siteBazliHiz">
       </div>
       <div class="dugmeler">
-        <button class="ikincil" id="varsayilanBtn">Kısayolları ve hız ayarlarını varsayılana döndür</button>
+        <button class="ikincil" id="varsayilanBtn" data-i18n="varsayilanDugme">Kısayolları ve hız ayarlarını varsayılana döndür</button>
       </div>
     </section>
 
     <section>
-      <h2>⏱️ Kazandığın zaman</h2>
-      <p class="aciklama">Videoları 1x'ten hızlı izleyerek kazandığın süre. Sessiz oynayan önizlemeler sayılmaz.
+      <h2 data-i18n="zamanBaslik">⏱️ Kazandığın zaman</h2>
+      <p class="aciklama" data-i18n="zamanAciklama">Videoları 1x'ten hızlı izleyerek kazandığın süre. Sessiz oynayan önizlemeler sayılmaz.
         Yalnızca bu bilgisayarda tutulur.</p>
       <div class="ozet">
-        <div><span>Bu ay</span><b id="zamanBuAy">0 sn</b></div>
-        <div><span>Toplam</span><b id="zamanToplam">0 sn</b></div>
+        <div><span data-i18n="buAy">Bu ay</span><b id="zamanBuAy">0 sn</b></div>
+        <div><span data-i18n="toplam">Toplam</span><b id="zamanToplam">0 sn</b></div>
       </div>
       <div class="aylar" id="zamanAylar"></div>
       <div class="dugmeler">
-        <button class="ikincil" id="zamanSifirlaBtn">Sayacı sıfırla</button>
+        <button class="ikincil" id="zamanSifirlaBtn" data-i18n="sayaciSifirla">Sayacı sıfırla</button>
       </div>
     </section>
 
     <section id="destekBolumu" hidden>
-      <h2>☕ Destek ol</h2>
-      <p class="aciklama">Bu eklenti ücretsiz, reklamsız ve hiçbir veri toplamıyor. İşine yaradıysa
+      <h2 data-i18n="destekOl">☕ Destek ol</h2>
+      <p class="aciklama" data-i18n="destekAciklama">Bu eklenti ücretsiz, reklamsız ve hiçbir veri toplamıyor. İşine yaradıysa
         geliştiriciye bir kahve ısmarlayarak destek olabilirsin.</p>
       <div class="dugmeler">
-        <button id="destekOlBtn">☕ Destek ol</button>
-        <button class="ikincil" id="puanVerBtn" hidden>⭐ Mağazada puan ver</button>
+        <button id="destekOlBtn" data-i18n="destekOl">☕ Destek ol</button>
+        <button class="ikincil" id="puanVerBtn" hidden data-i18n="puanVerUzun">⭐ Mağazada puan ver</button>
       </div>
     </section>
 
     <section>
-      <h2>📌 Site hızları</h2>
-      <p class="aciklama">Siteye özel hatırlanan hızlar. Bu bilgisayarda tutulur, cihazlar arasında eşitlenmez.</p>
+      <h2 data-i18n="siteHizlariBaslik">📌 Site hızları</h2>
+      <p class="aciklama" data-i18n="siteHizlariAciklama">Siteye özel hatırlanan hızlar. Bu bilgisayarda tutulur, cihazlar arasında eşitlenmez.</p>
       <ul id="siteHizListesi" class="site-listesi"></ul>
       <div class="dugmeler">
-        <button class="ikincil" id="siteHizTemizleBtn">Tümünü unut</button>
+        <button class="ikincil" id="siteHizTemizleBtn" data-i18n="tumunuUnut">Tümünü unut</button>
       </div>
     </section>
 
     <section>
-      <h2>🚫 Kapalı siteler</h2>
-      <p class="aciklama">Eklenti bu sitelerde kısayollara, tekerleğe ve video hızına hiç karışmaz.</p>
+      <h2 data-i18n="kapaliBaslik">🚫 Kapalı siteler</h2>
+      <p class="aciklama" data-i18n="kapaliAciklama">Eklenti bu sitelerde kısayollara, tekerleğe ve video hızına hiç karışmaz.</p>
       <ul id="kapaliSiteListesi" class="site-listesi"></ul>
       <div class="ekle-satiri">
-        <input type="text" id="kapaliSiteGirdisi" placeholder="ornek.com ya da tam adres">
-        <button id="kapaliSiteEkleBtn">Ekle</button>
+        <input type="text" id="kapaliSiteGirdisi" data-i18n-placeholder="kapaliGirdi">
+        <button id="kapaliSiteEkleBtn" data-i18n="ekle">Ekle</button>
       </div>
     </section>
 
     <section>
-      <h2>💾 Yedekle / Geri yükle</h2>
-      <p class="aciklama">Tüm ayarları, kapalı siteleri ve site hızlarını tek bir JSON dosyasına indir ya da geri yükle.
+      <h2 data-i18n="yedekBaslik">💾 Yedekle / Geri yükle</h2>
+      <p class="aciklama" data-i18n="yedekAciklama">Tüm ayarları, kapalı siteleri ve site hızlarını tek bir JSON dosyasına indir ya da geri yükle.
         Geri yüklerken ayarlar mevcutların yerine geçer; site hızları mevcutlarla birleştirilir.</p>
       <div class="dugmeler">
-        <button id="disaAktarBtn">Yedeği indir</button>
-        <label class="dosya-sec" for="dosyaGirdisi">Yedek dosyası seç</label>
+        <button id="disaAktarBtn" data-i18n="yedegiIndir">Yedeği indir</button>
+        <label class="dosya-sec" for="dosyaGirdisi" data-i18n="yedekSec">Yedek dosyası seç</label>
         <input type="file" id="dosyaGirdisi" accept=".json,application/json">
       </div>
       <div id="sonuc" role="status"></div>

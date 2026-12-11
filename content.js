@@ -329,7 +329,7 @@ function sar(yon) {
   if (isFinite(video.duration)) hedef = Math.min(hedef, video.duration);
   video.currentTime = hedef;
 
-  gostergeGuncelle(null, yon > 0 ? `⏩ +${saniye} sn` : `⏪ −${saniye} sn`);
+  gostergeGuncelle(null, t(yon > 0 ? 'gostergeIleri' : 'gostergeGeri', saniye));
   return true;
 }
 
@@ -378,7 +378,7 @@ function uykuDurumunuUygula(aktif, goster) {
   eklentiAktif = aktif;
   const videolar = tumVideolar();
   if (videolar.length > 0) rozetBildir(aktifVideoBul(videolar).playbackRate, true);
-  if (goster) gostergeGuncelle(null, aktif ? "⚡ Eklenti Aktif" : "💤 Uyku Modu");
+  if (goster) gostergeGuncelle(null, t(aktif ? 'gostergeAktif' : 'gostergeUyku'));
 }
 
 function rozetBildir(hiz, zorla = false) {
@@ -542,10 +542,10 @@ async function sesKazanciAyarla(oran, videolar = tumVideolar()) {
 
   if (yukseltilemeyen === videolar.length && oran > 1) {
     sesKazanci = oncekiKazanc; // Hiçbir videoya uygulanamadı; ayarı değiştirmiş sayma
-    gostergeGuncelle(null, '🔇 Bu videoda ses yükseltilemiyor');
+    gostergeGuncelle(null, t('gostergeSesYok'));
     return { ses: sesKazanci, yukseltilemeyen, hata: 'kaynak' };
   }
-  gostergeGuncelle(null, `🔊 %${Math.round(oran * 100)}`);
+  gostergeGuncelle(null, `🔊 ${t('yuzde', Math.round(oran * 100))}`);
   return { ses: sesKazanci, yukseltilemeyen, hata: null };
 }
 

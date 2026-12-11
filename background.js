@@ -100,3 +100,10 @@ chrome.tabs.onRemoved.addListener((tabId) => {
     delete veri[tabId];
   });
 });
+
+// İlk kurulumda karşılama sayfasını aç (güncellemelerde açılmaz)
+chrome.runtime.onInstalled.addListener((ayrinti) => {
+  if (ayrinti.reason === 'install') {
+    chrome.tabs.create({ url: chrome.runtime.getURL('hosgeldin.html') });
+  }
+});

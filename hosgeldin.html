@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="hosgeldinSayfaBasligi">Hoş geldin – Pro Video Hız Kontrolü</title>
+  <link rel="icon" href="icons/simge32.png">
+  <style>
+    body {
+      margin: 0; padding: 48px 16px 80px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #181818; color: #f1f1f1;
+    }
+    main { max-width: 680px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    header img { width: 64px; height: 64px; }
+    h1 { font-size: 26px; margin: 0; }
+    .alt-baslik { color: #aaa; margin: 4px 0 0; font-size: 15px; }
+    section { background: #202020; border: 1px solid #333; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    p, li { font-size: 14px; line-height: 1.55; color: #ccc; }
+    .not { color: #999; font-size: 13px; margin: 12px 0 0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td { padding: 8px 0; border-top: 1px solid #2c2c2c; }
+    tr:first-child td { border-top: none; }
+    td:last-child { text-align: right; }
+    kbd {
+      display: inline-block; min-width: 18px; padding: 3px 8px; border-radius: 4px;
+      background: #121212; border: 1px solid #555; border-bottom-width: 2px;
+      color: #3ea6ff; font: bold 13px 'Segoe UI', sans-serif; text-align: center;
+    }
+    .kapali { color: #777; }
+
+    /* --- Deneme alanı --- */
+    .oynatici {
+      position: relative; height: 170px; border-radius: 6px; overflow: hidden;
+      background: linear-gradient(135deg, #1d3550, #2b1d3d); margin: 12px 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff55; font-size: 15px;
+    }
+    .ilerleme { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #ffffff22; }
+    .ilerleme div { height: 100%; width: 0; background: #ff4e45; }
+    #demoGosterge {
+      position: absolute; top: 12px; left: 12px; padding: 6px 12px; border-radius: 6px;
+      background: rgba(0, 0, 0, 0.75); color: #fff; font-weight: bold; font-size: 18px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .demo-dugmeler { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      padding: 8px 14px; border-radius: 4px; border: 1px solid #3ea6ff;
+      background: #3ea6ff; color: #0f0f0f; font-weight: bold; cursor: pointer; font-size: 13px;
+    }
+    button.ikincil { background: transparent; color: #cfd6dd; border-color: #555; font-weight: normal; }
+    #demoHiz { margin-left: auto; color: #aaa; font-size: 13px; }
+    .alt-dugmeler { display: flex; gap: 10px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/simge128.png" alt="">
+      <div>
+        <h1 data-i18n="hosgeldinBaslik">Kurulum tamam! 🎉</h1>
+        <p class="alt-baslik" data-i18n="hosgeldinAltBaslik"></p>
+      </div>
+    </header>
+
+    <section>
+      <h2 data-i18n="hosgeldinKisayollar"></h2>
+      <table id="kisayolTablosu"></table>
+      <p class="not" data-i18n="hosgeldinKisayolNotu"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="hosgeldinDeneBaslik"></h2>
+      <p data-i18n="hosgeldinDeneAciklama"></p>
+      <div class="oynatici">
+        <span data-i18n="demoBaslik"></span>
+        <div id="demoGosterge"></div>
+        <div class="ilerleme"><div id="demoIlerleme"></div></div>
+      </div>
+      <div class="demo-dugmeler">
+        <button class="ikincil" id="demoYavas">−</button>
+        <button class="ikincil" id="demoHizli">+</button>
+        <button class="ikincil" id="demoSifirla">1x</button>
+        <button class="ikincil" id="demoGeri">⏪</button>
+        <button class="ikincil" id="demoIleri">⏩</button>
+        <span id="demoHiz"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="hosgeldinIpuclariBaslik"></h2>
+      <ul>
+        <li data-i18n="hosgeldinIpucu1"></li>
+        <li data-i18n="hosgeldinIpucu2"></li>
+        <li data-i18n="hosgeldinIpucu3"></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="hosgeldinIzinBaslik"></h2>
+      <p data-i18n="hosgeldinIzinAciklama"></p>
+    </section>
+
+    <div class="alt-dugmeler">
+      <button class="ikincil" id="ayarlarBtn" data-i18n="hosgeldinAyarlar"></button>
+      <button id="bittiBtn" data-i18n="hosgeldinBitti"></button>
+    </div>
+  </main>
+
+  <script src="ortak.js"></script>
+  <script src="hosgeldin.js"></script>
+</body>
+</html>

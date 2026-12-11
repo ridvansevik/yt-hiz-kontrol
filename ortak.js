@@ -50,9 +50,37 @@ function ayAnahtari(tarih = new Date()) {
 // 45 -> "45 sn", 750 -> "12 dk", 22320 -> "6 sa 12 dk"
 function sureyiBicimle(saniye) {
   saniye = Math.floor(saniye || 0);
-  if (saniye < 60) return `${saniye} sn`;
+  if (saniye < 60) return t('birimSn', saniye);
   const saat = Math.floor(saniye / 3600);
   const dakika = Math.floor((saniye % 3600) / 60);
-  if (saat === 0) return `${dakika} dk`;
-  return dakika === 0 ? `${saat} sa` : `${saat} sa ${dakika} dk`;
+  if (saat === 0) return t('birimDk', dakika);
+  return dakika === 0 ? t('birimSa', saat) : t('birimSaDk', saat, dakika);
+}
+
+// ================= DİL =================
+// Metinler _locales/<dil>/messages.json'da. Chrome tarayıcının diline bakar: Türkçeyse
+// Türkçe, başka bir dilse manifest'teki default_locale gereği İngilizce açılır.
+function t(anahtar, ...degerler) {
+  try {
+    const metin = chrome.i18n.getMessage(anahtar, degerler.map(String));
+    if (metin) return metin;
+  } catch (hata) {}
+  return anahtar;
+}
+
+// HTML'deki data-i18n (metin), data-i18n-title ve data-i18n-placeholder işaretli öğeleri çevirir
+function sayfayiCevir(kok = document) {
+  kok.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  kok.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = t(e.dataset.i18nTitle); });
+  kok.querySelectorAll('[data-i18n-placeholder]').forEach(e => { e.placeholder = t(e.dataset.i18nPlaceholder); });
+  document.documentElement.lang = t('dilKodu');
+}
+
+// "Bu ay hızlandırarak $1 kazandın" gibi bir metni, $1 yerine kalın yazıyla öğeye yazar
+function kalinMetinYaz(oge, anahtar, kalinMetin) {
+  const AYIRAC = '\u0001';
+  const [once, sonra = ''] = t(anahtar, AYIRAC).split(AYIRAC);
+  const kalin = document.createElement('b');
+  kalin.textContent = kalinMetin;
+  oge.replaceChildren(once, kalin, sonra);
 }

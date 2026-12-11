@@ -4,6 +4,8 @@
 
 const HAZIR_HIZLAR = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 
+sayfayiCevir();
+
 const hizPaneli = document.getElementById('hizPaneli');
 const hizGostergesi = document.getElementById('hizGostergesi');
 const hizKaydirici = document.getElementById('hizKaydirici');
@@ -60,13 +62,13 @@ function paneliGoster(cevap) {
   if (siteKapali()) {
     hizPaneli.classList.add('devre-disi');
     hizGostergesi.textContent = '–';
-    panelMesaji.textContent = '🚫 Eklenti bu sitede kapalı';
+    panelMesaji.textContent = t('siteKapaliMesaji');
     return;
   }
   if (!cevap || typeof cevap.hiz !== 'number') {
     hizPaneli.classList.add('devre-disi');
     hizGostergesi.textContent = '–';
-    panelMesaji.textContent = 'Bu sekmede video ya da ses oynatıcı bulunamadı. Sayfayı yenilemeyi dene.';
+    panelMesaji.textContent = t('medyaYok');
     return;
   }
 
@@ -78,13 +80,13 @@ function paneliGoster(cevap) {
     dugme.classList.toggle('secili', Math.abs(parseFloat(dugme.dataset.hiz) - hiz) < 0.001);
   });
   const tus = ayarlar.tusAcKapa;
-  panelMesaji.textContent = cevap.aktif ? '' : `💤 Kısayollar uyku modunda${tus ? ` (${tus})` : ''}`;
+  panelMesaji.textContent = cevap.aktif ? '' : `${t('uykuModuMesaji')}${tus ? ` (${tus})` : ''}`;
 
   if (typeof cevap.ses === 'number') sesGoster(cevap.ses);
   if (cevap.hata === 'etkilesim') {
-    panelMesaji.textContent = '🔇 Ses yükseltmek için önce sayfada bir yere tıkla';
+    panelMesaji.textContent = t('sesEtkilesim');
   } else if (cevap.hata === 'kaynak') {
-    panelMesaji.textContent = '🔇 Bu video başka bir siteden geldiği için sesi yükseltilemiyor';
+    panelMesaji.textContent = t('sesKaynak');
   }
 }
 
@@ -95,13 +97,13 @@ const sesDegeri = document.getElementById('sesDegeri');
 function sesGoster(oran) {
   const yuzde = Math.round(oran * 100);
   sesKaydirici.value = yuzde;
-  sesDegeri.textContent = `%${yuzde}`;
+  sesDegeri.textContent = t('yuzde', yuzde);
   sesDegeri.classList.toggle('yuksek', yuzde > 100);
 }
 
 // Kaydırırken değer anında yazılsın; ses bırakınca uygulansın (her adımda zincir kurmasın)
 sesKaydirici.addEventListener('input', () => {
-  sesDegeri.textContent = `%${sesKaydirici.value}`;
+  sesDegeri.textContent = t('yuzde', sesKaydirici.value);
   sesDegeri.classList.toggle('yuksek', sesKaydirici.value > 100);
 });
 sesKaydirici.addEventListener('change', () => {
@@ -142,7 +144,7 @@ function siteSatirlariniGoster() {
   const satir = document.getElementById('siteHizSatiri');
   satir.hidden = !(ayarlar.siteBazliHiz && typeof kayitli === 'number');
   if (!satir.hidden) {
-    document.getElementById('siteHizMetni').textContent = `Bu siteye kayıtlı hız: ${kayitli}x`;
+    document.getElementById('siteHizMetni').textContent = t('siteKayitliHiz', kayitli);
   }
 }
 
@@ -185,14 +187,10 @@ function zamaniGoster() {
   const buAy = (zamanIstatistigi.aylar || {})[ayAnahtari()] || 0;
   const satir = document.getElementById('zamanSatiri');
   if (buAy >= 60) {
-    satir.innerHTML = '';
-    satir.append('⏱️ Bu ay hızlandırarak ');
-    const kalin = document.createElement('b');
-    kalin.textContent = sureyiBicimle(buAy);
-    satir.append(kalin, ' kazandın');
-    satir.title = `Toplam: ${sureyiBicimle(zamanIstatistigi.toplamSn)}`;
+    kalinMetinYaz(satir, 'zamanBuAy', sureyiBicimle(buAy));
+    satir.title = t('zamanToplamIpucu', sureyiBicimle(zamanIstatistigi.toplamSn));
   } else {
-    satir.textContent = '⏱️ Hızlandırdıkça kazandığın zaman burada görünür';
+    satir.textContent = t('zamanBos');
     satir.title = '';
   }
 
@@ -202,11 +200,10 @@ function zamaniGoster() {
     zamanIstatistigi.toplamSn >= DESTEK_NOTU_ESIGI_SN;
   not.hidden = !goster;
   if (goster) {
-    document.getElementById('destekNotuSure').textContent = sureyiBicimle(zamanIstatistigi.toplamSn);
+    kalinMetinYaz(document.getElementById('destekNotuBaslik'), 'destekNotuBaslik', sureyiBicimle(zamanIstatistigi.toplamSn));
     document.getElementById('puanVerBtn').hidden = !MAGAZADAN_KURULDU;
-    document.getElementById('destekNotuMetni').textContent = MAGAZADAN_KURULDU
-      ? 'İşine yaradıysa geliştiriciye bir kahve ısmarlayabilir ya da mağazada puan verebilirsin.'
-      : 'İşine yaradıysa geliştiriciye bir kahve ısmarlayabilirsin.';
+    document.getElementById('destekNotuMetni').textContent =
+      t(MAGAZADAN_KURULDU ? 'destekNotuKahvePuan' : 'destekNotuKahve');
   }
 }
 

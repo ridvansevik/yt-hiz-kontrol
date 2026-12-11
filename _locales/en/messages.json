@@ -1,0 +1,483 @@
+{
+  "uzantiAdi": {
+    "message": "Pro Video Speed Control"
+  },
+  "uzantiAciklamasi": {
+    "message": "Video speed, seeking and volume boost on any site: custom shortcuts, per-site speed memory and a speed badge."
+  },
+  "dilKodu": {
+    "message": "en"
+  },
+  "birimSn": {
+    "message": "$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimDk": {
+    "message": "$P1$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSa": {
+    "message": "$P1$ h",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSaDk": {
+    "message": "$P1$ h $P2$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yuzde": {
+    "message": "$P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeAktif": {
+    "message": "⚡ Shortcuts on"
+  },
+  "gostergeUyku": {
+    "message": "💤 Sleep mode"
+  },
+  "gostergeIleri": {
+    "message": "⏩ +$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeGeri": {
+    "message": "⏪ −$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeSesYok": {
+    "message": "🔇 Can't boost this video's volume"
+  },
+  "popupBaslik": {
+    "message": "⚡ Video Speed"
+  },
+  "siteAnahtariIpucu": {
+    "message": "Turn the extension on / off for this site"
+  },
+  "siteHizUnutIpucu": {
+    "message": "Forget the speed saved for this site; it will use the general speed"
+  },
+  "unut": {
+    "message": "Forget"
+  },
+  "yavaslat": {
+    "message": "Slow down"
+  },
+  "hizlandir": {
+    "message": "Speed up"
+  },
+  "sesIpucu": {
+    "message": "Boosts quiet videos up to 300%. Resets to 100% when the page reloads."
+  },
+  "videoAraniyor": {
+    "message": "Looking for a video…"
+  },
+  "siteKapaliMesaji": {
+    "message": "🚫 The extension is off for this site"
+  },
+  "medyaYok": {
+    "message": "No video or audio player found in this tab. Try reloading the page."
+  },
+  "uykuModuMesaji": {
+    "message": "💤 Shortcuts are in sleep mode"
+  },
+  "sesEtkilesim": {
+    "message": "🔇 Click anywhere on the page first to boost the volume"
+  },
+  "sesKaynak": {
+    "message": "🔇 This video comes from another site, so its volume can't be boosted"
+  },
+  "siteKayitliHiz": {
+    "message": "Saved speed for this site: $P1$x",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBuAy": {
+    "message": "⏱️ You've saved $P1$ this month by speeding up",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanToplamIpucu": {
+    "message": "Total: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBos": {
+    "message": "⏱️ The time you save by speeding up shows here"
+  },
+  "destekNotuBaslik": {
+    "message": "🎉 You've saved $P1$ by speeding up!",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "destekNotuKahve": {
+    "message": "If it helps you, you can buy the developer a coffee."
+  },
+  "destekNotuKahvePuan": {
+    "message": "If it helps you, you can buy the developer a coffee or rate it in the store."
+  },
+  "destekOl": {
+    "message": "☕ Support"
+  },
+  "puanVer": {
+    "message": "⭐ Rate"
+  },
+  "kapat": {
+    "message": "Close"
+  },
+  "ayarlarDugmesi": {
+    "message": "⚙️ Settings"
+  },
+  "ayarlarSayfaBasligi": {
+    "message": "Settings – Pro Video Speed Control"
+  },
+  "ayarlarBaslik": {
+    "message": "Settings"
+  },
+  "ayarlarAltBaslik": {
+    "message": "Pro Video Speed Control · changes are saved instantly"
+  },
+  "kisayollarBaslik": {
+    "message": "⌨️ Shortcuts"
+  },
+  "kisayollarAciklama": {
+    "message": "Click a box and press a key combination. Press Backspace to turn a shortcut off. Shortcuts only work when the page has a video and you're not typing in a text box."
+  },
+  "kisayolSifirla": {
+    "message": "Reset to 1x"
+  },
+  "kisayolTercih": {
+    "message": "Switch to preferred speed / back"
+  },
+  "kisayolTercihKisa": {
+    "message": "Preferred speed"
+  },
+  "kisayolIleri": {
+    "message": "Skip forward"
+  },
+  "kisayolGeri": {
+    "message": "Skip back"
+  },
+  "kisayolAcKapa": {
+    "message": "Turn shortcuts on / off (sleep mode)"
+  },
+  "kisayolAcKapaKisa": {
+    "message": "On / off"
+  },
+  "tekerlek": {
+    "message": "Shift + mouse wheel"
+  },
+  "tekerlekAciklama": {
+    "message": "speeds up / slows down"
+  },
+  "hizBaslik": {
+    "message": "⚡ Speed"
+  },
+  "adimEtiket": {
+    "message": "Speed step"
+  },
+  "adimAciklama": {
+    "message": "How much the speed changes per press (at most 0.1 below 1x)"
+  },
+  "tercihHizEtiket": {
+    "message": "Preferred speed (x)"
+  },
+  "sarmaEtiket": {
+    "message": "Skip length (s)"
+  },
+  "sonHizEtiket": {
+    "message": "Remember last speed"
+  },
+  "sonHizAciklama": {
+    "message": "New videos start at the speed you last used"
+  },
+  "siteBazliEtiket": {
+    "message": "Separate speed per site"
+  },
+  "siteBazliAciklama": {
+    "message": "When off, one speed is used on all sites"
+  },
+  "varsayilanDugme": {
+    "message": "Reset shortcuts and speed settings to defaults"
+  },
+  "zamanBaslik": {
+    "message": "⏱️ Time saved"
+  },
+  "zamanAciklama": {
+    "message": "Time saved by watching faster than 1x. Muted previews don't count. Stored only on this computer."
+  },
+  "buAy": {
+    "message": "This month"
+  },
+  "toplam": {
+    "message": "Total"
+  },
+  "sayaciSifirla": {
+    "message": "Reset counter"
+  },
+  "destekAciklama": {
+    "message": "This extension is free, ad-free and collects no data. If it helps you, you can support the developer by buying them a coffee."
+  },
+  "puanVerUzun": {
+    "message": "⭐ Rate in the store"
+  },
+  "siteHizlariBaslik": {
+    "message": "📌 Site speeds"
+  },
+  "siteHizlariAciklama": {
+    "message": "Speeds remembered per site. Stored on this computer, not synced across devices."
+  },
+  "tumunuUnut": {
+    "message": "Forget all"
+  },
+  "kapaliBaslik": {
+    "message": "🚫 Disabled sites"
+  },
+  "kapaliAciklama": {
+    "message": "On these sites the extension leaves shortcuts, the mouse wheel and video speed alone."
+  },
+  "kapaliGirdi": {
+    "message": "example.com or a full address"
+  },
+  "ekle": {
+    "message": "Add"
+  },
+  "yedekBaslik": {
+    "message": "💾 Back up / Restore"
+  },
+  "yedekAciklama": {
+    "message": "Download all settings, disabled sites and site speeds as one JSON file, or restore them. Restoring replaces current settings; site speeds are merged with the existing ones."
+  },
+  "yedegiIndir": {
+    "message": "Download backup"
+  },
+  "yedekSec": {
+    "message": "Choose backup file"
+  },
+  "kaydedilemedi": {
+    "message": "⚠️ Couldn't save: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kaydedildi": {
+    "message": "✅ Saved"
+  },
+  "kisayolCakisma": {
+    "message": "⚠️ $P1$ is already used for \"$P2$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "varsayilanOnay": {
+    "message": "Reset shortcuts and speed settings to defaults?\nSite speeds and disabled sites won't change."
+  },
+  "kisayolPlaceholder": {
+    "message": "Off · click and press a key"
+  },
+  "siteHizYok": {
+    "message": "No saved site speeds yet."
+  },
+  "siteHizUnutKisa": {
+    "message": "Forget the speed for this site"
+  },
+  "siteUnutuldu": {
+    "message": "🗑️ Forgot $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kapaliYok": {
+    "message": "No disabled sites."
+  },
+  "yenidenAc": {
+    "message": "Turn back on for this site"
+  },
+  "tumunuUnutOnay": {
+    "message": "Forget the saved speeds for all $P1$ sites?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tumuUnutuldu": {
+    "message": "🗑️ All site speeds forgotten"
+  },
+  "gecersizSite": {
+    "message": "⚠️ Enter a valid site name (e.g. example.com)"
+  },
+  "zatenListede": {
+    "message": "$P1$ is already on the list",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sayacSifirlaOnay": {
+    "message": "Reset the time-saved counter? This can't be undone."
+  },
+  "sayacSifirlandi": {
+    "message": "🗑️ Counter reset"
+  },
+  "yedekIndirildi": {
+    "message": "✅ Backup downloaded ($P1$ site speeds, $P2$ disabled sites).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yedekDegil": {
+    "message": "This file is not a Pro Video Speed Control backup."
+  },
+  "yedekYeni": {
+    "message": "This backup was made with a newer version of the extension. Update the extension first."
+  },
+  "dosyaBuyuk": {
+    "message": "The file is too large (over 1 MB); it can't be a backup file."
+  },
+  "jsonDegil": {
+    "message": "Couldn't read the file: it's not valid JSON."
+  },
+  "geriYukleOnay": {
+    "message": "Restore \"$P1$\"?\n\n• $P2$ settings will replace the current ones\n• $P3$ site speeds will be merged with the existing ones",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "geriYuklemeIptal": {
+    "message": "Restore cancelled."
+  },
+  "geriYuklendi": {
+    "message": "✅ Restored: $P1$ settings, $P2$ site speeds.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "atlananlar": {
+    "message": "Skipped because they were invalid: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hosgeldinSayfaBasligi": {
+    "message": "Welcome – Pro Video Speed Control"
+  },
+  "hosgeldinBaslik": {
+    "message": "You're all set! 🎉"
+  },
+  "hosgeldinAltBaslik": {
+    "message": "You can now control video speed from your keyboard on any site."
+  },
+  "hosgeldinKisayollar": {
+    "message": "⌨️ Your shortcuts"
+  },
+  "hosgeldinKisayolNotu": {
+    "message": "Open a video and try them. Shortcuts don't work while you're typing in a text box, so they never get in your way."
+  },
+  "hosgeldinDeneBaslik": {
+    "message": "🎬 Try it here"
+  },
+  "hosgeldinDeneAciklama": {
+    "message": "Press your shortcuts on this page or use the buttons to try them. The same indicator appears on real videos."
+  },
+  "demoBaslik": {
+    "message": "Sample video"
+  },
+  "demoHiz": {
+    "message": "Speed"
+  },
+  "hosgeldinIpuclariBaslik": {
+    "message": "💡 Tips"
+  },
+  "hosgeldinIpucu1": {
+    "message": "Pin the extension: click the puzzle icon in the toolbar and press 📌. The current speed of the tab shows on the icon."
+  },
+  "hosgeldinIpucu2": {
+    "message": "Every site remembers its own speed, e.g. YouTube at 1.75x and a course site at 1.25x."
+  },
+  "hosgeldinIpucu3": {
+    "message": "It also works with embedded videos and audio players on podcast sites."
+  },
+  "hosgeldinIzinBaslik": {
+    "message": "🔒 Why did Chrome say it can \"read and change all your data on all websites\"?"
+  },
+  "hosgeldinIzinAciklama": {
+    "message": "Videos can appear on any site, so the extension has to run on every page, and Chrome shows this warning in that case. The extension only touches the speed, position and volume of video and audio elements. It doesn't read page content, record anything or connect to any server."
+  },
+  "hosgeldinAyarlar": {
+    "message": "⚙️ Change shortcuts"
+  },
+  "hosgeldinBitti": {
+    "message": "Got it"
+  }
+}

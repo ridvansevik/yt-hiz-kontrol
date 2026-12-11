@@ -166,49 +166,49 @@
   </style>
 </head>
 <body>
-  <h3>⚡ Video Hızı</h3>
+  <h3 data-i18n="popupBaslik">⚡ Video Hızı</h3>
 
   <div class="site-satiri" id="siteSatiri" hidden>
-    <span id="siteAdi" title="Bu sitede eklentiyi aç / kapat"></span>
-    <label class="anahtar" title="Bu sitede eklentiyi aç / kapat">
+    <span id="siteAdi" data-i18n-title="siteAnahtariIpucu"></span>
+    <label class="anahtar" data-i18n-title="siteAnahtariIpucu">
       <input type="checkbox" id="siteEtkin">
       <span></span>
     </label>
   </div>
   <div class="site-hiz-satiri" id="siteHizSatiri" hidden>
     <span id="siteHizMetni"></span>
-    <button class="metin-dugme" id="siteHizUnut" title="Bu siteye kayıtlı hızı sil; site genel hızla açılsın">Unut</button>
+    <button class="metin-dugme" id="siteHizUnut" data-i18n-title="siteHizUnutIpucu" data-i18n="unut">Unut</button>
   </div>
 
   <div id="hizPaneli" class="devre-disi">
     <div class="hiz-satiri hiz-kontrol">
-      <button class="yuvarlak" id="yavaslatBtn" title="Yavaşlat">−</button>
+      <button class="yuvarlak" id="yavaslatBtn" data-i18n-title="yavaslat">−</button>
       <div id="hizGostergesi">–</div>
-      <button class="yuvarlak" id="hizlandirBtn" title="Hızlandır">+</button>
+      <button class="yuvarlak" id="hizlandirBtn" data-i18n-title="hizlandir">+</button>
     </div>
     <input type="range" id="hizKaydirici" class="hiz-kontrol" min="0.25" max="4" step="0.05" value="1">
     <div class="hazir-hizlar hiz-kontrol" id="hazirHizlar"></div>
-    <div class="ses-satiri hiz-kontrol" title="Sessiz videoların sesini %300'e kadar yükseltir. Sayfa yenilenince %100'e döner.">
+    <div class="ses-satiri hiz-kontrol" data-i18n-title="sesIpucu">
       <span>🔊</span>
       <input type="range" id="sesKaydirici" min="100" max="300" step="10" value="100">
       <span id="sesDegeri">%100</span>
     </div>
-    <div id="panelMesaji">Video aranıyor…</div>
+    <div id="panelMesaji" data-i18n="videoAraniyor">Video aranıyor…</div>
   </div>
 
   <div id="zamanSatiri"></div>
 
   <div id="destekNotu" hidden>
-    🎉 Hızlandırarak <b id="destekNotuSure"></b> kazandın!<br>
+    <span id="destekNotuBaslik"></span><br>
     <span id="destekNotuMetni">İşine yaradıysa geliştiriciye bir kahve ısmarlayabilirsin.</span>
     <div class="not-dugmeler">
-      <button id="destekOlBtn">☕ Destek ol</button>
-      <button id="puanVerBtn" hidden>⭐ Puan ver</button>
-      <button id="notuKapatBtn" class="ikincil">Kapat</button>
+      <button id="destekOlBtn" data-i18n="destekOl">☕ Destek ol</button>
+      <button id="puanVerBtn" hidden data-i18n="puanVer">⭐ Puan ver</button>
+      <button id="notuKapatBtn" class="ikincil" data-i18n="kapat">Kapat</button>
     </div>
   </div>
 
-  <button class="alt-dugme" id="ayarlarBtn">⚙️ Ayarlar</button>
+  <button class="alt-dugme" id="ayarlarBtn" data-i18n="ayarlarDugmesi">⚙️ Ayarlar</button>
 
   <script src="ortak.js"></script>
   <script src="popup.js"></script>

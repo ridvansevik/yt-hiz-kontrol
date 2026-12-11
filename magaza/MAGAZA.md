@@ -54,6 +54,9 @@ YouTube'da, kurs sitelerinde ve video oynatan her sayfada hızı klavyeden yöne
 • Hızlandırarak bu ay ve toplamda ne kadar zaman kazandığını gör
 • Aylık döküm Ayarlar sayfasında; sayaç yalnızca senin tarayıcında tutulur
 
+🌍 TÜRKÇE VE İNGİLİZCE
+• Eklenti tarayıcının diline göre Türkçe ya da İngilizce açılır
+
 🎛️ KULLANIŞLI POPUP
 • Anlık hız, hazır hız düğmeleri (0.75x–3x), kaydırıcı ve ses yükseltme
 • Eklenti simgesinin üzerinde o sekmenin hızı
@@ -75,8 +78,65 @@ Araçlar (Tools)
 ```
 
 ### Dil
+Eklenti iki dilli (`_locales/tr` ve `_locales/en`). Mağaza panelinde varsayılan dil olarak
+**English** seçili gelir (manifest'teki `default_locale`). "Mağaza girişi" sayfasında dil
+seçiciden Türkçe'yi de ekleyip yukarıdaki Türkçe metinleri oraya, aşağıdaki İngilizce
+metinleri İngilizce girişine yapıştır. Ad ve kısa açıklama manifest'ten, her dil için
+kendi `messages.json` dosyasından otomatik gelir.
+
+### İngilizce mağaza girişi (English)
+**Name:** `Pro Video Speed Control`
+
+**Summary:**
 ```
-Türkçe
+Video speed, seeking and volume boost on any site: custom shortcuts, per-site speed memory and a speed badge.
+```
+
+**Description:**
+```
+Control video speed from your keyboard on YouTube, course sites and any page that plays video.
+
+⚡ SPEED CONTROL
+• Ctrl+↑ / Ctrl+↓ to speed up or slow down, R to go back to 1x
+• Fine-tune with Shift + mouse wheel
+• Press G to jump to your preferred speed (e.g. 2x), press again to go back
+• 0.1x to 16x, with a small speed indicator in the corner (fullscreen too)
+
+🌐 WORKS EVERYWHERE
+• Embedded videos on blogs and news sites: shortcuts reach the video even when the page has focus
+• Podcast and audiobook sites: speed, seeking and volume boost for audio players too
+
+⏩ SEEKING
+• Shift+→ / Shift+← to skip 10 seconds forward or back (adjustable)
+
+🔊 VOLUME BOOST
+• Boost quiet videos up to 300%, with a limiter that prevents distortion
+
+📌 A SPEED FOR EVERY SITE
+• YouTube at 1.75x, a course site at 1.25x... every site remembers its own speed
+• New videos and Shorts start at the right speed automatically
+• If a site resets its player to 1x, your speed is applied again
+
+⏱️ TIME SAVED
+• See how much time you've saved this month and in total by speeding up
+• Monthly breakdown on the Settings page; the counter stays in your browser
+
+🎛️ HANDY POPUP
+• Current speed, preset buttons (0.75x–3x), a slider and volume boost
+• The tab's speed shown on the extension icon
+• Turn the extension off for any site with one click
+
+⚙️ FULLY CUSTOMIZABLE
+• Change or turn off any shortcut; conflicting keys are blocked
+• Shortcuts never fire in text boxes and leave keys alone on pages without video
+• Back up your settings to a JSON file and restore them on another computer
+
+🌍 ENGLISH AND TURKISH
+• The extension follows your browser's language
+
+🔒 PRIVACY
+The extension collects no data and connects to no server. Your settings are stored only
+in your browser (and in your Google account if Chrome sync is on).
 ```
 
 ### Görseller (`magaza/gorseller/`)
@@ -136,6 +196,9 @@ yere (ör. GitHub deposu ya da GitHub Gist) koyup bağlantısını ekleyebilirsi
 - [ ] `manifest.json` içindeki `version` önceki yüklemeden büyük
 - [ ] Eklentiyi `chrome://extensions` → "Paketlenmemiş öğe yükle" ile son kez denedin:
       YouTube (normal + Shorts + tam ekran), gömülü bir oynatıcı, popup, ayarlar sayfası
+- [ ] Tarayıcı dili İngilizceyken de denedin (Chrome'u `--lang=en` ile başlatarak);
+      ilk kurulumda karşılama sayfası açıldı
+- [ ] Yeni bir metin eklediysen `_locales/tr` ve `_locales/en` dosyalarının ikisine de ekledin
 - [ ] `paketle.ps1` ile zip yeniden oluşturuldu
 - [ ] Ekran görüntüleri güncel arayüzü gösteriyor
 - [ ] Geliştirici hesabı açıldı (tek seferlik kayıt ücreti var) ve iletişim e-postası doğrulandı

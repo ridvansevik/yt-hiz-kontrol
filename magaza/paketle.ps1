@@ -18,6 +18,9 @@ $dosyalar = @(
   'ayarlar.html',
   'ayarlar.js',
   'yedek.js',
+  'hosgeldin.html',
+  'hosgeldin.js',
+  '_locales',
   'icons'
 )
 

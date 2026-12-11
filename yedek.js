@@ -32,7 +32,7 @@ document.getElementById('disaAktarBtn').addEventListener('click', () => {
       setTimeout(() => URL.revokeObjectURL(baglanti.href), 1000);
 
       const siteSayisi = Object.keys(yerel.siteHizlari).length;
-      sonucGoster(`✅ Yedek indirildi (${siteSayisi} site hızı, ${ayarlar.kapaliSiteler.length} kapalı site).`);
+      sonucGoster(t('yedekIndirildi', siteSayisi, ayarlar.kapaliSiteler.length));
     });
   });
 });
@@ -42,10 +42,10 @@ document.getElementById('disaAktarBtn').addEventListener('click', () => {
 // Böylece bozuk ya da elle düzenlenmiş bir dosya eklentiyi bozamaz.
 function yedegiDogrula(veri) {
   if (!veri || typeof veri !== 'object' || veri.bicim !== YEDEK_BICIMI) {
-    throw new Error('Bu dosya bir Pro Video Hız Kontrolü yedeği değil.');
+    throw new Error(t('yedekDegil'));
   }
   if (typeof veri.surum !== 'number' || veri.surum > YEDEK_SURUMU) {
-    throw new Error('Bu yedek eklentinin daha yeni bir sürümüyle alınmış. Önce eklentiyi güncelle.');
+    throw new Error(t('yedekYeni'));
   }
 
   const ayarlar = {};
@@ -101,23 +101,19 @@ document.getElementById('dosyaGirdisi').addEventListener('change', async (e) => 
 
   let sonuc;
   try {
-    if (dosya.size > 1024 * 1024) throw new Error('Dosya çok büyük (1 MB üstü); bu bir yedek dosyası olamaz.');
+    if (dosya.size > 1024 * 1024) throw new Error(t('dosyaBuyuk'));
     sonuc = yedegiDogrula(JSON.parse(await dosya.text()));
   } catch (hata) {
-    const mesaj = hata instanceof SyntaxError ? 'Dosya okunamadı: geçerli bir JSON değil.' : hata.message;
+    const mesaj = hata instanceof SyntaxError ? t('jsonDegil') : hata.message;
     sonucGoster(`⚠️ ${mesaj}`, true);
     return;
   }
 
   const ayarSayisi = Object.keys(sonuc.ayarlar).length;
   const siteSayisi = Object.keys(sonuc.siteHizlari).length;
-  const onay = confirm(
-    `"${dosya.name}" geri yüklensin mi?\n\n` +
-    `• ${ayarSayisi} ayar mevcutların yerine geçecek\n` +
-    `• ${siteSayisi} site hızı mevcutlarla birleştirilecek`
-  );
+  const onay = confirm(t('geriYukleOnay', dosya.name, ayarSayisi, siteSayisi));
   if (!onay) {
-    sonucGoster('Geri yükleme iptal edildi.');
+    sonucGoster(t('geriYuklemeIptal'));
     return;
   }
 
@@ -125,9 +121,9 @@ document.getElementById('dosyaGirdisi').addEventListener('change', async (e) => 
     chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
       const birlesik = { ...yerel.siteHizlari, ...sonuc.siteHizlari };
       chrome.storage.local.set({ siteHizlari: birlesik }, () => {
-        let metin = `✅ Geri yüklendi: ${ayarSayisi} ayar, ${siteSayisi} site hızı.`;
+        let metin = t('geriYuklendi', ayarSayisi, siteSayisi);
         if (sonuc.atlananlar.length > 0) {
-          metin += `\nGeçersiz olduğu için atlananlar: ${sonuc.atlananlar.join(', ')}`;
+          metin += `\n${t('atlananlar', sonuc.atlananlar.join(', '))}`;
         }
         sonucGoster(metin);
       });

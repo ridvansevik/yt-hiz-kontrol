@@ -1,0 +1,483 @@
+{
+  "uzantiAdi": {
+    "message": "Pro Video Hız Kontrolü"
+  },
+  "uzantiAciklamasi": {
+    "message": "Her sitede video hızı, sarma ve ses yükseltme: özelleştirilebilir kısayollar, siteye özel hız hafızası ve hız rozeti."
+  },
+  "dilKodu": {
+    "message": "tr"
+  },
+  "birimSn": {
+    "message": "$P1$ sn",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimDk": {
+    "message": "$P1$ dk",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSa": {
+    "message": "$P1$ sa",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSaDk": {
+    "message": "$P1$ sa $P2$ dk",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yuzde": {
+    "message": "%$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeAktif": {
+    "message": "⚡ Eklenti Aktif"
+  },
+  "gostergeUyku": {
+    "message": "💤 Uyku Modu"
+  },
+  "gostergeIleri": {
+    "message": "⏩ +$P1$ sn",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeGeri": {
+    "message": "⏪ −$P1$ sn",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeSesYok": {
+    "message": "🔇 Bu videoda ses yükseltilemiyor"
+  },
+  "popupBaslik": {
+    "message": "⚡ Video Hızı"
+  },
+  "siteAnahtariIpucu": {
+    "message": "Bu sitede eklentiyi aç / kapat"
+  },
+  "siteHizUnutIpucu": {
+    "message": "Bu siteye kayıtlı hızı sil; site genel hızla açılsın"
+  },
+  "unut": {
+    "message": "Unut"
+  },
+  "yavaslat": {
+    "message": "Yavaşlat"
+  },
+  "hizlandir": {
+    "message": "Hızlandır"
+  },
+  "sesIpucu": {
+    "message": "Sessiz videoların sesini %300'e kadar yükseltir. Sayfa yenilenince %100'e döner."
+  },
+  "videoAraniyor": {
+    "message": "Video aranıyor…"
+  },
+  "siteKapaliMesaji": {
+    "message": "🚫 Eklenti bu sitede kapalı"
+  },
+  "medyaYok": {
+    "message": "Bu sekmede video ya da ses oynatıcı bulunamadı. Sayfayı yenilemeyi dene."
+  },
+  "uykuModuMesaji": {
+    "message": "💤 Kısayollar uyku modunda"
+  },
+  "sesEtkilesim": {
+    "message": "🔇 Ses yükseltmek için önce sayfada bir yere tıkla"
+  },
+  "sesKaynak": {
+    "message": "🔇 Bu video başka bir siteden geldiği için sesi yükseltilemiyor"
+  },
+  "siteKayitliHiz": {
+    "message": "Bu siteye kayıtlı hız: $P1$x",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBuAy": {
+    "message": "⏱️ Bu ay hızlandırarak $P1$ kazandın",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanToplamIpucu": {
+    "message": "Toplam: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBos": {
+    "message": "⏱️ Hızlandırdıkça kazandığın zaman burada görünür"
+  },
+  "destekNotuBaslik": {
+    "message": "🎉 Hızlandırarak $P1$ kazandın!",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "destekNotuKahve": {
+    "message": "İşine yaradıysa geliştiriciye bir kahve ısmarlayabilirsin."
+  },
+  "destekNotuKahvePuan": {
+    "message": "İşine yaradıysa geliştiriciye bir kahve ısmarlayabilir ya da mağazada puan verebilirsin."
+  },
+  "destekOl": {
+    "message": "☕ Destek ol"
+  },
+  "puanVer": {
+    "message": "⭐ Puan ver"
+  },
+  "kapat": {
+    "message": "Kapat"
+  },
+  "ayarlarDugmesi": {
+    "message": "⚙️ Ayarlar"
+  },
+  "ayarlarSayfaBasligi": {
+    "message": "Ayarlar – Pro Video Hız Kontrolü"
+  },
+  "ayarlarBaslik": {
+    "message": "Ayarlar"
+  },
+  "ayarlarAltBaslik": {
+    "message": "Pro Video Hız Kontrolü · değişiklikler anında kaydedilir"
+  },
+  "kisayollarBaslik": {
+    "message": "⌨️ Kısayollar"
+  },
+  "kisayollarAciklama": {
+    "message": "Kutuya tıklayıp tuş kombinasyonuna bas. Kısayolu kapatmak için Backspace. Kısayollar yalnızca sayfada video varken ve bir yazı kutusunda değilken çalışır."
+  },
+  "kisayolSifirla": {
+    "message": "1x'e sıfırla"
+  },
+  "kisayolTercih": {
+    "message": "Tercih hıza geç / geri dön"
+  },
+  "kisayolTercihKisa": {
+    "message": "Tercih hız"
+  },
+  "kisayolIleri": {
+    "message": "İleri sar"
+  },
+  "kisayolGeri": {
+    "message": "Geri sar"
+  },
+  "kisayolAcKapa": {
+    "message": "Kısayolları aç / kapat (uyku modu)"
+  },
+  "kisayolAcKapaKisa": {
+    "message": "Aç / kapat"
+  },
+  "tekerlek": {
+    "message": "Shift + fare tekerleği"
+  },
+  "tekerlekAciklama": {
+    "message": "hızı artırır / azaltır"
+  },
+  "hizBaslik": {
+    "message": "⚡ Hız"
+  },
+  "adimEtiket": {
+    "message": "Değişim adımı"
+  },
+  "adimAciklama": {
+    "message": "Her basışta hız ne kadar değişsin (1x altında en fazla 0.1)"
+  },
+  "tercihHizEtiket": {
+    "message": "Tercih hız (x)"
+  },
+  "sarmaEtiket": {
+    "message": "Sarma süresi (sn)"
+  },
+  "sonHizEtiket": {
+    "message": "Son hızı hatırla"
+  },
+  "sonHizAciklama": {
+    "message": "Yeni videolar son kullandığın hızla başlar"
+  },
+  "siteBazliEtiket": {
+    "message": "Her siteye ayrı hız"
+  },
+  "siteBazliAciklama": {
+    "message": "Kapalıysa tüm sitelerde tek bir hız kullanılır"
+  },
+  "varsayilanDugme": {
+    "message": "Kısayolları ve hız ayarlarını varsayılana döndür"
+  },
+  "zamanBaslik": {
+    "message": "⏱️ Kazandığın zaman"
+  },
+  "zamanAciklama": {
+    "message": "Videoları 1x'ten hızlı izleyerek kazandığın süre. Sessiz oynayan önizlemeler sayılmaz. Yalnızca bu bilgisayarda tutulur."
+  },
+  "buAy": {
+    "message": "Bu ay"
+  },
+  "toplam": {
+    "message": "Toplam"
+  },
+  "sayaciSifirla": {
+    "message": "Sayacı sıfırla"
+  },
+  "destekAciklama": {
+    "message": "Bu eklenti ücretsiz, reklamsız ve hiçbir veri toplamıyor. İşine yaradıysa geliştiriciye bir kahve ısmarlayarak destek olabilirsin."
+  },
+  "puanVerUzun": {
+    "message": "⭐ Mağazada puan ver"
+  },
+  "siteHizlariBaslik": {
+    "message": "📌 Site hızları"
+  },
+  "siteHizlariAciklama": {
+    "message": "Siteye özel hatırlanan hızlar. Bu bilgisayarda tutulur, cihazlar arasında eşitlenmez."
+  },
+  "tumunuUnut": {
+    "message": "Tümünü unut"
+  },
+  "kapaliBaslik": {
+    "message": "🚫 Kapalı siteler"
+  },
+  "kapaliAciklama": {
+    "message": "Eklenti bu sitelerde kısayollara, tekerleğe ve video hızına hiç karışmaz."
+  },
+  "kapaliGirdi": {
+    "message": "ornek.com ya da tam adres"
+  },
+  "ekle": {
+    "message": "Ekle"
+  },
+  "yedekBaslik": {
+    "message": "💾 Yedekle / Geri yükle"
+  },
+  "yedekAciklama": {
+    "message": "Tüm ayarları, kapalı siteleri ve site hızlarını tek bir JSON dosyasına indir ya da geri yükle. Geri yüklerken ayarlar mevcutların yerine geçer; site hızları mevcutlarla birleştirilir."
+  },
+  "yedegiIndir": {
+    "message": "Yedeği indir"
+  },
+  "yedekSec": {
+    "message": "Yedek dosyası seç"
+  },
+  "kaydedilemedi": {
+    "message": "⚠️ Kaydedilemedi: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kaydedildi": {
+    "message": "✅ Kaydedildi"
+  },
+  "kisayolCakisma": {
+    "message": "⚠️ $P1$ zaten \"$P2$\" için kullanılıyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "varsayilanOnay": {
+    "message": "Kısayollar ve hız ayarları varsayılana dönsün mü?\nSite hızları ve kapalı siteler değişmez."
+  },
+  "kisayolPlaceholder": {
+    "message": "Kapalı · tıklayıp tuşa bas"
+  },
+  "siteHizYok": {
+    "message": "Henüz siteye kayıtlı hız yok."
+  },
+  "siteHizUnutKisa": {
+    "message": "Bu siteye kayıtlı hızı unut"
+  },
+  "siteUnutuldu": {
+    "message": "🗑️ $P1$ unutuldu",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kapaliYok": {
+    "message": "Kapalı site yok."
+  },
+  "yenidenAc": {
+    "message": "Bu sitede yeniden aç"
+  },
+  "tumunuUnutOnay": {
+    "message": "$P1$ siteye kayıtlı hızın hepsi unutulsun mu?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tumuUnutuldu": {
+    "message": "🗑️ Tüm site hızları unutuldu"
+  },
+  "gecersizSite": {
+    "message": "⚠️ Geçerli bir site adı yaz (ör. ornek.com)"
+  },
+  "zatenListede": {
+    "message": "$P1$ zaten listede",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sayacSifirlaOnay": {
+    "message": "Kazanılan zaman sayacı sıfırlansın mı? Bu geri alınamaz."
+  },
+  "sayacSifirlandi": {
+    "message": "🗑️ Sayaç sıfırlandı"
+  },
+  "yedekIndirildi": {
+    "message": "✅ Yedek indirildi ($P1$ site hızı, $P2$ kapalı site).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yedekDegil": {
+    "message": "Bu dosya bir Pro Video Hız Kontrolü yedeği değil."
+  },
+  "yedekYeni": {
+    "message": "Bu yedek eklentinin daha yeni bir sürümüyle alınmış. Önce eklentiyi güncelle."
+  },
+  "dosyaBuyuk": {
+    "message": "Dosya çok büyük (1 MB üstü); bu bir yedek dosyası olamaz."
+  },
+  "jsonDegil": {
+    "message": "Dosya okunamadı: geçerli bir JSON değil."
+  },
+  "geriYukleOnay": {
+    "message": "\"$P1$\" geri yüklensin mi?\n\n• $P2$ ayar mevcutların yerine geçecek\n• $P3$ site hızı mevcutlarla birleştirilecek",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "geriYuklemeIptal": {
+    "message": "Geri yükleme iptal edildi."
+  },
+  "geriYuklendi": {
+    "message": "✅ Geri yüklendi: $P1$ ayar, $P2$ site hızı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "atlananlar": {
+    "message": "Geçersiz olduğu için atlananlar: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hosgeldinSayfaBasligi": {
+    "message": "Hoş geldin – Pro Video Hız Kontrolü"
+  },
+  "hosgeldinBaslik": {
+    "message": "Kurulum tamam! 🎉"
+  },
+  "hosgeldinAltBaslik": {
+    "message": "Artık her sitede videoları klavyeden hızlandırabilirsin."
+  },
+  "hosgeldinKisayollar": {
+    "message": "⌨️ Kısayolların"
+  },
+  "hosgeldinKisayolNotu": {
+    "message": "Bir videoyu açıp dene. Kısayollar bir yazı kutusundayken çalışmaz, böylece yazarken araya girmez."
+  },
+  "hosgeldinDeneBaslik": {
+    "message": "🎬 Burada dene"
+  },
+  "hosgeldinDeneAciklama": {
+    "message": "Kısayollarına bu sayfada basarak ya da düğmeleri kullanarak dene. Gerçek videolarda da aynı gösterge çıkar."
+  },
+  "demoBaslik": {
+    "message": "Örnek video"
+  },
+  "demoHiz": {
+    "message": "Hız"
+  },
+  "hosgeldinIpuclariBaslik": {
+    "message": "💡 İpuçları"
+  },
+  "hosgeldinIpucu1": {
+    "message": "Eklenti simgesini sabitle: araç çubuğundaki yapboz simgesine tıklayıp 📌 işaretine bas. Simgenin üzerinde o sekmedeki hız görünür."
+  },
+  "hosgeldinIpucu2": {
+    "message": "Her site kendi hızını hatırlar: YouTube 1.75x, kurs sitesi 1.25x gibi."
+  },
+  "hosgeldinIpucu3": {
+    "message": "Gömülü videolarda ve podcast sitelerindeki ses oynatıcılarında da çalışır."
+  },
+  "hosgeldinIzinBaslik": {
+    "message": "🔒 \"Tüm sitelerdeki verilerinizi okuyabilir\" uyarısı neden çıktı?"
+  },
+  "hosgeldinIzinAciklama": {
+    "message": "Videolar her sitede olabildiği için eklentinin her sayfada çalışması gerekiyor; Chrome bu durumda bu uyarıyı gösterir. Eklenti yalnızca video ve ses öğelerinin hızına, konumuna ve sesine dokunur. Sayfa içeriğini okumaz, hiçbir şey kaydetmez ve hiçbir sunucuya bağlanmaz."
+  },
+  "hosgeldinAyarlar": {
+    "message": "⚙️ Kısayolları değiştir"
+  },
+  "hosgeldinBitti": {
+    "message": "Anladım"
+  }
+}

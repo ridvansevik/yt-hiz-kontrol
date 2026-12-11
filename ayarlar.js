@@ -2,14 +2,16 @@
 // VARSAYILAN_AYARLAR, SAYI_SINIRLARI ve alanAdiGecerli ortak.js'ten gelir.
 
 // Kısayol kutusunun kimliği -> ayar adı ve hata mesajında görünecek adı
+sayfayiCevir();
+
 const KISAYOL_KUTULARI = {
-  btnArttir: { ayar: 'tusArttir', ad: 'Hızlandır' },
-  btnAzalt: { ayar: 'tusAzalt', ad: 'Yavaşlat' },
-  btnSifirla: { ayar: 'tusSifirla', ad: "1x'e sıfırla" },
-  btnTercih: { ayar: 'tusTercih', ad: 'Tercih hız' },
-  btnIleri: { ayar: 'tusIleri', ad: 'İleri sar' },
-  btnGeri: { ayar: 'tusGeri', ad: 'Geri sar' },
-  btnAcKapa: { ayar: 'tusAcKapa', ad: 'Aç / kapat' }
+  btnArttir: { ayar: 'tusArttir', ad: t('hizlandir') },
+  btnAzalt: { ayar: 'tusAzalt', ad: t('yavaslat') },
+  btnSifirla: { ayar: 'tusSifirla', ad: t('kisayolSifirla') },
+  btnTercih: { ayar: 'tusTercih', ad: t('kisayolTercihKisa') },
+  btnIleri: { ayar: 'tusIleri', ad: t('kisayolIleri') },
+  btnGeri: { ayar: 'tusGeri', ad: t('kisayolGeri') },
+  btnAcKapa: { ayar: 'tusAcKapa', ad: t('kisayolAcKapaKisa') }
 };
 
 // Sayı kutusunun kimliği -> ayar adı
@@ -41,8 +43,8 @@ function bildir(metin, hata = false) {
 function kaydet(degisiklik) {
   Object.assign(ayarlar, degisiklik);
   chrome.storage.sync.set(degisiklik, () => {
-    if (chrome.runtime.lastError) bildir(`⚠️ Kaydedilemedi: ${chrome.runtime.lastError.message}`, true);
-    else bildir('✅ Kaydedildi');
+    if (chrome.runtime.lastError) bildir(t('kaydedilemedi', chrome.runtime.lastError.message), true);
+    else bildir(t('kaydedildi'));
   });
 }
 
@@ -85,7 +87,7 @@ Object.entries(KISAYOL_KUTULARI).forEach(([id, bilgi]) => {
       .find(([digerId, diger]) => digerId !== id && ayarlar[diger.ayar] === kombinasyon);
     if (cakisan) {
       kutu.classList.add('hatali');
-      bildir(`⚠️ ${kombinasyon} zaten "${cakisan[1].ad}" için kullanılıyor`, true);
+      bildir(t('kisayolCakisma', kombinasyon, cakisan[1].ad), true);
       return;
     }
 
@@ -118,7 +120,7 @@ Object.entries(ISARET_KUTULARI).forEach(([id, ayar]) => {
 });
 
 document.getElementById('varsayilanBtn').addEventListener('click', () => {
-  if (!confirm('Kısayollar ve hız ayarları varsayılana dönsün mü?\nSite hızları ve kapalı siteler değişmez.')) return;
+  if (!confirm(t('varsayilanOnay'))) return;
   const sifir = {};
   for (const [anahtar, deger] of Object.entries(VARSAYILAN_AYARLAR)) {
     if (anahtar === 'kapaliSiteler' || anahtar === 'sonKullanilanHiz') continue;
@@ -132,7 +134,7 @@ function formuDoldur() {
   for (const [id, bilgi] of Object.entries(KISAYOL_KUTULARI)) {
     const kutu = document.getElementById(id);
     kutu.value = ayarlar[bilgi.ayar];
-    kutu.placeholder = 'Kapalı · tıklayıp tuşa bas';
+    kutu.placeholder = t('kisayolPlaceholder');
   }
   for (const [id, ayar] of Object.entries(SAYI_KUTULARI)) document.getElementById(id).value = ayarlar[ayar];
   for (const [id, ayar] of Object.entries(ISARET_KUTULARI)) document.getElementById(id).checked = ayarlar[ayar];
@@ -172,26 +174,26 @@ function siteSatiri(site, ekMetin, silBasligi, sil) {
 
 function siteHizlariniCiz() {
   listeCiz(document.getElementById('siteHizListesi'), Object.keys(siteHizlari).sort(),
-    'Henüz siteye kayıtlı hız yok.',
-    site => siteSatiri(site, `${siteHizlari[site]}x`, 'Bu siteye kayıtlı hızı unut', () => {
+    t('siteHizYok'),
+    site => siteSatiri(site, `${siteHizlari[site]}x`, t('siteHizUnutKisa'), () => {
       const yeni = { ...siteHizlari };
       delete yeni[site];
-      chrome.storage.local.set({ siteHizlari: yeni }, () => bildir(`🗑️ ${site} unutuldu`));
+      chrome.storage.local.set({ siteHizlari: yeni }, () => bildir(t('siteUnutuldu', site)));
     }));
 }
 
 function kapaliSiteleriCiz() {
   listeCiz(document.getElementById('kapaliSiteListesi'), [...ayarlar.kapaliSiteler].sort(),
-    'Kapalı site yok.',
-    site => siteSatiri(site, '', 'Bu sitede yeniden aç',
+    t('kapaliYok'),
+    site => siteSatiri(site, '', t('yenidenAc'),
       () => kaydet({ kapaliSiteler: ayarlar.kapaliSiteler.filter(s => s !== site) })));
 }
 
 document.getElementById('siteHizTemizleBtn').addEventListener('click', () => {
   const sayi = Object.keys(siteHizlari).length;
   if (sayi === 0) return;
-  if (!confirm(`${sayi} siteye kayıtlı hızın hepsi unutulsun mu?`)) return;
-  chrome.storage.local.set({ siteHizlari: {} }, () => bildir('🗑️ Tüm site hızları unutuldu'));
+  if (!confirm(t('tumunuUnutOnay', sayi))) return;
+  chrome.storage.local.set({ siteHizlari: {} }, () => bildir(t('tumuUnutuldu')));
 });
 
 // "https://www.ornek.com/video?x=1" ya da "www.ornek.com" -> "ornek.com"
@@ -211,11 +213,11 @@ function kapaliSiteEkle() {
   const girdi = document.getElementById('kapaliSiteGirdisi');
   const site = girdidenSiteBul(girdi.value);
   if (!site) {
-    bildir('⚠️ Geçerli bir site adı yaz (ör. ornek.com)', true);
+    bildir(t('gecersizSite'), true);
     return;
   }
   if (ayarlar.kapaliSiteler.includes(site)) {
-    bildir(`${site} zaten listede`);
+    bildir(t('zatenListede', site));
   } else {
     kaydet({ kapaliSiteler: [...ayarlar.kapaliSiteler, site] });
   }
@@ -237,7 +239,7 @@ function zamaniCiz() {
   // Son 6 ay, en yeni üstte; çubuk uzunluğu en yüksek aya göre
   const kutu = document.getElementById('zamanAylar');
   kutu.innerHTML = '';
-  const AY_ADLARI = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  const ayBicimi = new Intl.DateTimeFormat(t('dilKodu'), { month: 'short', year: 'numeric' });
   const anahtarlar = Object.keys(aylar).sort().reverse().slice(0, 6);
   const enCok = Math.max(1, ...anahtarlar.map(a => aylar[a]));
   anahtarlar.forEach(anahtar => {
@@ -245,7 +247,7 @@ function zamaniCiz() {
     const satir = document.createElement('div');
     satir.className = 'ay-satiri';
     const ad = document.createElement('span');
-    ad.textContent = `${AY_ADLARI[Number(ay) - 1]} ${yil}`;
+    ad.textContent = ayBicimi.format(new Date(Number(yil), Number(ay) - 1, 1));
     const cubuk = document.createElement('div');
     cubuk.className = 'ay-cubugu';
     const dolu = document.createElement('div');
@@ -259,11 +261,11 @@ function zamaniCiz() {
 }
 
 document.getElementById('zamanSifirlaBtn').addEventListener('click', () => {
-  if (!confirm('Kazanılan zaman sayacı sıfırlansın mı? Bu geri alınamaz.')) return;
+  if (!confirm(t('sayacSifirlaOnay'))) return;
   // Destek notunun kapatılmış olduğu bilgisi korunur
   chrome.storage.local.set({
     zamanIstatistigi: { ...BOS_ZAMAN_ISTATISTIGI, destekNotuKapandi: !!zamanIstatistigi.destekNotuKapandi }
-  }, () => bildir('🗑️ Sayaç sıfırlandı'));
+  }, () => bildir(t('sayacSifirlandi')));
 });
 
 // ================= DESTEK =================
