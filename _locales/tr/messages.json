@@ -250,6 +250,18 @@
   "gostergeDonguKapali": {
     "message": "🔁 Döngü kapalı"
   },
+  "gostergeSarmaYok": {
+    "message": "⚠️ Bu sitede sarma ve döngü desteklenmiyor"
+  },
+  "sesKoruma": {
+    "message": "🔇 Bu video kopya korumalı olduğu için sesi yükseltilemiyor"
+  },
+  "hizKaydiriciEtiket": {
+    "message": "Oynatma hızı"
+  },
+  "sesKaydiriciEtiket": {
+    "message": "Ses yükseltme"
+  },
   "tekerlek": {
     "message": "Shift + fare tekerleği"
   },

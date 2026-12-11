@@ -85,6 +85,8 @@ function paneliGoster(cevap) {
   if (typeof cevap.ses === 'number') sesGoster(cevap.ses);
   if (cevap.hata === 'etkilesim') {
     panelMesaji.textContent = t('sesEtkilesim');
+  } else if (cevap.hata === 'koruma') {
+    panelMesaji.textContent = t('sesKoruma');
   } else if (cevap.hata === 'kaynak') {
     panelMesaji.textContent = t('sesKaynak');
   }

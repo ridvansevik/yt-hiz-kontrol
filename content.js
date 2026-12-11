@@ -12,6 +12,24 @@ function siteAnahtariBul() {
   return adres.replace(/^www\./, '');
 }
 const SITE = siteAnahtariBul();
+
+// --- SİTE UYUMLULUK KURALLARI ---
+// Bazı oynatıcılar eklentinin yaptığı bir işleme kötü tepki verir. Kural bir alan adına ve
+// onun alt alan adlarına uygulanır; sekmenin sitesine ya da çerçevenin kendi adresine bakılır.
+//   sarmaYok: Videonun konumunu dışarıdan değiştirmek oynatıcıyı bozuyor (sarma, A-B döngüsü kapalı)
+//   sesYok:   Kopya korumalı (DRM) video; Web Audio'ya bağlanırsa ses tamamen kesilir ve geri
+//             gelmez. Korumayı videonun kendisinden de (mediaKeys) anlıyoruz, ama koruma bazen
+//             oynatma başladıktan sonra eklendiği için bilinen siteleri baştan dışarıda tutuyoruz.
+const SITE_KURALLARI = [
+  // Netflix konum dışarıdan değişince oynatmayı hata koduyla (M7375) durdurur
+  { alanlar: ['netflix.com'], sarmaYok: true, sesYok: true },
+  { alanlar: ['disneyplus.com', 'primevideo.com', 'max.com', 'hulu.com', 'tv.apple.com', 'open.spotify.com'], sesYok: true }
+];
+const SITE_KURALI = (() => {
+  const adlar = [SITE, location.hostname.replace(/^www\./, '')];
+  return SITE_KURALLARI.find(kural =>
+    kural.alanlar.some(alan => adlar.some(ad => ad === alan || ad.endsWith(`.${alan}`)))) || {};
+})();
 let siteHizi = null; // Bu site için kayıtlı hız (yoksa null)
 
 function siteKapali() {
@@ -91,18 +109,9 @@ function otomatikHiziUygula() {
   // Sadece ilk videoyu değil, DOM'daki tüm videoları seç
   const videolar = tumVideolar();
   const hiz = hedefHiz();
-  let islemYapildi = false;
-
-  videolar.forEach(video => {
-    if (video.playbackRate !== hiz) islemYapildi = true;
-    videoyaHizUygula(video, hiz);
-  });
+  videolar.forEach(video => videoyaHizUygula(video, hiz));
 
   if (videolar.length > 0) rozetBildir(hiz);
-
-  if (islemYapildi) {
-    console.log(`[Pro Video Hız] Otomatik hız uygulandı: ${hiz}x`);
-  }
 }
 
 // --- VİDEO OLAYLARI ---
@@ -322,6 +331,11 @@ function sar(yon) {
   const videolar = tumVideolar();
   if (videolar.length === 0) return null;
 
+  if (SITE_KURALI.sarmaYok) {
+    gostergeGuncelle(null, t('gostergeSarmaYok'));
+    return true;
+  }
+
   const video = aktifVideoBul(videolar);
   const saniye = Math.abs(parseFloat(aktifAyarlar.sarmaSuresi)) || 10;
   let hedef = video.currentTime + yon * saniye;
@@ -394,6 +408,10 @@ function donguleriDenetle() {
 function donguAyarla() {
   const videolar = tumVideolar();
   if (videolar.length === 0) return null;
+  if (SITE_KURALI.sarmaYok) {
+    gostergeGuncelle(null, t('gostergeSarmaYok'));
+    return true;
+  }
   const medya = aktifVideoBul(videolar);
   const d = donguler.get(medya);
   const simdi = medya.currentTime;
@@ -541,9 +559,14 @@ let sesKazanci = 1;
 let sesBaglami = null;
 const sesZincirleri = new WeakMap(); // video -> { kazanc, sinirlayici }
 
+function kopyaKorumaliMi(video) {
+  return !!SITE_KURALI.sesYok || !!video.mediaKeys;
+}
+
 function sesKaynagiGuvenliMi(video) {
   const kaynak = video.currentSrc || video.src;
   if (!kaynak) return false;
+  if (kopyaKorumaliMi(video)) return false;
   // YouTube gibi siteler videoyu MediaSource ile "blob:" adresinden oynatır: aynı köken
   if (kaynak.startsWith('blob:') || kaynak.startsWith('data:')) return true;
   try {
@@ -629,8 +652,9 @@ async function sesKazanciAyarla(oran, videolar = tumVideolar()) {
 
   if (yukseltilemeyen === videolar.length && oran > 1) {
     sesKazanci = oncekiKazanc; // Hiçbir videoya uygulanamadı; ayarı değiştirmiş sayma
-    gostergeGuncelle(null, t('gostergeSesYok'));
-    return { ses: sesKazanci, yukseltilemeyen, hata: 'kaynak' };
+    const koruma = videolar.some(kopyaKorumaliMi);
+    gostergeGuncelle(null, t(koruma ? 'sesKoruma' : 'gostergeSesYok'));
+    return { ses: sesKazanci, yukseltilemeyen, hata: koruma ? 'koruma' : 'kaynak' };
   }
   gostergeGuncelle(null, `🔊 ${t('yuzde', Math.round(oran * 100))}`);
   return { ses: sesKazanci, yukseltilemeyen, hata: null };
@@ -646,6 +670,9 @@ let gostergeGizleZamanlayici = null;
 function gostergeOlustur() {
   const indicator = document.createElement('div');
   indicator.id = 'pro-hiz-gostergesi';
+  // Ekran okuyucular hız değişikliğini sesli bildirsin
+  indicator.setAttribute('role', 'status');
+  indicator.setAttribute('aria-live', 'polite');
   if (POPOVER_DESTEKLI) indicator.setAttribute('popover', 'manual');
   // Popover'ın tarayıcı varsayılanlarını (ortalanmış konum, kenarlık, beyaz zemin) eziyoruz
   indicator.style.cssText = `

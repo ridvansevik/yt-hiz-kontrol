@@ -250,6 +250,18 @@
   "gostergeDonguKapali": {
     "message": "🔁 Loop off"
   },
+  "gostergeSarmaYok": {
+    "message": "⚠️ Seeking and looping aren't supported on this site"
+  },
+  "sesKoruma": {
+    "message": "🔇 This video is copy-protected, so its volume can't be boosted"
+  },
+  "hizKaydiriciEtiket": {
+    "message": "Playback speed"
+  },
+  "sesKaydiriciEtiket": {
+    "message": "Volume boost"
+  },
   "tekerlek": {
     "message": "Shift + mouse wheel"
   },

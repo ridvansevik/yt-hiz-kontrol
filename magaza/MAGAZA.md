@@ -48,6 +48,7 @@ YouTube'da, kurs sitelerinde ve video oynatan her sayfada hızı klavyeden yöne
 
 🔊 SES YÜKSELTME
 • Sessiz kaydedilmiş videoların sesini %300'e kadar yükselt; patlamayı önleyen sınırlayıcıyla
+• Kopya korumalı videolarda (Netflix, Disney+ gibi) ses yükseltme sesi kesmesin diye kendiliğinden kapalı
 
 📌 HER SİTEYE KENDİ HIZI
 • YouTube 1.75x, kurs sitesi 1.25x... Her site kendi hızını hatırlar
@@ -119,6 +120,7 @@ Control video speed from your keyboard on YouTube, course sites and any page tha
 
 🔊 VOLUME BOOST
 • Boost quiet videos up to 300%, with a limiter that prevents distortion
+• Automatically off for copy-protected videos (Netflix, Disney+ and others) so they never go silent
 
 📌 A SPEED FOR EVERY SITE
 • YouTube at 1.75x, a course site at 1.25x... every site remembers its own speed

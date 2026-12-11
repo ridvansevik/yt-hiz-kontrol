@@ -169,6 +169,7 @@ function siteSatiri(site, ekMetin, silBasligi, sil) {
   const dugme = document.createElement('button');
   dugme.textContent = '✕';
   dugme.title = silBasligi;
+  dugme.setAttribute('aria-label', `${silBasligi}: ${site}`);
   dugme.addEventListener('click', sil);
   li.appendChild(dugme);
   return li;

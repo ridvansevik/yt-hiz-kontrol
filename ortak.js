@@ -78,11 +78,13 @@ function t(anahtar, ...degerler) {
   return anahtar;
 }
 
-// HTML'deki data-i18n (metin), data-i18n-title ve data-i18n-placeholder işaretli öğeleri çevirir
+// HTML'deki data-i18n (metin), data-i18n-title, data-i18n-placeholder ve data-i18n-aria
+// (ekran okuyucu etiketi) işaretli öğeleri çevirir
 function sayfayiCevir(kok = document) {
   kok.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
   kok.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = t(e.dataset.i18nTitle); });
   kok.querySelectorAll('[data-i18n-placeholder]').forEach(e => { e.placeholder = t(e.dataset.i18nPlaceholder); });
+  kok.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
   document.documentElement.lang = t('dilKodu');
 }
 
