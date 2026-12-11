@@ -1,19 +1,5 @@
-// Varsayılan ayarlarımız
-const varsayilanAyarlar = {
-  tusArttir: 'Ctrl+ArrowUp',
-  tusAzalt: 'Ctrl+ArrowDown',
-  tusSifirla: 'R',
-  tusTercih: 'G',
-  tusIleri: 'Shift+ArrowRight',
-  tusGeri: 'Shift+ArrowLeft',
-  tusAcKapa: 'Alt+S',
-  hizAdimi: 0.25,
-  tercihHiz: 2,
-  sarmaSuresi: 10,
-  otomatikHizAktif: true, // Varsayılan olarak açık gelsin
-  sonKullanilanHiz: 1.0,  // Hafızada tutulacak son hız
-  siteBazliHiz: true      // Her site kendi hızını hatırlasın
-};
+// Varsayılan ayarlar ve sayı sınırları ortak.js'te (VARSAYILAN_AYARLAR, SAYI_SINIRLARI)
+const varsayilanAyarlar = VARSAYILAN_AYARLAR;
 
 // Kısayol kutusunun kimliği -> ayar adı ve hata mesajında görünecek adı
 const KISAYOL_KUTULARI = {
@@ -28,9 +14,9 @@ const KISAYOL_KUTULARI = {
 
 // Sayı kutusunun kimliği -> ayar adı, geçersiz girilirse kullanılacak değer, alt ve üst sınır
 const SAYI_KUTULARI = {
-  ayarAdim: { ayar: 'hizAdimi', varsayilan: 0.25, enAz: 0.05, enCok: 1 },
-  ayarTercihHiz: { ayar: 'tercihHiz', varsayilan: 2, enAz: 0.1, enCok: 16 },
-  ayarSarma: { ayar: 'sarmaSuresi', varsayilan: 10, enAz: 1, enCok: 600 }
+  ayarAdim: { ayar: 'hizAdimi', varsayilan: VARSAYILAN_AYARLAR.hizAdimi, ...SAYI_SINIRLARI.hizAdimi },
+  ayarTercihHiz: { ayar: 'tercihHiz', varsayilan: VARSAYILAN_AYARLAR.tercihHiz, ...SAYI_SINIRLARI.tercihHiz },
+  ayarSarma: { ayar: 'sarmaSuresi', varsayilan: VARSAYILAN_AYARLAR.sarmaSuresi, ...SAYI_SINIRLARI.sarmaSuresi }
 };
 
 function kisayolUret(e) {
@@ -64,8 +50,12 @@ Object.keys(KISAYOL_KUTULARI).forEach(id => {
   });
 });
 
+// Uyku modu notunda gösterilecek aç/kapa tuşu
+let acKapaTusu = VARSAYILAN_AYARLAR.tusAcKapa;
+
 // Menü açıldığında ayarları yükle
 chrome.storage.sync.get(varsayilanAyarlar, (ayarlar) => {
+  acKapaTusu = ayarlar.tusAcKapa;
   for (const [id, bilgi] of Object.entries(KISAYOL_KUTULARI)) {
     document.getElementById(id).value = ayarlar[bilgi.ayar];
   }
@@ -170,12 +160,19 @@ function paneliGoster(cevap) {
   hazirHizlarKutusu.querySelectorAll('button').forEach(dugme => {
     dugme.classList.toggle('secili', Math.abs(parseFloat(dugme.dataset.hiz) - hiz) < 0.001);
   });
-  panelMesaji.textContent = cevap.aktif ? '' : '💤 Kısayollar uyku modunda (Alt+S)';
+  panelMesaji.textContent = cevap.aktif ? '' : `💤 Kısayollar uyku modunda${acKapaTusu ? ` (${acKapaTusu})` : ''}`;
 }
 
 async function hizGonder(mesaj) {
   paneliGoster(await sekmeyeGonder(mesaj));
 }
+
+// Popup açıkken hız klavyeyle, tekerlekle ya da sitenin kendi menüsünden değişirse
+// içerik betiğinin rozet mesajı buraya da gelir; paneli anında güncelliyoruz.
+chrome.runtime.onMessage.addListener((mesaj, gonderen) => {
+  if (mesaj.tip !== 'rozet' || !gonderen.tab || gonderen.tab.id !== aktifSekmeId) return;
+  paneliGoster({ hiz: mesaj.hiz, aktif: mesaj.aktif !== false });
+});
 
 document.getElementById('hizlandirBtn').addEventListener('click', () => hizGonder({ tip: 'hizAdim', yon: 1 }));
 document.getElementById('yavaslatBtn').addEventListener('click', () => hizGonder({ tip: 'hizAdim', yon: -1 }));
@@ -225,6 +222,71 @@ function kapaliListeyiGoster() {
   });
 }
 
+// ---- Siteye kayıtlı hızlar (chrome.storage.local, "siteHizlari") ----
+const siteHizListesi = document.getElementById('siteHizListesi');
+let siteHizlari = {};
+let siteBazliHizAcik = true;
+
+function siteHizlariniGoster() {
+  // Sekmedeki sitenin satırı: "Bu siteye kayıtlı: 1.75x · Unut"
+  const kayitli = aktifSite ? siteHizlari[aktifSite] : undefined;
+  const satir = document.getElementById('siteHizSatiri');
+  satir.hidden = !(siteBazliHizAcik && typeof kayitli === 'number');
+  if (!satir.hidden) {
+    document.getElementById('siteHizMetni').textContent = `Bu siteye kayıtlı hız: ${kayitli}x`;
+  }
+
+  // Tüm kayıtlı siteler, alfabetik
+  siteHizListesi.innerHTML = '';
+  const siteler = Object.keys(siteHizlari).sort();
+  if (siteler.length === 0) {
+    siteHizListesi.innerHTML = '<li class="bos-liste" style="background:none">Kayıtlı site hızı yok.</li>';
+    return;
+  }
+  siteler.forEach(site => {
+    const li = document.createElement('li');
+    const ad = document.createElement('span');
+    ad.textContent = site;
+    const hiz = document.createElement('span');
+    hiz.className = 'liste-hiz';
+    hiz.textContent = `${siteHizlari[site]}x`;
+    const sil = document.createElement('button');
+    sil.textContent = '✕';
+    sil.title = 'Bu siteye kayıtlı hızı unut';
+    sil.addEventListener('click', () => siteHiziniUnut(site));
+    li.append(ad, hiz, sil);
+    siteHizListesi.appendChild(li);
+  });
+}
+
+function siteHiziniUnut(site) {
+  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    delete yerel.siteHizlari[site];
+    chrome.storage.local.set({ siteHizlari: yerel.siteHizlari });
+    // Liste, aşağıdaki storage.onChanged dinleyicisiyle yenilenir
+  });
+}
+
+document.getElementById('siteHizUnut').addEventListener('click', () => {
+  if (aktifSite) siteHiziniUnut(aktifSite);
+});
+
+// İçerik betiği hızı (gecikmeli) kaydettiğinde ya da başka yerden silindiğinde listeyi tazele
+chrome.storage.onChanged.addListener((degisiklikler, alan) => {
+  if (alan === 'local' && degisiklikler.siteHizlari) {
+    siteHizlari = degisiklikler.siteHizlari.newValue || {};
+    siteHizlariniGoster();
+  }
+  if (alan === 'sync' && degisiklikler.siteBazliHiz) {
+    siteBazliHizAcik = degisiklikler.siteBazliHiz.newValue;
+    siteHizlariniGoster();
+  }
+});
+
+document.getElementById('yedekBtn').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('yedek.html') });
+});
+
 function kapaliSitelerKaydet(yeniListe) {
   kapaliSiteler = yeniListe;
   chrome.storage.sync.set({ kapaliSiteler: yeniListe }, () => {
@@ -248,8 +310,15 @@ chrome.tabs.query({ active: true, currentWindow: true }, (sekmeler) => {
     aktifSite = siteAnahtariBul(sekme.url);
   }
 
-  chrome.storage.sync.get({ kapaliSiteler: [] }, (ayarlar) => {
+  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    siteHizlari = yerel.siteHizlari;
+    siteHizlariniGoster();
+  });
+
+  chrome.storage.sync.get({ kapaliSiteler: [], siteBazliHiz: true }, (ayarlar) => {
     kapaliSiteler = ayarlar.kapaliSiteler;
+    siteBazliHizAcik = ayarlar.siteBazliHiz;
+    siteHizlariniGoster();
     if (aktifSite) {
       siteSatiri.hidden = false;
       document.getElementById('siteAdi').textContent = aktifSite;

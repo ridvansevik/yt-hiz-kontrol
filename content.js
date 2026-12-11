@@ -1,11 +1,5 @@
 let eklentiAktif = true;
-let aktifAyarlar = {
-  tusArttir: 'Ctrl+ArrowUp', tusAzalt: 'Ctrl+ArrowDown', tusSifirla: 'R',
-  hizAdimi: 0.25, otomatikHizAktif: true, sonKullanilanHiz: 1.0,
-  siteBazliHiz: true, kapaliSiteler: [],
-  tusIleri: 'Shift+ArrowRight', tusGeri: 'Shift+ArrowLeft', sarmaSuresi: 10,
-  tusTercih: 'G', tercihHiz: 2, tusAcKapa: 'Alt+S'
-};
+let aktifAyarlar = { ...VARSAYILAN_AYARLAR }; // VARSAYILAN_AYARLAR ortak.js'ten gelir
 
 // Hangi sitede olduğumuz. Gömülü oynatıcılarda (iframe) da üst sayfanın adresini
 // kullanıyoruz ki ayarlar sekmede görünen siteye ait olsun. "www." atılır.
@@ -268,11 +262,13 @@ function sar(yon) {
 }
 
 // Eklenti simgesindeki hız rozetini güncellemesi için arka plana haber ver
-function rozetBildir(hiz) {
-  if (hiz === sonRozetHizi) return;
+// Aynı mesaj popup açıksa ona da ulaşır; popup hız panelini canlı günceller.
+// zorla: hız aynı kalsa da gönder (ör. uyku modu açılıp kapanınca popup'taki not değişsin)
+function rozetBildir(hiz, zorla = false) {
+  if (hiz === sonRozetHizi && !zorla) return;
   sonRozetHizi = hiz;
   try {
-    chrome.runtime.sendMessage({ tip: 'rozet', hiz }).catch(() => {});
+    chrome.runtime.sendMessage({ tip: 'rozet', hiz, aktif: eklentiAktif }).catch(() => {});
   } catch (hata) {
     // Eklenti yeniden yüklendiyse bağlantı kopmuştur
   }
@@ -421,6 +417,8 @@ window.addEventListener('keydown', (e) => {
     e.stopImmediatePropagation();
     eklentiAktif = !eklentiAktif;
     gostergeGuncelle(null, eklentiAktif ? "⚡ Eklenti Aktif" : "💤 Uyku Modu");
+    const videolar = tumVideolar();
+    if (videolar.length > 0) rozetBildir(aktifVideoBul(videolar).playbackRate, true);
     return;
   }
 

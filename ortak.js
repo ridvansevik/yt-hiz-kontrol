@@ -1,0 +1,27 @@
+// Eklentinin tüm parçalarının (içerik betiği, popup, yedek sayfası) paylaştığı varsayılan ayarlar.
+// Bunlar chrome.storage.sync'te tutulur ve cihazlar arasında eşitlenir.
+// Site hızları ayrıca chrome.storage.local'de "siteHizlari" altında tutulur (eşitlenmez).
+const VARSAYILAN_AYARLAR = Object.freeze({
+  tusArttir: 'Ctrl+ArrowUp',
+  tusAzalt: 'Ctrl+ArrowDown',
+  tusSifirla: 'R',
+  tusTercih: 'G',
+  tusIleri: 'Shift+ArrowRight',
+  tusGeri: 'Shift+ArrowLeft',
+  tusAcKapa: 'Alt+S',
+  hizAdimi: 0.25,
+  tercihHiz: 2,
+  sarmaSuresi: 10,
+  otomatikHizAktif: true, // Son hızı hatırla
+  sonKullanilanHiz: 1.0,  // Genel son hız (site bazlı kapalıyken ya da siteye kayıt yokken)
+  siteBazliHiz: true,     // Her site kendi hızını hatırlasın
+  kapaliSiteler: []       // Eklentinin hiç karışmadığı siteler
+});
+
+// Sayısal ayarların geçerli aralıkları (popup ve yedekten geri yükleme kullanır)
+const SAYI_SINIRLARI = Object.freeze({
+  hizAdimi: { enAz: 0.05, enCok: 1 },
+  tercihHiz: { enAz: 0.1, enCok: 16 },
+  sarmaSuresi: { enAz: 1, enCok: 600 },
+  sonKullanilanHiz: { enAz: 0.1, enCok: 16 }
+});

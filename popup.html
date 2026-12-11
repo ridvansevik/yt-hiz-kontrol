@@ -116,15 +116,35 @@
     .anahtar input:checked + span::before { transform: translateX(16px); }
 
     /* --- Kapalı siteler listesi --- */
-    #kapaliSiteListesi { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13px; }
-    #kapaliSiteListesi li {
+    .site-listesi { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13px; }
+    .site-listesi li {
       display: flex; justify-content: space-between; align-items: center;
       padding: 4px 6px; background-color: #121212; border-radius: 4px; margin-bottom: 4px;
     }
-    #kapaliSiteListesi li button {
+    .site-listesi li button {
       background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px;
     }
-    #kapaliSiteListesi li button:hover { color: #ff6b6b; }
+    .site-listesi li button:hover { color: #ff6b6b; }
+    .site-listesi .liste-hiz { color: #3ea6ff; margin-left: auto; margin-right: 8px; font-variant-numeric: tabular-nums; }
+
+    /* --- Siteye kayıtlı hız satırı --- */
+    .site-hiz-satiri {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: -6px 0 12px; font-size: 12px; color: #888;
+    }
+    .site-hiz-satiri[hidden] { display: none; }
+    .metin-dugme {
+      background: none; border: none; padding: 0;
+      color: #3ea6ff; font-size: 12px; cursor: pointer; text-decoration: underline;
+    }
+    .metin-dugme:hover { color: #65b8ff; }
+
+    .alt-dugme {
+      width: 100%; margin-top: 12px; padding: 8px;
+      background-color: #121212; color: #f1f1f1;
+      border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 13px;
+    }
+    .alt-dugme:hover { border-color: #3ea6ff; }
     .bos-liste { color: #777; font-size: 12px; margin-bottom: 8px; }
 
     /* --- Kısayol ayarları --- */
@@ -206,6 +226,10 @@
       <span></span>
     </label>
   </div>
+  <div class="site-hiz-satiri" id="siteHizSatiri" hidden>
+    <span id="siteHizMetni"></span>
+    <button class="metin-dugme" id="siteHizUnut" title="Bu siteye kayıtlı hızı sil; site genel hızla açılsın">Unut</button>
+  </div>
 
   <div id="hizPaneli" class="devre-disi">
     <div class="hiz-satiri hiz-kontrol">
@@ -277,10 +301,18 @@
   </details>
 
   <details>
-    <summary>🚫 Kapalı Siteler</summary>
-    <ul id="kapaliSiteListesi"></ul>
+    <summary>📌 Site Hızları</summary>
+    <ul id="siteHizListesi" class="site-listesi"></ul>
   </details>
 
+  <details>
+    <summary>🚫 Kapalı Siteler</summary>
+    <ul id="kapaliSiteListesi" class="site-listesi"></ul>
+  </details>
+
+  <button class="alt-dugme" id="yedekBtn">💾 Ayarları Yedekle / Geri Yükle</button>
+
+  <script src="ortak.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

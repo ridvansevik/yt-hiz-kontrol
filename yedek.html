@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayarları Yedekle / Geri Yükle – Pro Video Hız Kontrolü</title>
+  <link rel="icon" href="icons/simge32.png">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 16px;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #181818;
+      color: #f1f1f1;
+    }
+    main { width: 100%; max-width: 520px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .alt-baslik { color: #aaa; margin: 0 0 28px; font-size: 14px; }
+    section {
+      background-color: #202020;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    p { font-size: 14px; color: #ccc; line-height: 1.5; margin: 0 0 14px; }
+    button, .dosya-sec {
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: #3ea6ff;
+      color: #0f0f0f;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover, .dosya-sec:hover { background-color: #65b8ff; }
+    input[type="file"] { display: none; }
+    #sonuc {
+      font-size: 14px;
+      min-height: 20px;
+      white-space: pre-line;
+    }
+    #sonuc.basarili { color: #4caf50; }
+    #sonuc.hata { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>💾 Ayarları Yedekle / Geri Yükle</h1>
+    <p class="alt-baslik">Pro Video Hız Kontrolü</p>
+
+    <section>
+      <h2>Dışa aktar</h2>
+      <p>Kısayolları, hız ayarlarını, kapalı siteleri ve siteye kayıtlı hızları tek bir JSON dosyasına indirir.</p>
+      <button id="disaAktarBtn">Yedeği İndir</button>
+    </section>
+
+    <section>
+      <h2>Geri yükle</h2>
+      <p>Daha önce indirdiğin yedek dosyasını seç. Yedekteki ayarlar mevcutların yerine geçer;
+        siteye kayıtlı hızlar ise mevcutlarla birleştirilir (aynı site varsa yedekteki geçerli olur).</p>
+      <label class="dosya-sec" for="dosyaGirdisi">Yedek Dosyası Seç</label>
+      <input type="file" id="dosyaGirdisi" accept=".json,application/json">
+    </section>
+
+    <div id="sonuc" role="status"></div>
+  </main>
+
+  <script src="ortak.js"></script>
+  <script src="yedek.js"></script>
+</body>
+</html>
