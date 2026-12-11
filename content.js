@@ -272,35 +272,64 @@ chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
   cevapla({ hiz, aktif: eklentiAktif });
 });
 
+// Hız göstergesi. Tarayıcı destekliyorsa "popover" olarak üst katmanda (top layer) açılır:
+// böylece site tam ekrana kapsayıcıyı değil doğrudan <video> öğesini alsa bile görünür.
+// (Bir <video>'nun içine eklenen öğeler ekrana çizilmez.)
+const POPOVER_DESTEKLI = typeof HTMLElement.prototype.showPopover === 'function';
+let gostergeZamanlayici = null;
+let gostergeGizleZamanlayici = null;
+
+function gostergeOlustur() {
+  const indicator = document.createElement('div');
+  indicator.id = 'pro-hiz-gostergesi';
+  if (POPOVER_DESTEKLI) indicator.setAttribute('popover', 'manual');
+  // Popover'ın tarayıcı varsayılanlarını (ortalanmış konum, kenarlık, beyaz zemin) eziyoruz
+  indicator.style.cssText = `
+    position: fixed; inset: auto; top: 24px; right: 24px; margin: 0;
+    border: none; outline: none; overflow: visible;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #ffffff; padding: 10px 20px; border-radius: 8px;
+    font-family: 'YouTube Noto', Roboto, Arial, sans-serif;
+    font-size: 22px; font-weight: 500; line-height: normal; z-index: 2147483647;
+    pointer-events: none; transition: opacity 0.3s ease; opacity: 1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
+  `;
+  return indicator;
+}
+
 function gostergeGuncelle(hiz, ozelMesaj = null) {
   let indicator = document.getElementById('pro-hiz-gostergesi');
-  if (indicator && window.hizZamanlayici) clearTimeout(window.hizZamanlayici);
-
-  const targetContainer = document.fullscreenElement || document.body;
-
-  if (!indicator) {
-    indicator = document.createElement('div');
-    indicator.id = 'pro-hiz-gostergesi';
-    indicator.style.cssText = `
-      position: fixed; top: 24px; right: 24px;
-      background-color: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      color: #ffffff; padding: 10px 20px; border-radius: 8px;
-      font-family: 'YouTube Noto', Roboto, Arial, sans-serif;
-      font-size: 22px; font-weight: 500; z-index: 2147483647;
-      pointer-events: none; transition: opacity 0.3s ease; opacity: 1;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
-    `;
-    targetContainer.appendChild(indicator);
-  } else {
-    if (indicator.parentNode !== targetContainer) {
-      targetContainer.appendChild(indicator);
-    }
-    indicator.style.opacity = '1';
-  }
+  if (!indicator) indicator = gostergeOlustur();
+  clearTimeout(gostergeZamanlayici);
+  clearTimeout(gostergeGizleZamanlayici);
 
   indicator.textContent = ozelMesaj ? ozelMesaj : `${hiz.toFixed(2)}x`;
-  window.hizZamanlayici = setTimeout(() => { if (indicator) indicator.style.opacity = '0'; }, 1500);
+  indicator.style.opacity = '1';
+
+  if (POPOVER_DESTEKLI) {
+    const kok = document.body || document.documentElement;
+    if (indicator.parentNode !== kok) kok.appendChild(indicator);
+    // Üst katmanda en son açılan en üstte durur. Tam ekrana sonradan geçilmiş olabilir;
+    // kapatıp yeniden açarak göstergeyi tam ekran öğesinin üstüne getiriyoruz.
+    try {
+      if (indicator.matches(':popover-open')) indicator.hidePopover();
+      indicator.showPopover();
+    } catch (hata) {}
+  } else {
+    const hedef = document.fullscreenElement || document.body;
+    if (indicator.parentNode !== hedef) hedef.appendChild(indicator);
+  }
+
+  gostergeZamanlayici = setTimeout(() => {
+    indicator.style.opacity = '0';
+    // Solma bitince popover'ı kapat ki üst katmanda boşuna açık kalmasın
+    gostergeGizleZamanlayici = setTimeout(() => {
+      if (POPOVER_DESTEKLI && indicator.matches(':popover-open')) {
+        try { indicator.hidePopover(); } catch (hata) {}
+      }
+    }, 350);
+  }, 1500);
 }
 
 function kisayolUret(e) {
