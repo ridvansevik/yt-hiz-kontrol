@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Pro Video Hız Kontrolü",
+  "version": "4.4",
+  "description": "Tüm videolarda optimize hız kontrolü ve özelleştirilebilir kısayollar.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ]
+}

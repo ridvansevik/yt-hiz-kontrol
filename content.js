@@ -1,0 +1,392 @@
+let eklentiAktif = true;
+let aktifAyarlar = {
+  tusArttir: 'Ctrl+ArrowUp', tusAzalt: 'Ctrl+ArrowDown', tusSifirla: 'R',
+  hizAdimi: 0.25, otomatikHizAktif: true, sonKullanilanHiz: 1.0,
+  siteBazliHiz: true, kapaliSiteler: [],
+  tusIleri: 'Shift+ArrowRight', tusGeri: 'Shift+ArrowLeft', sarmaSuresi: 10,
+  tusTercih: 'G', tercihHiz: 2, tusAcKapa: 'Alt+S'
+};
+
+// Hangi sitede olduğumuz. Gömülü oynatıcılarda (iframe) da üst sayfanın adresini
+// kullanıyoruz ki ayarlar sekmede görünen siteye ait olsun. "www." atılır.
+function siteAnahtariBul() {
+  let adres = location.hostname;
+  const atalar = location.ancestorOrigins;
+  if (atalar && atalar.length > 0) {
+    try { adres = new URL(atalar[atalar.length - 1]).hostname; } catch (hata) {}
+  }
+  return adres.replace(/^www\./, '');
+}
+const SITE = siteAnahtariBul();
+let siteHizi = null; // Bu site için kayıtlı hız (yoksa null)
+
+function siteKapali() {
+  return (aktifAyarlar.kapaliSiteler || []).includes(SITE);
+}
+
+// Eklenti bu sayfada iş görmeli mi? (Alt+S uyku modu değil ve site kapalı listesinde değil)
+function calisiyor() {
+  return eklentiAktif && !siteKapali();
+}
+
+// Otomatik uygulanacak hız: siteye özel kayıt varsa o, yoksa genel son hız
+function hedefHiz() {
+  if (aktifAyarlar.siteBazliHiz && siteHizi !== null) return siteHizi;
+  return aktifAyarlar.sonKullanilanHiz;
+}
+
+// Eklentinin her videoya koyduğu son hız ve ne zaman koyduğu.
+// Site (ör. YouTube) bu hızı hemen ardından geri alırsa tekrar uygulamak için kullanılır.
+const bizimHizlar = new WeakMap();
+const KORUMA_SURESI_MS = 2000;
+let sonRozetHizi = null; // Rozete en son bildirilen hız (gereksiz mesajları önler)
+
+// Sayfa açıldığında hafızayı çek ve hemen kontrol et
+// Site hızları çok sayıda olabileceği için sync yerine local'de tutuluyor (sync'te öğe başı 8 KB sınırı var)
+chrome.storage.sync.get(aktifAyarlar, (ayarlar) => {
+  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    aktifAyarlar = ayarlar;
+    siteHizi = yerel.siteHizlari[SITE] ?? null;
+    otomatikHiziUygula(); // Sayfada halihazırda video varsa uygula
+  });
+});
+
+chrome.storage.onChanged.addListener((degisiklikler, alan) => {
+  if (alan === 'local') {
+    if (degisiklikler.siteHizlari) {
+      siteHizi = (degisiklikler.siteHizlari.newValue || {})[SITE] ?? null;
+    }
+    return;
+  }
+  if (alan !== 'sync') return;
+
+  const oncedenKapali = siteKapali();
+  for (let key in degisiklikler) {
+    aktifAyarlar[key] = degisiklikler[key].newValue;
+  }
+  // Site popup'tan kapatıldıysa rozeti gizle, yeniden açıldıysa hızı uygula
+  if (!oncedenKapali && siteKapali()) {
+    rozetBildir(1);
+  } else if (oncedenKapali && !siteKapali()) {
+    otomatikHiziUygula();
+  }
+});
+
+// Hızı tek bir videoya uygular ve koruma için kaydeder
+function videoyaHizUygula(video, hiz) {
+  bizimHizlar.set(video, { hiz, zaman: Date.now() });
+  if (video.playbackRate !== hiz) video.playbackRate = hiz;
+}
+
+// Son hızı hafızaya yazar. Shift+tekerlek saniyede onlarca değişiklik üretebilir;
+// chrome.storage.sync dakikada en fazla 120 yazmaya izin verdiği için yazmayı geciktiriyoruz.
+let kayitZamanlayici = null;
+function sonHiziKaydet(hiz) {
+  clearTimeout(kayitZamanlayici);
+  kayitZamanlayici = setTimeout(() => {
+    try {
+      if (aktifAyarlar.siteBazliHiz) {
+        chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+          yerel.siteHizlari[SITE] = hiz;
+          chrome.storage.local.set({ siteHizlari: yerel.siteHizlari });
+        });
+      } else {
+        chrome.storage.sync.set({ sonKullanilanHiz: hiz });
+      }
+    } catch (hata) {
+      // Eklenti yeniden yüklendiyse bu sayfadaki betiğin bağlantısı kopmuştur; sessizce geç
+    }
+  }, 800);
+}
+
+// --- OTOMATİK HIZ UYGULAYICI ---
+function otomatikHiziUygula() {
+  if (!calisiyor() || !aktifAyarlar.otomatikHizAktif) return;
+
+  // Sadece ilk videoyu değil, DOM'daki tüm videoları seç
+  const videolar = document.querySelectorAll('video');
+  const hiz = hedefHiz();
+  let islemYapildi = false;
+
+  videolar.forEach(video => {
+    if (video.playbackRate !== hiz) islemYapildi = true;
+    videoyaHizUygula(video, hiz);
+  });
+
+  if (videolar.length > 0) rozetBildir(hiz);
+
+  if (islemYapildi) {
+    console.log(`[Pro Video Hız] Otomatik hız uygulandı: ${hiz}x`);
+  }
+}
+
+// YouTube gibi sitelerde yeni videoya geçildiğini yakalayan dinleyiciler
+document.addEventListener('loadeddata', (e) => {
+  if (e.target.tagName === 'VIDEO') {
+    otomatikHiziUygula();
+  }
+}, true);
+
+// Shorts geçişlerinde videolar yeniden 'play' tetikler, bunu da yakalayalım
+document.addEventListener('play', (e) => {
+  if (e.target.tagName === 'VIDEO') {
+    otomatikHiziUygula();
+  }
+}, true);
+
+// Site, eklentinin koyduğu hızı birkaç saniye içinde geri alırsa (YouTube yeni videoda
+// 1x'e döndürebiliyor) hızı yeniden uygula. Daha sonraki değişiklikler kullanıcının
+// sitenin kendi menüsünden yaptığı seçim sayılır ve olduğu gibi bırakılır.
+document.addEventListener('ratechange', (e) => {
+  const video = e.target;
+  if (!video || video.tagName !== 'VIDEO') return;
+  if (siteKapali()) return;
+
+  if (eklentiAktif && aktifAyarlar.otomatikHizAktif) {
+    const kayit = bizimHizlar.get(video);
+    if (kayit && video.playbackRate !== kayit.hiz && Date.now() - kayit.zaman < KORUMA_SURESI_MS) {
+      video.playbackRate = kayit.hiz;
+      return;
+    }
+  }
+
+  // Hızı sitenin kendi menüsünden değiştirince de rozet doğru kalsın
+  if (!video.paused) rozetBildir(video.playbackRate);
+}, true);
+// -------------------------------------
+
+// --- HIZ AYARLAMA ---
+// Hız hesabını doğru yapmak için o an oynayan (aktif) videoyu baz al, yoksa ilkini kullan
+function aktifVideoBul(videolar) {
+  return Array.from(videolar).find(v => !v.paused) || videolar[0];
+}
+
+// Hız değiştiyse yeni hızı döner (sayfada video yoksa ya da uyku modundaysa null).
+// zorla: popup'tan gelen istekler uyku modunda da çalışsın diye.
+function hiziAyarla(yon, sifirla = false, zorla = false) {
+  if (!eklentiAktif && !zorla) return null;
+
+  // Tüm videoları al
+  const videolar = document.querySelectorAll('video');
+  if (videolar.length === 0) return null;
+
+  let mevcutHiz = aktifVideoBul(videolar).playbackRate;
+  let yeniHiz = 1.0;
+
+  if (!sifirla) {
+    let adim = parseFloat(aktifAyarlar.hizAdimi);
+    if (mevcutHiz < 1.0 || (mevcutHiz === 1.0 && yon < 0)) adim = Math.min(0.1, adim);
+    yeniHiz = mevcutHiz + (yon * adim);
+  }
+
+  return hizKoy(yeniHiz, videolar);
+}
+
+// Verilen hızı sayfadaki TÜM videolara uygular (Shorts önbellekleri dahil),
+// göstergeyi, hafızayı ve simge rozetini günceller. Uygulanan hızı döner.
+function hizKoy(hiz, videolar = document.querySelectorAll('video')) {
+  if (videolar.length === 0) return null;
+
+  hiz = Math.round(hiz * 100) / 100;
+  hiz = Math.max(0.1, Math.min(hiz, 16));
+
+  videolar.forEach(video => videoyaHizUygula(video, hiz));
+
+  gostergeGuncelle(hiz);
+  rozetBildir(hiz);
+
+  // Manuel hız değişimini hafızaya yaz
+  if (aktifAyarlar.otomatikHizAktif) {
+    if (aktifAyarlar.siteBazliHiz) siteHizi = hiz;
+    else aktifAyarlar.sonKullanilanHiz = hiz;
+    sonHiziKaydet(hiz);
+  }
+  return hiz;
+}
+
+// Tercih edilen hız ile önceki hız arasında gidip gelir.
+// İlk basışta tercih hıza geçer, tekrar basınca önceki hıza (yoksa 1x'e) döner.
+let tercihOncesiHiz = null;
+function tercihHizaGec() {
+  const videolar = document.querySelectorAll('video');
+  if (videolar.length === 0) return null;
+
+  const mevcutHiz = aktifVideoBul(videolar).playbackRate;
+  const tercih = parseFloat(aktifAyarlar.tercihHiz) || 2;
+
+  if (Math.abs(mevcutHiz - tercih) < 0.001) {
+    return hizKoy(tercihOncesiHiz ?? 1, videolar);
+  }
+  tercihOncesiHiz = mevcutHiz;
+  return hizKoy(tercih, videolar);
+}
+
+// O an oynayan videoyu ayarlardaki saniye kadar ileri (yon=1) ya da geri (yon=-1) sarar
+function sar(yon) {
+  const videolar = document.querySelectorAll('video');
+  if (videolar.length === 0) return null;
+
+  const video = aktifVideoBul(videolar);
+  const saniye = Math.abs(parseFloat(aktifAyarlar.sarmaSuresi)) || 10;
+  let hedef = video.currentTime + yon * saniye;
+  hedef = Math.max(0, hedef);
+  if (isFinite(video.duration)) hedef = Math.min(hedef, video.duration);
+  video.currentTime = hedef;
+
+  gostergeGuncelle(null, yon > 0 ? `⏩ +${saniye} sn` : `⏪ −${saniye} sn`);
+  return true;
+}
+
+// Eklenti simgesindeki hız rozetini güncellemesi için arka plana haber ver
+function rozetBildir(hiz) {
+  if (hiz === sonRozetHizi) return;
+  sonRozetHizi = hiz;
+  try {
+    chrome.runtime.sendMessage({ tip: 'rozet', hiz }).catch(() => {});
+  } catch (hata) {
+    // Eklenti yeniden yüklendiyse bağlantı kopmuştur
+  }
+}
+
+// Popup'tan gelen istekler. Bu çerçevede video yoksa cevap vermiyoruz ki
+// videonun olduğu çerçeve (ör. gömülü oynatıcı) cevap verebilsin.
+chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
+  const videolar = document.querySelectorAll('video');
+  if (videolar.length === 0) return;
+
+  if (siteKapali()) {
+    if (mesaj.tip === 'hizSor') cevapla({ kapali: true, hiz: aktifVideoBul(videolar).playbackRate });
+    return;
+  }
+
+  let hiz;
+  if (mesaj.tip === 'hizSor') {
+    hiz = aktifVideoBul(videolar).playbackRate;
+  } else if (mesaj.tip === 'hizKoy') {
+    hiz = hizKoy(parseFloat(mesaj.hiz), videolar);
+  } else if (mesaj.tip === 'hizAdim') {
+    hiz = hiziAyarla(mesaj.yon, false, true);
+  } else {
+    return;
+  }
+  cevapla({ hiz, aktif: eklentiAktif });
+});
+
+function gostergeGuncelle(hiz, ozelMesaj = null) {
+  let indicator = document.getElementById('pro-hiz-gostergesi');
+  if (indicator && window.hizZamanlayici) clearTimeout(window.hizZamanlayici);
+
+  const targetContainer = document.fullscreenElement || document.body;
+
+  if (!indicator) {
+    indicator = document.createElement('div');
+    indicator.id = 'pro-hiz-gostergesi';
+    indicator.style.cssText = `
+      position: fixed; top: 24px; right: 24px;
+      background-color: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: #ffffff; padding: 10px 20px; border-radius: 8px;
+      font-family: 'YouTube Noto', Roboto, Arial, sans-serif;
+      font-size: 22px; font-weight: 500; z-index: 2147483647;
+      pointer-events: none; transition: opacity 0.3s ease; opacity: 1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
+    `;
+    targetContainer.appendChild(indicator);
+  } else {
+    if (indicator.parentNode !== targetContainer) {
+      targetContainer.appendChild(indicator);
+    }
+    indicator.style.opacity = '1';
+  }
+
+  indicator.textContent = ozelMesaj ? ozelMesaj : `${hiz.toFixed(2)}x`;
+  window.hizZamanlayici = setTimeout(() => { if (indicator) indicator.style.opacity = '0'; }, 1500);
+}
+
+function kisayolUret(e) {
+  let tuslar = [];
+  if (e.ctrlKey) tuslar.push('Ctrl');
+  if (e.altKey) tuslar.push('Alt');
+  if (e.shiftKey) tuslar.push('Shift');
+  if (e.metaKey) tuslar.push('Meta');
+  let anaTus = e.key;
+
+  if (!anaTus) return null;
+
+  if (['Control', 'Alt', 'Shift', 'Meta'].includes(anaTus)) return null;
+  if (anaTus === ' ') anaTus = 'Space';
+  else if (anaTus.length === 1) anaTus = anaTus.toUpperCase();
+  tuslar.push(anaTus);
+  return tuslar.join('+');
+}
+
+// Yazı yazılan bir alanda mıyız? Shadow DOM içindeki kutuları da (ör. YouTube yorum kutusu) yakalar.
+function yaziAlaniMi(e) {
+  const hedef = (e.composedPath && e.composedPath()[0]) || e.target;
+  const eleman = hedef instanceof Element ? hedef : document.activeElement;
+  if (!eleman) return false;
+  return eleman.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(eleman.tagName);
+}
+
+// Shift+tekerlek: sadece sayfada video varken yakala, yoksa normal yatay kaydırma çalışsın
+let sonTekerlekZamani = 0;
+document.addEventListener('wheel', (e) => {
+  if (!calisiyor() || !e.shiftKey) return;
+  if (!document.querySelector('video')) return;
+
+  // Bazı tarayıcılar Shift+tekerleği yatay kaydırmaya (deltaX) çevirir
+  const delta = e.deltaY || e.deltaX;
+  if (!delta) return;
+
+  e.preventDefault();
+
+  // Dokunmatik yüzeyler tek harekette onlarca olay üretir; hızın uçmasını engelle
+  const simdi = Date.now();
+  if (simdi - sonTekerlekZamani < 60) return;
+  sonTekerlekZamani = simdi;
+
+  hiziAyarla(delta < 0 ? 1 : -1);
+}, { passive: false });
+
+// Yakalama aşamasında (capture) dinliyoruz ki kısayol sitenin kendi tuşlarından önce işlensin
+// ve eşleşirse siteye hiç ulaşmasın (ör. YouTube'da Ctrl+↑ sesi açmasın).
+window.addEventListener('keydown', (e) => {
+  if (yaziAlaniMi(e) || siteKapali()) return;
+
+  const basilanKombinasyon = kisayolUret(e);
+  if (!basilanKombinasyon) return;
+
+  if (aktifAyarlar.tusAcKapa && basilanKombinasyon === aktifAyarlar.tusAcKapa) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    eklentiAktif = !eklentiAktif;
+    gostergeGuncelle(null, eklentiAktif ? "⚡ Eklenti Aktif" : "💤 Uyku Modu");
+    return;
+  }
+
+  if (!eklentiAktif) return;
+
+  const isNumpadAdd = (e.code === 'NumpadAdd' && aktifAyarlar.tusArttir === '+');
+  const isNumpadSub = (e.code === 'NumpadSubtract' && aktifAyarlar.tusAzalt === '-');
+
+  let islendi = null;
+  if (basilanKombinasyon === aktifAyarlar.tusArttir || isNumpadAdd) {
+    islendi = hiziAyarla(1);
+  } else if (basilanKombinasyon === aktifAyarlar.tusAzalt || isNumpadSub) {
+    islendi = hiziAyarla(-1);
+  } else if (basilanKombinasyon === aktifAyarlar.tusSifirla) {
+    islendi = hiziAyarla(0, true);
+  } else if (basilanKombinasyon === aktifAyarlar.tusTercih) {
+    islendi = tercihHizaGec();
+  } else if (basilanKombinasyon === aktifAyarlar.tusIleri) {
+    islendi = sar(1);
+  } else if (basilanKombinasyon === aktifAyarlar.tusGeri) {
+    islendi = sar(-1);
+  }
+
+  // Sadece hız gerçekten değiştiyse tuşu siteden sakla; video olmayan sayfalarda tuş normal çalışır
+  if (islendi !== null) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+}, true);

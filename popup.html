@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 260px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #202020;
+      color: #f1f1f1;
+      margin: 0;
+    }
+    h3 {
+      margin-top: 0;
+      font-size: 16px;
+      text-align: center;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+    }
+
+    /* --- Hız paneli --- */
+    #hizPaneli.devre-disi .hiz-kontrol { opacity: 0.35; pointer-events: none; }
+    .hiz-satiri {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    #hizGostergesi {
+      font-size: 34px;
+      font-weight: 600;
+      color: #3ea6ff;
+      font-variant-numeric: tabular-nums;
+      min-width: 120px;
+      text-align: center;
+    }
+    .yuvarlak {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #555;
+      background-color: #121212;
+      color: #f1f1f1;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .yuvarlak:hover { background-color: #2a2a2a; border-color: #3ea6ff; }
+    #hizKaydirici {
+      width: 100%;
+      margin: 0 0 12px;
+      accent-color: #3ea6ff;
+      cursor: pointer;
+    }
+    .hazir-hizlar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .hazir-hizlar button {
+      padding: 6px 0;
+      background-color: #121212;
+      border: 1px solid #555;
+      border-radius: 4px;
+      color: #f1f1f1;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .hazir-hizlar button:hover { border-color: #3ea6ff; }
+    .hazir-hizlar button.secili {
+      background-color: #3ea6ff;
+      border-color: #3ea6ff;
+      color: #0f0f0f;
+      font-weight: bold;
+    }
+    #panelMesaji {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      min-height: 15px;
+      margin-top: 8px;
+    }
+
+    /* --- Site satırı --- */
+    .site-satiri {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .site-satiri[hidden] { display: none; }
+    #siteAdi {
+      color: #aaa;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .anahtar { position: relative; width: 34px; height: 18px; flex-shrink: 0; cursor: pointer; }
+    .anahtar input { opacity: 0; width: 0; height: 0; }
+    .anahtar span {
+      position: absolute; inset: 0;
+      background-color: #555; border-radius: 18px;
+      transition: background 0.2s;
+    }
+    .anahtar span::before {
+      content: ''; position: absolute; left: 2px; top: 2px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background-color: #f1f1f1; transition: transform 0.2s;
+    }
+    .anahtar input:checked + span { background-color: #3ea6ff; }
+    .anahtar input:checked + span::before { transform: translateX(16px); }
+
+    /* --- Kapalı siteler listesi --- */
+    #kapaliSiteListesi { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13px; }
+    #kapaliSiteListesi li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 6px; background-color: #121212; border-radius: 4px; margin-bottom: 4px;
+    }
+    #kapaliSiteListesi li button {
+      background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px;
+    }
+    #kapaliSiteListesi li button:hover { color: #ff6b6b; }
+    .bos-liste { color: #777; font-size: 12px; margin-bottom: 8px; }
+
+    /* --- Kısayol ayarları --- */
+    details {
+      margin-top: 12px;
+      border-top: 1px solid #444;
+      padding-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .ayar-grubu {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* Kombinasyon kutularının stili */
+    input[type="text"] {
+      width: 120px;
+      padding: 6px;
+      background-color: #121212;
+      border: 1px solid #555;
+      color: #3ea6ff;
+      text-align: center;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    input[type="text"]:focus {
+      border-color: #3ea6ff;
+      background-color: #1a1a1a;
+      outline: none;
+    }
+    input[type="number"] {
+      width: 50px;
+      padding: 4px;
+      background-color: #121212;
+      border: 1px solid #555;
+      color: #fff;
+      text-align: center;
+      border-radius: 4px;
+    }
+    #kaydetBtn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #3ea6ff;
+      color: #0f0f0f;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #kaydetBtn:hover { background-color: #65b8ff; }
+    .ipucu { font-size: 11px; color: #888; margin: -4px 0 12px; }
+    #durum {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #4caf50;
+      min-height: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h3>⚡ Video Hızı</h3>
+
+  <div class="site-satiri" id="siteSatiri" hidden>
+    <span id="siteAdi" title="Bu sitede eklentiyi aç / kapat"></span>
+    <label class="anahtar" title="Bu sitede eklentiyi aç / kapat">
+      <input type="checkbox" id="siteEtkin">
+      <span></span>
+    </label>
+  </div>
+
+  <div id="hizPaneli" class="devre-disi">
+    <div class="hiz-satiri hiz-kontrol">
+      <button class="yuvarlak" id="yavaslatBtn" title="Yavaşlat">−</button>
+      <div id="hizGostergesi">–</div>
+      <button class="yuvarlak" id="hizlandirBtn" title="Hızlandır">+</button>
+    </div>
+    <input type="range" id="hizKaydirici" class="hiz-kontrol" min="0.25" max="4" step="0.05" value="1">
+    <div class="hazir-hizlar hiz-kontrol" id="hazirHizlar"></div>
+    <div id="panelMesaji">Video aranıyor…</div>
+  </div>
+
+  <details>
+    <summary>⚙️ Kısayol Ayarları</summary>
+
+    <div class="ayar-grubu">
+      <label>Hızlandır:</label>
+      <input type="text" id="btnArttir" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <div class="ayar-grubu">
+      <label>Yavaşlat:</label>
+      <input type="text" id="btnAzalt" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <div class="ayar-grubu">
+      <label>1x Sıfırla:</label>
+      <input type="text" id="btnSifirla" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <div class="ayar-grubu">
+      <label>Tercih Hız:</label>
+      <input type="text" id="btnTercih" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <div class="ayar-grubu">
+      <label>İleri Sar:</label>
+      <input type="text" id="btnIleri" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <div class="ayar-grubu">
+      <label>Geri Sar:</label>
+      <input type="text" id="btnGeri" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <div class="ayar-grubu">
+      <label>Aç / Kapat:</label>
+      <input type="text" id="btnAcKapa" readonly placeholder="Tıklayıp tuşa bas">
+    </div>
+    <p class="ipucu">Kutuya tıklayıp tuşa bas. Silmek için Backspace.</p>
+
+    <div class="ayar-grubu">
+      <label>Değişim Adımı:</label>
+      <input type="number" id="ayarAdim" step="0.05" min="0.05" max="1">
+    </div>
+    <div class="ayar-grubu">
+      <label>Tercih Hızı (x):</label>
+      <input type="number" id="ayarTercihHiz" step="0.05" min="0.1" max="16">
+    </div>
+    <div class="ayar-grubu">
+      <label>Sarma (sn):</label>
+      <input type="number" id="ayarSarma" step="1" min="1" max="600">
+    </div>
+    <div class="ayar-grubu" style="justify-content: flex-start;">
+      <input type="checkbox" id="otomatikHiz" style="width: auto; margin-right: 8px; cursor: pointer;">
+      <label for="otomatikHiz" style="cursor: pointer; font-size: 14px;">Son Hızı Hatırla</label>
+    </div>
+    <div class="ayar-grubu" style="justify-content: flex-start;">
+      <input type="checkbox" id="siteBazliHiz" style="width: auto; margin-right: 8px; cursor: pointer;">
+      <label for="siteBazliHiz" style="cursor: pointer; font-size: 14px;">Her siteye ayrı hız</label>
+    </div>
+
+    <button id="kaydetBtn">Ayarları Kaydet</button>
+    <div id="durum"></div>
+  </details>
+
+  <details>
+    <summary>🚫 Kapalı Siteler</summary>
+    <ul id="kapaliSiteListesi"></ul>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>
