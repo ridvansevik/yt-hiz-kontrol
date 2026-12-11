@@ -108,7 +108,8 @@ function otomatikHiziUygula() {
 // --- VİDEO OLAYLARI ---
 // Yeni videoya geçiş (loadeddata) ve Shorts geçişlerindeki yeniden oynatma (play)
 function videoOlayi(e) {
-  if (e.target.tagName !== 'VIDEO') return;
+  if (!medyaMi(e.target)) return;
+  medyaVarBildir(e.type === 'play');
   otomatikHiziUygula();
   // Ses yükseltme açıksa sonradan gelen videolar da (ör. sıradaki Shorts) yükseltilsin
   if (sesKazanci > 1) videoyaSesUygula(e.target);
@@ -119,7 +120,7 @@ function videoOlayi(e) {
 // sitenin kendi menüsünden yaptığı seçim sayılır ve olduğu gibi bırakılır.
 function hizDegisti(e) {
   const video = e.target;
-  if (!video || video.tagName !== 'VIDEO') return;
+  if (!medyaMi(video)) return;
   if (siteKapali()) return;
 
   if (eklentiAktif && aktifAyarlar.otomatikHizAktif) {
@@ -159,7 +160,7 @@ let biriken = 0;                   // Henüz kaydedilmemiş kazanç (saniye)
 
 function zamanOlc(e) {
   const video = e.target;
-  if (!video || video.tagName !== 'VIDEO') return;
+  if (!medyaMi(video)) return;
   const konum = video.currentTime;
   const onceki = sonKonumlar.get(video);
   sonKonumlar.set(video, konum);
@@ -177,7 +178,7 @@ function zamanOlc(e) {
 
 // Sarma/atlama sırasında aradaki farkı kazanç sanmamak için
 function konumuUnut(e) {
-  if (e.target && e.target.tagName === 'VIDEO') sonKonumlar.delete(e.target);
+  if (e.target && (e.target.tagName === 'VIDEO' || e.target.tagName === 'AUDIO')) sonKonumlar.delete(e.target);
 }
 
 function zamaniKaydet() {
@@ -204,13 +205,25 @@ window.addEventListener('pagehide', zamaniKaydet);
 document.addEventListener('visibilitychange', () => { if (document.hidden) zamaniKaydet(); });
 
 // --- VİDEO BULMA ---
-// Sayfadaki tüm videolar; bazı oynatıcıların (açık) shadow DOM'u içindekiler dahil.
+// Videolar ve ses oynatıcıları (podcast, sesli kitap siteleri <audio> kullanır).
+// Sayfalardaki <audio> öğelerinin çoğu bildirim/tıklama sesidir; onları saymamak için
+// yalnızca oynatıcı gibi görünenleri alıyoruz: denetimleri görünen ya da oynatılmış,
+// 10 saniyeden kısa olmayan sesler. Aksi halde kısayollar sıradan sayfalarda tuşları yutardı.
+function medyaMi(eleman) {
+  if (!eleman || !eleman.tagName) return false;
+  if (eleman.tagName === 'VIDEO') return true;
+  if (eleman.tagName !== 'AUDIO') return false;
+  if (Number.isFinite(eleman.duration) && eleman.duration < 10) return false;
+  return eleman.controls || !eleman.paused || eleman.currentTime > 0;
+}
+
+// Sayfadaki tüm videolar ve ses oynatıcıları; bazı oynatıcıların (açık) shadow DOM'u içindekiler dahil.
 // "Kapalı" (closed) shadow DOM'a tarayıcı izin vermediği için oradaki videolara erişilemez.
 let yeniKokBulundu = false;
 function tumVideolar() {
   const videolar = [];
   const tara = (kok) => {
-    kok.querySelectorAll('video').forEach(video => videolar.push(video));
+    kok.querySelectorAll('video, audio').forEach(medya => { if (medyaMi(medya)) videolar.push(medya); });
     kok.querySelectorAll('*').forEach(eleman => {
       if (eleman.shadowRoot) {
         if (kokuDinle(eleman.shadowRoot)) yeniKokBulundu = true;
@@ -228,7 +241,7 @@ function tumVideolar() {
 let kesifZamanlayici = null;
 function shadowKesfet() {
   yeniKokBulundu = false;
-  tumVideolar();
+  if (tumVideolar().length > 0) medyaVarBildir();
   if (yeniKokBulundu) otomatikHiziUygula();
 }
 [1500, 4000].forEach(ms => setTimeout(shadowKesfet, ms));
@@ -323,6 +336,51 @@ function sar(yon) {
 // Eklenti simgesindeki hız rozetini güncellemesi için arka plana haber ver
 // Aynı mesaj popup açıksa ona da ulaşır; popup hız panelini canlı günceller.
 // zorla: hız aynı kalsa da gönder (ör. uyku modu açılıp kapanınca popup'taki not değişsin)
+// --- ÇERÇEVELER ARASI KISAYOL İLETİMİ ---
+// Gömülü bir oynatıcıda (ör. bir blogdaki YouTube videosu) video ayrı bir çerçevededir.
+// Odak ana sayfadayken basılan tuş, videonun olmadığı çerçeveye gelir. Bu durumda komutu
+// arka plan betiği üzerinden videolu çerçeveye iletiyoruz. Arka plan, sekmede hangi
+// çerçevelerde medya olduğunu ve en son hangisinin oynadığını tutar.
+let sekmedeMedyaVar = false;   // Bu sekmenin herhangi bir çerçevesinde medya bulundu mu
+let sonMedyaBildirimi = 0;
+
+function medyaVarBildir(oynuyor = false) {
+  // Oynatma her seferinde bildirilir (hedef çerçeve seçimi için); varlık bilgisi seyrek
+  if (!oynuyor && Date.now() - sonMedyaBildirimi < 10000) return;
+  sonMedyaBildirimi = Date.now();
+  sekmedeMedyaVar = true;
+  try {
+    chrome.runtime.sendMessage({ tip: 'medyaVar', oynuyor }).catch(() => {});
+  } catch (hata) {}
+}
+
+function komutuIlet(komut, ekstra = {}) {
+  try {
+    chrome.runtime.sendMessage({ tip: 'kisayolIlet', komut, ...ekstra }).catch(() => {});
+  } catch (hata) {}
+}
+
+// Kısayol komutunu bu çerçevede çalıştırır; medya yoksa null döner
+function komutCalistir(komut) {
+  switch (komut) {
+    case 'arttir': return hiziAyarla(1);
+    case 'azalt': return hiziAyarla(-1);
+    case 'sifirla': return hiziAyarla(0, true);
+    case 'tercih': return tercihHizaGec();
+    case 'ileri': return sar(1);
+    case 'geri': return sar(-1);
+  }
+  return null;
+}
+
+// Uyku modu sekmenin tüm çerçevelerinde aynı olsun
+function uykuDurumunuUygula(aktif, goster) {
+  eklentiAktif = aktif;
+  const videolar = tumVideolar();
+  if (videolar.length > 0) rozetBildir(aktifVideoBul(videolar).playbackRate, true);
+  if (goster) gostergeGuncelle(null, aktif ? "⚡ Eklenti Aktif" : "💤 Uyku Modu");
+}
+
 function rozetBildir(hiz, zorla = false) {
   if (hiz === sonRozetHizi && !zorla) return;
   sonRozetHizi = hiz;
@@ -336,8 +394,25 @@ function rozetBildir(hiz, zorla = false) {
 // Popup'tan gelen istekler. Bu çerçevede video yoksa cevap vermiyoruz ki
 // videonun olduğu çerçeve (ör. gömülü oynatıcı) cevap verebilsin.
 chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
+  // Arka plandan: sekmenin başka bir çerçevesinde medya bulundu
+  if (mesaj.tip === 'sekmeMedyasi') {
+    sekmedeMedyaVar = true;
+    return;
+  }
+  // Arka plandan: başka bir çerçevede basılan uyku modu tuşu
+  if (mesaj.tip === 'uykuDurumu') {
+    uykuDurumunuUygula(!!mesaj.aktif, tumVideolar().length > 0);
+    return;
+  }
+
   const videolar = tumVideolar();
   if (videolar.length === 0) return;
+
+  // Arka plandan: medyasız bir çerçevede basılıp buraya iletilen kısayol
+  if (mesaj.tip === 'kisayol') {
+    if (eklentiAktif && !siteKapali()) komutCalistir(mesaj.komut);
+    return;
+  }
 
   if (siteKapali()) {
     if (mesaj.tip === 'hizSor') cevapla({ kapali: true, hiz: aktifVideoBul(videolar).playbackRate });
@@ -591,10 +666,11 @@ window.addEventListener('keydown', (e) => {
   if (aktifAyarlar.tusAcKapa && basilanKombinasyon === aktifAyarlar.tusAcKapa) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    eklentiAktif = !eklentiAktif;
-    gostergeGuncelle(null, eklentiAktif ? "⚡ Eklenti Aktif" : "💤 Uyku Modu");
-    const videolar = tumVideolar();
-    if (videolar.length > 0) rozetBildir(aktifVideoBul(videolar).playbackRate, true);
+    const yeniDurum = !eklentiAktif;
+    // Göstergeyi medyanın olduğu çerçeve gösterir; sekmede hiç medya yoksa burada göster
+    const buradaMedyaVar = tumVideolar().length > 0;
+    uykuDurumunuUygula(yeniDurum, buradaMedyaVar || !sekmedeMedyaVar);
+    if (sekmedeMedyaVar) komutuIlet('uyku', { aktif: yeniDurum });
     return;
   }
 
@@ -603,22 +679,24 @@ window.addEventListener('keydown', (e) => {
   const isNumpadAdd = (e.code === 'NumpadAdd' && aktifAyarlar.tusArttir === '+');
   const isNumpadSub = (e.code === 'NumpadSubtract' && aktifAyarlar.tusAzalt === '-');
 
-  let islendi = null;
-  if (basilanKombinasyon === aktifAyarlar.tusArttir || isNumpadAdd) {
-    islendi = hiziAyarla(1);
-  } else if (basilanKombinasyon === aktifAyarlar.tusAzalt || isNumpadSub) {
-    islendi = hiziAyarla(-1);
-  } else if (basilanKombinasyon === aktifAyarlar.tusSifirla) {
-    islendi = hiziAyarla(0, true);
-  } else if (basilanKombinasyon === aktifAyarlar.tusTercih) {
-    islendi = tercihHizaGec();
-  } else if (basilanKombinasyon === aktifAyarlar.tusIleri) {
-    islendi = sar(1);
-  } else if (basilanKombinasyon === aktifAyarlar.tusGeri) {
-    islendi = sar(-1);
+  let komut = null;
+  if (basilanKombinasyon === aktifAyarlar.tusArttir || isNumpadAdd) komut = 'arttir';
+  else if (basilanKombinasyon === aktifAyarlar.tusAzalt || isNumpadSub) komut = 'azalt';
+  else if (basilanKombinasyon === aktifAyarlar.tusSifirla) komut = 'sifirla';
+  else if (basilanKombinasyon === aktifAyarlar.tusTercih) komut = 'tercih';
+  else if (basilanKombinasyon === aktifAyarlar.tusIleri) komut = 'ileri';
+  else if (basilanKombinasyon === aktifAyarlar.tusGeri) komut = 'geri';
+  if (!komut) return;
+
+  let islendi = komutCalistir(komut);
+
+  // Bu çerçevede medya yok ama sekmenin başka bir çerçevesinde var: oraya ilet
+  if (islendi === null && sekmedeMedyaVar && tumVideolar().length === 0) {
+    komutuIlet(komut);
+    islendi = true;
   }
 
-  // Sadece hız gerçekten değiştiyse tuşu siteden sakla; video olmayan sayfalarda tuş normal çalışır
+  // Sadece komut bir medyaya ulaştıysa tuşu siteden sakla; medya olmayan sayfalarda tuş normal çalışır
   if (islendi !== null) {
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -632,5 +710,13 @@ chrome.storage.sync.get(aktifAyarlar, (ayarlar) => {
     aktifAyarlar = ayarlar;
     siteHizi = yerel.siteHizlari[SITE] ?? null;
     otomatikHiziUygula(); // Sayfada halihazırda video varsa uygula
+    if (tumVideolar().length > 0) medyaVarBildir();
   });
 });
+
+// Sekmenin başka bir çerçevesinde zaten medya var mı? (Bu çerçeve sonradan yüklenmiş olabilir)
+try {
+  chrome.runtime.sendMessage({ tip: 'sekmeMedyasiSor' }).then(cevap => {
+    if (cevap && cevap.var) sekmedeMedyaVar = true;
+  }).catch(() => {});
+} catch (hata) {}

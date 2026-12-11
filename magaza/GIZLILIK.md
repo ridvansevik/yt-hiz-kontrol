@@ -24,7 +24,14 @@ bu listeyi istediğin an Ayarlar sayfasından tek tek ya da tümüyle silebilirs
 - **storage:** Yukarıdaki ayarları saklamak için.
 - **activeTab:** Araç çubuğu penceresini açtığında o sekmenin alan adını göstermek için.
 - **Tüm sitelerde çalışma:** Video her sitede bulunabildiği için. Eklenti sayfalarda yalnızca
-  `<video>` öğelerinin hızını, konumunu ve ses kazancını değiştirir; sayfa içeriğini okumaz.
+  `<video>` ve oynatıcı olarak kullanılan `<audio>` öğelerinin hızını, konumunu ve ses kazancını
+  değiştirir; sayfa içeriğini okumaz.
+
+## Geçici sekme bilgisi
+Gömülü oynatıcılarda kısayolları videonun bulunduğu çerçeveye iletebilmek için eklenti, açık
+sekmelerde hangi çerçevede medya olduğunu `chrome.storage.session`'da tutar. Bu kayıt yalnızca
+sekme ve çerçeve numaralarından oluşur (adres ya da içerik yoktur), sekme kapanınca ya da başka
+sayfaya geçince silinir ve tarayıcı kapanınca tamamen kaybolur.
 
 ## Yedekleme
 "Yedeği indir" düğmesi ayarlarını bilgisayarına bir JSON dosyası olarak kaydeder. Bu dosya

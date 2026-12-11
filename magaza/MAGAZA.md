@@ -35,6 +35,10 @@ YouTube'da, kurs sitelerinde ve video oynatan her sayfada hızı klavyeden yöne
 • G ile tercih ettiğin hıza (ör. 2x) geç, tekrar bas önceki hıza dön
 • 0.1x ile 16x arası; ekranın köşesinde kısa bir hız göstergesi (tam ekranda da)
 
+🌐 HER YERDE ÇALIŞIR
+• Bloglardaki ve haber sitelerindeki gömülü videolar: odak sayfadayken bile kısayollar videoya ulaşır
+• Podcast ve sesli kitap siteleri: ses oynatıcılarında da hız, sarma ve ses yükseltme
+
 ⏩ SARMA
 • Shift+→ / Shift+← ile 10 saniye ileri ya da geri (süre ayarlanabilir)
 
@@ -106,7 +110,7 @@ Araç çubuğu penceresi açıldığında, o sekmenin alan adını göstermek ve
 
 **Ana makine izni (content_scripts: <all_urls>)**
 ```
-Video her sitede bulunabildiği için (YouTube, kurs ve haber siteleri, gömülü oynatıcılar) içerik betiğinin her sayfada ve çerçevede çalışması gerekir. Betik yalnızca sayfadaki <video> öğelerinin oynatma hızını, konumunu ve ses kazancını değiştirir; sayfa içeriğini okumaz, kaydetmez ve hiçbir yere göndermez.
+Video her sitede bulunabildiği için (YouTube, kurs ve haber siteleri, gömülü oynatıcılar) içerik betiğinin her sayfada ve çerçevede çalışması gerekir. Betik yalnızca sayfadaki <video> ve oynatıcı olarak kullanılan <audio> öğelerinin oynatma hızını, konumunu ve ses kazancını değiştirir; sayfa içeriğini okumaz, kaydetmez ve hiçbir yere göndermez.
 ```
 
 ### Uzaktan kod (Remote code)

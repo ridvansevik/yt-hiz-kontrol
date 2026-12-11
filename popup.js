@@ -66,7 +66,7 @@ function paneliGoster(cevap) {
   if (!cevap || typeof cevap.hiz !== 'number') {
     hizPaneli.classList.add('devre-disi');
     hizGostergesi.textContent = '–';
-    panelMesaji.textContent = 'Bu sekmede video bulunamadı. Sayfayı yenilemeyi dene.';
+    panelMesaji.textContent = 'Bu sekmede video ya da ses oynatıcı bulunamadı. Sayfayı yenilemeyi dene.';
     return;
   }
 
