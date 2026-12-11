@@ -79,7 +79,34 @@ function paneliGoster(cevap) {
   });
   const tus = ayarlar.tusAcKapa;
   panelMesaji.textContent = cevap.aktif ? '' : `💤 Kısayollar uyku modunda${tus ? ` (${tus})` : ''}`;
+
+  if (typeof cevap.ses === 'number') sesGoster(cevap.ses);
+  if (cevap.hata === 'etkilesim') {
+    panelMesaji.textContent = '🔇 Ses yükseltmek için önce sayfada bir yere tıkla';
+  } else if (cevap.hata === 'kaynak') {
+    panelMesaji.textContent = '🔇 Bu video başka bir siteden geldiği için sesi yükseltilemiyor';
+  }
 }
+
+// ================= SES YÜKSELTME =================
+const sesKaydirici = document.getElementById('sesKaydirici');
+const sesDegeri = document.getElementById('sesDegeri');
+
+function sesGoster(oran) {
+  const yuzde = Math.round(oran * 100);
+  sesKaydirici.value = yuzde;
+  sesDegeri.textContent = `%${yuzde}`;
+  sesDegeri.classList.toggle('yuksek', yuzde > 100);
+}
+
+// Kaydırırken değer anında yazılsın; ses bırakınca uygulansın (her adımda zincir kurmasın)
+sesKaydirici.addEventListener('input', () => {
+  sesDegeri.textContent = `%${sesKaydirici.value}`;
+  sesDegeri.classList.toggle('yuksek', sesKaydirici.value > 100);
+});
+sesKaydirici.addEventListener('change', () => {
+  hizGonder({ tip: 'sesKoy', oran: sesKaydirici.value / 100 });
+});
 
 async function hizGonder(mesaj) {
   paneliGoster(await sekmeyeGonder(mesaj));

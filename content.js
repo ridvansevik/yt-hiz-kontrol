@@ -108,7 +108,10 @@ function otomatikHiziUygula() {
 // --- VİDEO OLAYLARI ---
 // Yeni videoya geçiş (loadeddata) ve Shorts geçişlerindeki yeniden oynatma (play)
 function videoOlayi(e) {
-  if (e.target.tagName === 'VIDEO') otomatikHiziUygula();
+  if (e.target.tagName !== 'VIDEO') return;
+  otomatikHiziUygula();
+  // Ses yükseltme açıksa sonradan gelen videolar da (ör. sıradaki Shorts) yükseltilsin
+  if (sesKazanci > 1) videoyaSesUygula(e.target);
 }
 
 // Site, eklentinin koyduğu hızı birkaç saniye içinde geri alırsa (YouTube yeni videoda
@@ -285,6 +288,14 @@ chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
     return;
   }
 
+  // Ses yükseltme eşzamansız (AudioContext'in başlatılmasını bekler); cevap sonra gelir
+  if (mesaj.tip === 'sesKoy') {
+    sesKazanciAyarla(parseFloat(mesaj.oran), videolar).then(sonuc => {
+      cevapla({ ...sonuc, hiz: aktifVideoBul(videolar).playbackRate, aktif: eklentiAktif });
+    });
+    return true; // Chrome'a cevabın sonra geleceğini söyler
+  }
+
   let hiz;
   if (mesaj.tip === 'hizSor') {
     hiz = aktifVideoBul(videolar).playbackRate;
@@ -295,8 +306,117 @@ chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
   } else {
     return;
   }
-  cevapla({ hiz, aktif: eklentiAktif });
+  cevapla({ hiz, aktif: eklentiAktif, ses: sesKazanci });
 });
+
+// --- SES YÜKSELTME (Web Audio) ---
+// Video sesi bir kazanç (gain) düğümünden geçirilerek %300'e kadar yükseltilir.
+// Bu sayfa oturumuna özeldir, kaydedilmez: sayfa yenilenince %100'e döner.
+//
+// İki tuzak var:
+// 1) Başka bir siteden CORS izni olmadan yüklenen videoyu Web Audio'ya bağlamak,
+//    tarayıcının güvenlik kuralı yüzünden sesi tamamen keser ve bu geri alınamaz.
+//    O yüzden yalnızca kaynağı güvenli olan videolara dokunuyoruz.
+// 2) Sayfayla etkileşim olmadan oluşturulan AudioContext "askıda" başlar; video ona
+//    bağlanırsa ses kesilir. Bağlamadan önce gerçekten çalıştığını doğruluyoruz.
+let sesKazanci = 1;
+let sesBaglami = null;
+const sesZincirleri = new WeakMap(); // video -> { kazanc, sinirlayici }
+
+function sesKaynagiGuvenliMi(video) {
+  const kaynak = video.currentSrc || video.src;
+  if (!kaynak) return false;
+  // YouTube gibi siteler videoyu MediaSource ile "blob:" adresinden oynatır: aynı köken
+  if (kaynak.startsWith('blob:') || kaynak.startsWith('data:')) return true;
+  try {
+    if (new URL(kaynak, location.href).origin === location.origin) return true;
+  } catch (hata) {
+    return false;
+  }
+  // Başka kökenden ama crossorigin özniteliğiyle (CORS izniyle) yüklendiyse sorun yok
+  return video.crossOrigin === 'anonymous' || video.crossOrigin === 'use-credentials';
+}
+
+async function sesBaglaminiHazirla() {
+  if (!sesBaglami) {
+    try {
+      sesBaglami = new AudioContext();
+    } catch (hata) {
+      return false;
+    }
+  }
+  if (sesBaglami.state !== 'running') {
+    // Kullanıcı etkileşimi yoksa resume() hiç sonuçlanmayabilir; kısa süre bekleyip vazgeç
+    await Promise.race([sesBaglami.resume().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
+  }
+  return sesBaglami.state === 'running';
+}
+
+// Videonun ses zincirini kurar (bir kez) ve kazancı ayarlar. Uygulanamazsa false.
+function videoyaSesUygula(video) {
+  let zincir = sesZincirleri.get(video);
+  if (!zincir) {
+    if (sesKazanci === 1) return true; // Hiç bağlanmamış video zaten %100
+    if (!sesBaglami || sesBaglami.state !== 'running' || !sesKaynagiGuvenliMi(video)) return false;
+    try {
+      const kaynak = sesBaglami.createMediaElementSource(video);
+      const kazanc = sesBaglami.createGain();
+      // Yükseltilmiş seste patlamayı (clipping) önleyen sınırlayıcı
+      const sinirlayici = sesBaglami.createDynamicsCompressor();
+      sinirlayici.threshold.value = -6;
+      sinirlayici.knee.value = 6;
+      sinirlayici.ratio.value = 12;
+      sinirlayici.attack.value = 0.003;
+      sinirlayici.release.value = 0.25;
+      kaynak.connect(kazanc);
+      zincir = { kazanc, sinirlayici, sinirlayiciDa: null };
+      sesZincirleri.set(video, zincir);
+    } catch (hata) {
+      // Site sesi zaten kendi Web Audio zincirine bağlamış olabilir
+      return false;
+    }
+  }
+
+  // %100'de sınırlayıcıyı devre dışı bırak ki ses hiç değişmesin
+  const sinirlayiciGerekli = sesKazanci > 1;
+  if (zincir.sinirlayiciDa !== sinirlayiciGerekli) {
+    zincir.kazanc.disconnect();
+    if (sinirlayiciGerekli) {
+      zincir.kazanc.connect(zincir.sinirlayici);
+      zincir.sinirlayici.connect(sesBaglami.destination);
+    } else {
+      zincir.sinirlayici.disconnect();
+      zincir.kazanc.connect(sesBaglami.destination);
+    }
+    zincir.sinirlayiciDa = sinirlayiciGerekli;
+  }
+  zincir.kazanc.gain.value = sesKazanci;
+  return true;
+}
+
+// oran: 1 = %100, 3 = %300. Sonuç: { ses, yukseltilemeyen, hata }
+async function sesKazanciAyarla(oran, videolar = tumVideolar()) {
+  oran = Math.round(Math.min(Math.max(oran || 1, 1), 3) * 20) / 20;
+
+  if (oran > 1 && !(await sesBaglaminiHazirla())) {
+    return { ses: sesKazanci, yukseltilemeyen: videolar.length, hata: 'etkilesim' };
+  }
+
+  const oncekiKazanc = sesKazanci;
+  sesKazanci = oran;
+  let yukseltilemeyen = 0;
+  videolar.forEach(video => {
+    if (!videoyaSesUygula(video)) yukseltilemeyen++;
+  });
+
+  if (yukseltilemeyen === videolar.length && oran > 1) {
+    sesKazanci = oncekiKazanc; // Hiçbir videoya uygulanamadı; ayarı değiştirmiş sayma
+    gostergeGuncelle(null, '🔇 Bu videoda ses yükseltilemiyor');
+    return { ses: sesKazanci, yukseltilemeyen, hata: 'kaynak' };
+  }
+  gostergeGuncelle(null, `🔊 %${Math.round(oran * 100)}`);
+  return { ses: sesKazanci, yukseltilemeyen, hata: null };
+}
 
 // Hız göstergesi. Tarayıcı destekliyorsa "popover" olarak üst katmanda (top layer) açılır:
 // böylece site tam ekrana kapsayıcıyı değil doğrudan <video> öğesini alsa bile görünür.

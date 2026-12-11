@@ -119,6 +119,15 @@
       color: #0f0f0f;
       font-weight: bold;
     }
+    /* --- Ses yükseltme --- */
+    .ses-satiri {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid #333; font-size: 13px;
+    }
+    #sesKaydirici { flex: 1; accent-color: #3ea6ff; cursor: pointer; }
+    #sesDegeri { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; color: #aaa; }
+    #sesDegeri.yuksek { color: #ffb74d; font-weight: bold; }
+
     #panelMesaji {
       text-align: center;
       font-size: 12px;
@@ -158,6 +167,11 @@
     </div>
     <input type="range" id="hizKaydirici" class="hiz-kontrol" min="0.25" max="4" step="0.05" value="1">
     <div class="hazir-hizlar hiz-kontrol" id="hazirHizlar"></div>
+    <div class="ses-satiri hiz-kontrol" title="Sessiz videoların sesini %300'e kadar yükseltir. Sayfa yenilenince %100'e döner.">
+      <span>🔊</span>
+      <input type="range" id="sesKaydirici" min="100" max="300" step="10" value="100">
+      <span id="sesDegeri">%100</span>
+    </div>
     <div id="panelMesaji">Video aranıyor…</div>
   </div>
 
