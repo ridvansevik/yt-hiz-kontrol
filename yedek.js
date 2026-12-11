@@ -1,5 +1,6 @@
 // Ayarları JSON dosyasına yedekler ve geri yükler.
-// VARSAYILAN_AYARLAR ve SAYI_SINIRLARI ortak.js'ten gelir.
+// Ayarlar sayfasında (ayarlar.html) çalışır. VARSAYILAN_AYARLAR, SAYI_SINIRLARI ve
+// alanAdiGecerli ortak.js'ten gelir.
 const YEDEK_BICIMI = 'pro-video-hiz-yedek';
 const YEDEK_SURUMU = 1;
 
@@ -92,9 +93,6 @@ function yedegiDogrula(veri) {
   return { ayarlar, siteHizlari, atlananlar };
 }
 
-function alanAdiGecerli(site) {
-  return typeof site === 'string' && site.length <= 253 && /^[a-z0-9.-]+$/i.test(site);
-}
 
 document.getElementById('dosyaGirdisi').addEventListener('change', async (e) => {
   const dosya = e.target.files[0];

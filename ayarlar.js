@@ -1,0 +1,253 @@
+// Ayarlar sayfası. Her değişiklik anında chrome.storage'a yazılır.
+// VARSAYILAN_AYARLAR, SAYI_SINIRLARI ve alanAdiGecerli ortak.js'ten gelir.
+
+// Kısayol kutusunun kimliği -> ayar adı ve hata mesajında görünecek adı
+const KISAYOL_KUTULARI = {
+  btnArttir: { ayar: 'tusArttir', ad: 'Hızlandır' },
+  btnAzalt: { ayar: 'tusAzalt', ad: 'Yavaşlat' },
+  btnSifirla: { ayar: 'tusSifirla', ad: "1x'e sıfırla" },
+  btnTercih: { ayar: 'tusTercih', ad: 'Tercih hız' },
+  btnIleri: { ayar: 'tusIleri', ad: 'İleri sar' },
+  btnGeri: { ayar: 'tusGeri', ad: 'Geri sar' },
+  btnAcKapa: { ayar: 'tusAcKapa', ad: 'Aç / kapat' }
+};
+
+// Sayı kutusunun kimliği -> ayar adı
+const SAYI_KUTULARI = {
+  ayarAdim: 'hizAdimi',
+  ayarTercihHiz: 'tercihHiz',
+  ayarSarma: 'sarmaSuresi'
+};
+
+const ISARET_KUTULARI = {
+  otomatikHiz: 'otomatikHizAktif',
+  siteBazliHiz: 'siteBazliHiz'
+};
+
+let ayarlar = { ...VARSAYILAN_AYARLAR };
+let siteHizlari = {};
+
+// ================= BİLDİRİM =================
+let bildirimZamanlayici = null;
+function bildir(metin, hata = false) {
+  const kutu = document.getElementById('bildirim');
+  kutu.textContent = metin;
+  kutu.classList.toggle('hata', hata);
+  kutu.classList.add('gorunur');
+  clearTimeout(bildirimZamanlayici);
+  bildirimZamanlayici = setTimeout(() => kutu.classList.remove('gorunur'), hata ? 3500 : 1500);
+}
+
+function kaydet(degisiklik) {
+  Object.assign(ayarlar, degisiklik);
+  chrome.storage.sync.set(degisiklik, () => {
+    if (chrome.runtime.lastError) bildir(`⚠️ Kaydedilemedi: ${chrome.runtime.lastError.message}`, true);
+    else bildir('✅ Kaydedildi');
+  });
+}
+
+// ================= KISAYOLLAR =================
+function kisayolUret(e) {
+  const tuslar = [];
+  if (e.ctrlKey) tuslar.push('Ctrl');
+  if (e.altKey) tuslar.push('Alt');
+  if (e.shiftKey) tuslar.push('Shift');
+  if (e.metaKey) tuslar.push('Meta');
+
+  let anaTus = e.key;
+  if (['Control', 'Alt', 'Shift', 'Meta'].includes(anaTus)) return null; // Henüz sadece değiştirici tuş
+  if (anaTus === ' ') anaTus = 'Space';
+  else if (anaTus.length === 1) anaTus = anaTus.toUpperCase();
+
+  tuslar.push(anaTus);
+  return tuslar.join('+');
+}
+
+Object.entries(KISAYOL_KUTULARI).forEach(([id, bilgi]) => {
+  const kutu = document.getElementById(id);
+
+  kutu.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') return; // Klavyeyle kutular arasında gezinebilsin
+    e.preventDefault();
+    kutu.classList.remove('hatali');
+
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      kutu.value = '';
+      kaydet({ [bilgi.ayar]: '' });
+      return;
+    }
+
+    const kombinasyon = kisayolUret(e);
+    if (!kombinasyon) return;
+
+    // Aynı tuş başka bir işe atanmışsa kabul etme
+    const cakisan = Object.entries(KISAYOL_KUTULARI)
+      .find(([digerId, diger]) => digerId !== id && ayarlar[diger.ayar] === kombinasyon);
+    if (cakisan) {
+      kutu.classList.add('hatali');
+      bildir(`⚠️ ${kombinasyon} zaten "${cakisan[1].ad}" için kullanılıyor`, true);
+      return;
+    }
+
+    kutu.value = kombinasyon;
+    kaydet({ [bilgi.ayar]: kombinasyon });
+  });
+
+  // Kutudan çıkınca kırmızı çerçeveyi ve kaydedilmiş değeri geri getir
+  kutu.addEventListener('blur', () => {
+    kutu.classList.remove('hatali');
+    kutu.value = ayarlar[bilgi.ayar];
+  });
+});
+
+// ================= SAYILAR VE İŞARET KUTULARI =================
+Object.entries(SAYI_KUTULARI).forEach(([id, ayar]) => {
+  const kutu = document.getElementById(id);
+  kutu.addEventListener('change', () => {
+    const sinir = SAYI_SINIRLARI[ayar];
+    let deger = parseFloat(kutu.value);
+    if (!Number.isFinite(deger) || deger <= 0) deger = VARSAYILAN_AYARLAR[ayar];
+    deger = Math.min(Math.max(deger, sinir.enAz), sinir.enCok);
+    kutu.value = deger;
+    kaydet({ [ayar]: deger });
+  });
+});
+
+Object.entries(ISARET_KUTULARI).forEach(([id, ayar]) => {
+  document.getElementById(id).addEventListener('change', (e) => kaydet({ [ayar]: e.target.checked }));
+});
+
+document.getElementById('varsayilanBtn').addEventListener('click', () => {
+  if (!confirm('Kısayollar ve hız ayarları varsayılana dönsün mü?\nSite hızları ve kapalı siteler değişmez.')) return;
+  const sifir = {};
+  for (const [anahtar, deger] of Object.entries(VARSAYILAN_AYARLAR)) {
+    if (anahtar === 'kapaliSiteler' || anahtar === 'sonKullanilanHiz') continue;
+    sifir[anahtar] = deger;
+  }
+  kaydet(sifir);
+  formuDoldur();
+});
+
+function formuDoldur() {
+  for (const [id, bilgi] of Object.entries(KISAYOL_KUTULARI)) {
+    const kutu = document.getElementById(id);
+    kutu.value = ayarlar[bilgi.ayar];
+    kutu.placeholder = 'Kapalı · tıklayıp tuşa bas';
+  }
+  for (const [id, ayar] of Object.entries(SAYI_KUTULARI)) document.getElementById(id).value = ayarlar[ayar];
+  for (const [id, ayar] of Object.entries(ISARET_KUTULARI)) document.getElementById(id).checked = ayarlar[ayar];
+}
+
+// ================= LİSTELER =================
+function listeCiz(liste, ogeler, bosMetin, satirOlustur) {
+  liste.innerHTML = '';
+  if (ogeler.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'bos';
+    li.textContent = bosMetin;
+    liste.appendChild(li);
+    return;
+  }
+  ogeler.forEach(oge => liste.appendChild(satirOlustur(oge)));
+}
+
+function siteSatiri(site, ekMetin, silBasligi, sil) {
+  const li = document.createElement('li');
+  const ad = document.createElement('span');
+  ad.textContent = site;
+  li.appendChild(ad);
+  if (ekMetin) {
+    const ek = document.createElement('span');
+    ek.className = 'liste-hiz';
+    ek.textContent = ekMetin;
+    li.appendChild(ek);
+  }
+  const dugme = document.createElement('button');
+  dugme.textContent = '✕';
+  dugme.title = silBasligi;
+  dugme.addEventListener('click', sil);
+  li.appendChild(dugme);
+  return li;
+}
+
+function siteHizlariniCiz() {
+  listeCiz(document.getElementById('siteHizListesi'), Object.keys(siteHizlari).sort(),
+    'Henüz siteye kayıtlı hız yok.',
+    site => siteSatiri(site, `${siteHizlari[site]}x`, 'Bu siteye kayıtlı hızı unut', () => {
+      const yeni = { ...siteHizlari };
+      delete yeni[site];
+      chrome.storage.local.set({ siteHizlari: yeni }, () => bildir(`🗑️ ${site} unutuldu`));
+    }));
+}
+
+function kapaliSiteleriCiz() {
+  listeCiz(document.getElementById('kapaliSiteListesi'), [...ayarlar.kapaliSiteler].sort(),
+    'Kapalı site yok.',
+    site => siteSatiri(site, '', 'Bu sitede yeniden aç',
+      () => kaydet({ kapaliSiteler: ayarlar.kapaliSiteler.filter(s => s !== site) })));
+}
+
+document.getElementById('siteHizTemizleBtn').addEventListener('click', () => {
+  const sayi = Object.keys(siteHizlari).length;
+  if (sayi === 0) return;
+  if (!confirm(`${sayi} siteye kayıtlı hızın hepsi unutulsun mu?`)) return;
+  chrome.storage.local.set({ siteHizlari: {} }, () => bildir('🗑️ Tüm site hızları unutuldu'));
+});
+
+// "https://www.ornek.com/video?x=1" ya da "www.ornek.com" -> "ornek.com"
+function girdidenSiteBul(metin) {
+  metin = metin.trim().toLowerCase();
+  if (!metin) return null;
+  try {
+    const adres = new URL(metin.includes('://') ? metin : `https://${metin}`);
+    const site = adres.hostname.replace(/^www\./, '');
+    return alanAdiGecerli(site) && site.includes('.') ? site : null;
+  } catch (hata) {
+    return null;
+  }
+}
+
+function kapaliSiteEkle() {
+  const girdi = document.getElementById('kapaliSiteGirdisi');
+  const site = girdidenSiteBul(girdi.value);
+  if (!site) {
+    bildir('⚠️ Geçerli bir site adı yaz (ör. ornek.com)', true);
+    return;
+  }
+  if (ayarlar.kapaliSiteler.includes(site)) {
+    bildir(`${site} zaten listede`);
+  } else {
+    kaydet({ kapaliSiteler: [...ayarlar.kapaliSiteler, site] });
+  }
+  girdi.value = '';
+}
+document.getElementById('kapaliSiteEkleBtn').addEventListener('click', kapaliSiteEkle);
+document.getElementById('kapaliSiteGirdisi').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') kapaliSiteEkle();
+});
+
+// ================= DIŞ DEĞİŞİKLİKLER =================
+// Popup'tan site kapatılırsa, içerik betiği hız kaydederse ya da yedek geri yüklenirse tazele
+chrome.storage.onChanged.addListener((degisiklikler, alan) => {
+  if (alan === 'local' && degisiklikler.siteHizlari) {
+    siteHizlari = degisiklikler.siteHizlari.newValue || {};
+    siteHizlariniCiz();
+  }
+  if (alan === 'sync') {
+    for (const anahtar in degisiklikler) ayarlar[anahtar] = degisiklikler[anahtar].newValue;
+    kapaliSiteleriCiz();
+    // Kullanıcı o an bir kutuya yazmıyorsa formu da güncelle
+    if (!document.activeElement || !document.activeElement.matches('input')) formuDoldur();
+  }
+});
+
+// ================= AÇILIŞ =================
+chrome.storage.sync.get(VARSAYILAN_AYARLAR, (yuklenen) => {
+  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    ayarlar = yuklenen;
+    siteHizlari = yerel.siteHizlari;
+    formuDoldur();
+    siteHizlariniCiz();
+    kapaliSiteleriCiz();
+  });
+});

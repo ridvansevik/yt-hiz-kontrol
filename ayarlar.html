@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayarlar – Pro Video Hız Kontrolü</title>
+  <link rel="icon" href="icons/simge32.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 16px 80px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #181818;
+      color: #f1f1f1;
+    }
+    main { max-width: 620px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    header img { width: 44px; height: 44px; }
+    h1 { font-size: 22px; margin: 0; }
+    .alt-baslik { color: #aaa; margin: 2px 0 0; font-size: 13px; }
+    section {
+      background-color: #202020;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 16px; margin: 0 0 6px; }
+    .aciklama { font-size: 13px; color: #999; line-height: 1.5; margin: 0 0 14px; }
+
+    .satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 14px;
+    }
+    .satir + .satir { border-top: 1px solid #2c2c2c; }
+    .satir small { display: block; color: #888; font-size: 12px; margin-top: 2px; }
+
+    input[type="text"].kisayol {
+      width: 170px;
+      padding: 7px;
+      background-color: #121212;
+      border: 1px solid #555;
+      color: #3ea6ff;
+      text-align: center;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    input[type="text"].kisayol:focus { border-color: #3ea6ff; background-color: #1a1a1a; outline: none; }
+    input[type="text"].kisayol.hatali { border-color: #ff6b6b; }
+    input[type="number"] {
+      width: 80px;
+      padding: 6px;
+      background-color: #121212;
+      border: 1px solid #555;
+      color: #fff;
+      text-align: center;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #3ea6ff; cursor: pointer; }
+
+    button, .dosya-sec {
+      display: inline-block;
+      padding: 9px 16px;
+      background-color: #3ea6ff;
+      color: #0f0f0f;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover, .dosya-sec:hover { background-color: #65b8ff; }
+    button.ikincil { background-color: #121212; color: #f1f1f1; border: 1px solid #555; font-weight: normal; }
+    button.ikincil:hover { border-color: #3ea6ff; background-color: #1a1a1a; }
+    .dugmeler { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .site-listesi { list-style: none; padding: 0; margin: 0; font-size: 14px; max-height: 280px; overflow-y: auto; }
+    .site-listesi li {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; background-color: #121212; border-radius: 4px; margin-bottom: 4px;
+    }
+    .site-listesi li.bos { background: none; color: #777; font-size: 13px; padding-left: 0; }
+    .site-listesi .liste-hiz { margin-left: auto; color: #3ea6ff; font-variant-numeric: tabular-nums; }
+    .site-listesi li button {
+      background: none; border: none; color: #aaa; font-size: 15px; padding: 0 2px; font-weight: normal;
+    }
+    .site-listesi li > span:first-child { flex: 1; }
+    .site-listesi li button:hover { color: #ff6b6b; background: none; }
+    .ekle-satiri { display: flex; gap: 8px; margin-top: 10px; }
+    .ekle-satiri input {
+      flex: 1; padding: 8px; background-color: #121212; border: 1px solid #555;
+      color: #f1f1f1; border-radius: 4px; font-size: 13px;
+    }
+    .ekle-satiri input:focus { border-color: #3ea6ff; outline: none; }
+
+    input[type="file"] { display: none; }
+    #sonuc { font-size: 13px; min-height: 18px; white-space: pre-line; margin-top: 12px; }
+    #sonuc.basarili { color: #4caf50; }
+    #sonuc.hata { color: #ff6b6b; }
+
+    /* Kaydedildi / hata bildirimi */
+    #bildirim {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+      background-color: #2b2b2b; border: 1px solid #444; color: #f1f1f1;
+      padding: 10px 18px; border-radius: 6px; font-size: 14px;
+      opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    #bildirim.gorunur { opacity: 1; transform: translate(-50%, 0); }
+    #bildirim.hata { border-color: #ff6b6b; color: #ffb3b3; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/simge128.png" alt="">
+      <div>
+        <h1>Ayarlar</h1>
+        <p class="alt-baslik">Pro Video Hız Kontrolü · değişiklikler anında kaydedilir</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>⌨️ Kısayollar</h2>
+      <p class="aciklama">Kutuya tıklayıp tuş kombinasyonuna bas. Kısayolu kapatmak için Backspace.
+        Kısayollar yalnızca sayfada video varken ve bir yazı kutusunda değilken çalışır.</p>
+      <div class="satir"><label for="btnArttir">Hızlandır</label><input type="text" class="kisayol" id="btnArttir" readonly></div>
+      <div class="satir"><label for="btnAzalt">Yavaşlat</label><input type="text" class="kisayol" id="btnAzalt" readonly></div>
+      <div class="satir"><label for="btnSifirla">1x'e sıfırla</label><input type="text" class="kisayol" id="btnSifirla" readonly></div>
+      <div class="satir"><label for="btnTercih">Tercih hıza geç / geri dön</label><input type="text" class="kisayol" id="btnTercih" readonly></div>
+      <div class="satir"><label for="btnIleri">İleri sar</label><input type="text" class="kisayol" id="btnIleri" readonly></div>
+      <div class="satir"><label for="btnGeri">Geri sar</label><input type="text" class="kisayol" id="btnGeri" readonly></div>
+      <div class="satir"><label for="btnAcKapa">Kısayolları aç / kapat (uyku modu)</label><input type="text" class="kisayol" id="btnAcKapa" readonly></div>
+      <div class="satir"><span>Shift + fare tekerleği</span><span style="color:#888;font-size:13px">hızı artırır / azaltır</span></div>
+    </section>
+
+    <section>
+      <h2>⚡ Hız</h2>
+      <div class="satir">
+        <label for="ayarAdim">Değişim adımı<small>Her basışta hız ne kadar değişsin (1x altında en fazla 0.1)</small></label>
+        <input type="number" id="ayarAdim" step="0.05" min="0.05" max="1">
+      </div>
+      <div class="satir">
+        <label for="ayarTercihHiz">Tercih hız (x)</label>
+        <input type="number" id="ayarTercihHiz" step="0.05" min="0.1" max="16">
+      </div>
+      <div class="satir">
+        <label for="ayarSarma">Sarma süresi (sn)</label>
+        <input type="number" id="ayarSarma" step="1" min="1" max="600">
+      </div>
+      <div class="satir">
+        <label for="otomatikHiz">Son hızı hatırla<small>Yeni videolar son kullandığın hızla başlar</small></label>
+        <input type="checkbox" id="otomatikHiz">
+      </div>
+      <div class="satir">
+        <label for="siteBazliHiz">Her siteye ayrı hız<small>Kapalıysa tüm sitelerde tek bir hız kullanılır</small></label>
+        <input type="checkbox" id="siteBazliHiz">
+      </div>
+      <div class="dugmeler">
+        <button class="ikincil" id="varsayilanBtn">Kısayolları ve hız ayarlarını varsayılana döndür</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>📌 Site hızları</h2>
+      <p class="aciklama">Siteye özel hatırlanan hızlar. Bu bilgisayarda tutulur, cihazlar arasında eşitlenmez.</p>
+      <ul id="siteHizListesi" class="site-listesi"></ul>
+      <div class="dugmeler">
+        <button class="ikincil" id="siteHizTemizleBtn">Tümünü unut</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>🚫 Kapalı siteler</h2>
+      <p class="aciklama">Eklenti bu sitelerde kısayollara, tekerleğe ve video hızına hiç karışmaz.</p>
+      <ul id="kapaliSiteListesi" class="site-listesi"></ul>
+      <div class="ekle-satiri">
+        <input type="text" id="kapaliSiteGirdisi" placeholder="ornek.com ya da tam adres">
+        <button id="kapaliSiteEkleBtn">Ekle</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>💾 Yedekle / Geri yükle</h2>
+      <p class="aciklama">Tüm ayarları, kapalı siteleri ve site hızlarını tek bir JSON dosyasına indir ya da geri yükle.
+        Geri yüklerken ayarlar mevcutların yerine geçer; site hızları mevcutlarla birleştirilir.</p>
+      <div class="dugmeler">
+        <button id="disaAktarBtn">Yedeği indir</button>
+        <label class="dosya-sec" for="dosyaGirdisi">Yedek dosyası seç</label>
+        <input type="file" id="dosyaGirdisi" accept=".json,application/json">
+      </div>
+      <div id="sonuc" role="status"></div>
+    </section>
+  </main>
+
+  <div id="bildirim" role="status"></div>
+
+  <script src="ortak.js"></script>
+  <script src="yedek.js"></script>
+  <script src="ayarlar.js"></script>
+</body>
+</html>

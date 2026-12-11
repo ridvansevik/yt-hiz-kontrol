@@ -25,3 +25,8 @@ const SAYI_SINIRLARI = Object.freeze({
   sarmaSuresi: { enAz: 1, enCok: 600 },
   sonKullanilanHiz: { enAz: 0.1, enCok: 16 }
 });
+
+// Site listelerinde (kapalı siteler, site hızları) kabul edilen alan adı biçimi
+function alanAdiGecerli(site) {
+  return typeof site === 'string' && site.length > 0 && site.length <= 253 && /^[a-z0-9.-]+$/i.test(site);
+}
