@@ -41,15 +41,6 @@ const bizimHizlar = new WeakMap();
 const KORUMA_SURESI_MS = 2000;
 let sonRozetHizi = null; // Rozete en son bildirilen hız (gereksiz mesajları önler)
 
-// Sayfa açıldığında hafızayı çek ve hemen kontrol et
-// Site hızları çok sayıda olabileceği için sync yerine local'de tutuluyor (sync'te öğe başı 8 KB sınırı var)
-chrome.storage.sync.get(aktifAyarlar, (ayarlar) => {
-  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
-    aktifAyarlar = ayarlar;
-    siteHizi = yerel.siteHizlari[SITE] ?? null;
-    otomatikHiziUygula(); // Sayfada halihazırda video varsa uygula
-  });
-});
 
 chrome.storage.onChanged.addListener((degisiklikler, alan) => {
   if (alan === 'local') {
@@ -104,7 +95,7 @@ function otomatikHiziUygula() {
   if (!calisiyor() || !aktifAyarlar.otomatikHizAktif) return;
 
   // Sadece ilk videoyu değil, DOM'daki tüm videoları seç
-  const videolar = document.querySelectorAll('video');
+  const videolar = tumVideolar();
   const hiz = hedefHiz();
   let islemYapildi = false;
 
@@ -120,24 +111,16 @@ function otomatikHiziUygula() {
   }
 }
 
-// YouTube gibi sitelerde yeni videoya geçildiğini yakalayan dinleyiciler
-document.addEventListener('loadeddata', (e) => {
-  if (e.target.tagName === 'VIDEO') {
-    otomatikHiziUygula();
-  }
-}, true);
-
-// Shorts geçişlerinde videolar yeniden 'play' tetikler, bunu da yakalayalım
-document.addEventListener('play', (e) => {
-  if (e.target.tagName === 'VIDEO') {
-    otomatikHiziUygula();
-  }
-}, true);
+// --- VİDEO OLAYLARI ---
+// Yeni videoya geçiş (loadeddata) ve Shorts geçişlerindeki yeniden oynatma (play)
+function videoOlayi(e) {
+  if (e.target.tagName === 'VIDEO') otomatikHiziUygula();
+}
 
 // Site, eklentinin koyduğu hızı birkaç saniye içinde geri alırsa (YouTube yeni videoda
 // 1x'e döndürebiliyor) hızı yeniden uygula. Daha sonraki değişiklikler kullanıcının
 // sitenin kendi menüsünden yaptığı seçim sayılır ve olduğu gibi bırakılır.
-document.addEventListener('ratechange', (e) => {
+function hizDegisti(e) {
   const video = e.target;
   if (!video || video.tagName !== 'VIDEO') return;
   if (siteKapali()) return;
@@ -152,6 +135,53 @@ document.addEventListener('ratechange', (e) => {
 
   // Hızı sitenin kendi menüsünden değiştirince de rozet doğru kalsın
   if (!video.paused) rozetBildir(video.playbackRate);
+}
+
+// Video olayları kabarcıklanmaz ve shadow DOM sınırını geçmez; bu yüzden dinleyicileri
+// belgeye ve bulduğumuz her shadow köküne ayrı ayrı ekliyoruz.
+const dinlenenKokler = new WeakSet();
+function kokuDinle(kok) {
+  if (dinlenenKokler.has(kok)) return false;
+  dinlenenKokler.add(kok);
+  kok.addEventListener('loadeddata', videoOlayi, true);
+  kok.addEventListener('play', videoOlayi, true);
+  kok.addEventListener('ratechange', hizDegisti, true);
+  return true;
+}
+kokuDinle(document);
+
+// --- VİDEO BULMA ---
+// Sayfadaki tüm videolar; bazı oynatıcıların (açık) shadow DOM'u içindekiler dahil.
+// "Kapalı" (closed) shadow DOM'a tarayıcı izin vermediği için oradaki videolara erişilemez.
+let yeniKokBulundu = false;
+function tumVideolar() {
+  const videolar = [];
+  const tara = (kok) => {
+    kok.querySelectorAll('video').forEach(video => videolar.push(video));
+    kok.querySelectorAll('*').forEach(eleman => {
+      if (eleman.shadowRoot) {
+        if (kokuDinle(eleman.shadowRoot)) yeniKokBulundu = true;
+        tara(eleman.shadowRoot);
+      }
+    });
+  };
+  tara(document);
+  return videolar;
+}
+
+// Shadow DOM'daki oynatıcılar sonradan yüklenebilir ve oynatma olayları bize ulaşmaz.
+// Sayfa açılışında birkaç kez ve kullanıcı sayfaya tıkladığında (ör. oynat düğmesi)
+// tarayıp yeni bir oynatıcı bulursak hızı ona da uyguluyoruz.
+let kesifZamanlayici = null;
+function shadowKesfet() {
+  yeniKokBulundu = false;
+  tumVideolar();
+  if (yeniKokBulundu) otomatikHiziUygula();
+}
+[1500, 4000].forEach(ms => setTimeout(shadowKesfet, ms));
+document.addEventListener('click', () => {
+  clearTimeout(kesifZamanlayici);
+  kesifZamanlayici = setTimeout(shadowKesfet, 300);
 }, true);
 // -------------------------------------
 
@@ -167,7 +197,7 @@ function hiziAyarla(yon, sifirla = false, zorla = false) {
   if (!eklentiAktif && !zorla) return null;
 
   // Tüm videoları al
-  const videolar = document.querySelectorAll('video');
+  const videolar = tumVideolar();
   if (videolar.length === 0) return null;
 
   let mevcutHiz = aktifVideoBul(videolar).playbackRate;
@@ -184,7 +214,7 @@ function hiziAyarla(yon, sifirla = false, zorla = false) {
 
 // Verilen hızı sayfadaki TÜM videolara uygular (Shorts önbellekleri dahil),
 // göstergeyi, hafızayı ve simge rozetini günceller. Uygulanan hızı döner.
-function hizKoy(hiz, videolar = document.querySelectorAll('video')) {
+function hizKoy(hiz, videolar = tumVideolar()) {
   if (videolar.length === 0) return null;
 
   hiz = Math.round(hiz * 100) / 100;
@@ -208,7 +238,7 @@ function hizKoy(hiz, videolar = document.querySelectorAll('video')) {
 // İlk basışta tercih hıza geçer, tekrar basınca önceki hıza (yoksa 1x'e) döner.
 let tercihOncesiHiz = null;
 function tercihHizaGec() {
-  const videolar = document.querySelectorAll('video');
+  const videolar = tumVideolar();
   if (videolar.length === 0) return null;
 
   const mevcutHiz = aktifVideoBul(videolar).playbackRate;
@@ -223,7 +253,7 @@ function tercihHizaGec() {
 
 // O an oynayan videoyu ayarlardaki saniye kadar ileri (yon=1) ya da geri (yon=-1) sarar
 function sar(yon) {
-  const videolar = document.querySelectorAll('video');
+  const videolar = tumVideolar();
   if (videolar.length === 0) return null;
 
   const video = aktifVideoBul(videolar);
@@ -251,7 +281,7 @@ function rozetBildir(hiz) {
 // Popup'tan gelen istekler. Bu çerçevede video yoksa cevap vermiyoruz ki
 // videonun olduğu çerçeve (ör. gömülü oynatıcı) cevap verebilsin.
 chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
-  const videolar = document.querySelectorAll('video');
+  const videolar = tumVideolar();
   if (videolar.length === 0) return;
 
   if (siteKapali()) {
@@ -361,7 +391,8 @@ function yaziAlaniMi(e) {
 let sonTekerlekZamani = 0;
 document.addEventListener('wheel', (e) => {
   if (!calisiyor() || !e.shiftKey) return;
-  if (!document.querySelector('video')) return;
+  // Önce hızlı yol: normal bir video varsa tüm sayfayı (shadow DOM dahil) taramaya gerek yok
+  if (!document.querySelector('video') && tumVideolar().length === 0) return;
 
   // Bazı tarayıcılar Shift+tekerleği yatay kaydırmaya (deltaX) çevirir
   const delta = e.deltaY || e.deltaX;
@@ -419,3 +450,13 @@ window.addEventListener('keydown', (e) => {
     e.stopImmediatePropagation();
   }
 }, true);
+
+// Sayfa açıldığında hafızayı çek ve hemen kontrol et (tüm tanımlardan sonra çalışsın diye en sonda)
+// Site hızları çok sayıda olabileceği için sync yerine local'de tutuluyor (sync'te öğe başı 8 KB sınırı var)
+chrome.storage.sync.get(aktifAyarlar, (ayarlar) => {
+  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    aktifAyarlar = ayarlar;
+    siteHizi = yerel.siteHizlari[SITE] ?? null;
+    otomatikHiziUygula(); // Sayfada halihazırda video varsa uygula
+  });
+});
