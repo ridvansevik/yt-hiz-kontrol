@@ -204,6 +204,52 @@
   "kisayolAcKapaKisa": {
     "message": "Aç / kapat"
   },
+  "kisayolPip": {
+    "message": "Resim içinde resim (PiP)"
+  },
+  "kisayolPipKisa": {
+    "message": "Resim içinde resim"
+  },
+  "kisayolDongu": {
+    "message": "A-B döngüsü (A, B, kapat)"
+  },
+  "kisayolDonguKisa": {
+    "message": "A-B döngüsü"
+  },
+  "gostergePip": {
+    "message": "🖼️ Resim içinde resim"
+  },
+  "gostergePipKapandi": {
+    "message": "🖼️ Resim içinde resim kapandı"
+  },
+  "gostergePipTikla": {
+    "message": "⚠️ Resim içinde resim için önce videoya tıkla"
+  },
+  "gostergePipEngelli": {
+    "message": "⚠️ Resim içinde resim bu sayfada engellenmiş"
+  },
+  "gostergeDonguA": {
+    "message": "🅰️ A: $P1$ · B için tekrar bas",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeDongu": {
+    "message": "🔁 $P1$ – $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "gostergeDonguKapali": {
+    "message": "🔁 Döngü kapalı"
+  },
   "tekerlek": {
     "message": "Shift + fare tekerleği"
   },
@@ -464,6 +510,9 @@
   },
   "hosgeldinIpucu2": {
     "message": "Her site kendi hızını hatırlar: YouTube 1.75x, kurs sitesi 1.25x gibi."
+  },
+  "hosgeldinIpucu4": {
+    "message": "Resim içinde resim kısayoluyla videoyu her zaman üstte duran küçük bir pencereye al; A-B döngüsüyle bir bölümü tekrar tekrar oynat (dil öğrenirken ya da enstrüman çalışırken işe yarar)."
   },
   "hosgeldinIpucu3": {
     "message": "Gömülü videolarda ve podcast sitelerindeki ses oynatıcılarında da çalışır."

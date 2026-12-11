@@ -32,6 +32,8 @@ function tabloyuCiz() {
     [t('kisayolTercih'), ayarlar.tusTercih],
     [t('kisayolIleri'), ayarlar.tusIleri],
     [t('kisayolGeri'), ayarlar.tusGeri],
+    [t('kisayolPip'), ayarlar.tusPip],
+    [t('kisayolDongu'), ayarlar.tusDongu],
     [t('kisayolAcKapa'), ayarlar.tusAcKapa],
     [t('tekerlek'), null, t('tekerlekAciklama')]
   ];
@@ -97,10 +99,29 @@ document.getElementById('demoHizli').addEventListener('click', () => demoAdim(1)
 document.getElementById('demoSifirla').addEventListener('click', () => demoHizKoy(1));
 document.getElementById('demoGeri').addEventListener('click', () => demoSar(-1));
 document.getElementById('demoIleri').addEventListener('click', () => demoSar(1));
+document.getElementById('demoDongu').addEventListener('click', () => demoDongu());
+
+// A-B döngüsü: içerik betiğindekiyle aynı üç adım (A, B, kapat)
+let demoA = null, demoB = null;
+function demoDongu() {
+  if (demoA === null) {
+    demoA = demoKonum;
+    demoGoster(t('gostergeDonguA', zamanDamgasi(demoA)));
+  } else if (demoB === null) {
+    [demoA, demoB] = demoKonum < demoA ? [demoKonum, demoA] : [demoA, demoKonum];
+    if (demoB - demoA < 2) demoB = demoA + 2;
+    demoKonum = demoA;
+    demoGoster(t('gostergeDongu', zamanDamgasi(demoA), zamanDamgasi(demoB)));
+  } else {
+    demoA = demoB = null;
+    demoGoster(t('gostergeDonguKapali'));
+  }
+}
 
 // İlerleme çubuğu hızla orantılı ilerler
 setInterval(() => {
   demoKonum = (demoKonum + 0.1 * demoHiz) % DEMO_SURE;
+  if (demoB !== null && demoKonum >= demoB) demoKonum = demoA;
   document.getElementById('demoIlerleme').style.width = `${(demoKonum / DEMO_SURE) * 100}%`;
 }, 100);
 
@@ -127,7 +148,8 @@ window.addEventListener('keydown', (e) => {
     [ayarlar.tusSifirla]: () => demoHizKoy(1),
     [ayarlar.tusTercih]: demoTercih,
     [ayarlar.tusIleri]: () => demoSar(1),
-    [ayarlar.tusGeri]: () => demoSar(-1)
+    [ayarlar.tusGeri]: () => demoSar(-1),
+    [ayarlar.tusDongu]: demoDongu
   };
   delete islemler['']; // Kapatılmış kısayollar
   if (islemler[k]) {

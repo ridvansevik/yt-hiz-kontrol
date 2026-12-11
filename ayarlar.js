@@ -11,6 +11,8 @@ const KISAYOL_KUTULARI = {
   btnTercih: { ayar: 'tusTercih', ad: t('kisayolTercihKisa') },
   btnIleri: { ayar: 'tusIleri', ad: t('kisayolIleri') },
   btnGeri: { ayar: 'tusGeri', ad: t('kisayolGeri') },
+  btnPip: { ayar: 'tusPip', ad: t('kisayolPipKisa') },
+  btnDongu: { ayar: 'tusDongu', ad: t('kisayolDonguKisa') },
   btnAcKapa: { ayar: 'tusAcKapa', ad: t('kisayolAcKapaKisa') }
 };
 

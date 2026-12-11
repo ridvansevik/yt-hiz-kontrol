@@ -9,6 +9,8 @@ const VARSAYILAN_AYARLAR = Object.freeze({
   tusIleri: 'Shift+ArrowRight',
   tusGeri: 'Shift+ArrowLeft',
   tusAcKapa: 'Alt+S',
+  tusPip: 'Alt+P',        // Resim içinde resim
+  tusDongu: 'Alt+L',      // A-B döngüsü: 1. basış A, 2. basış B, 3. basış kapat
   hizAdimi: 0.25,
   tercihHiz: 2,
   sarmaSuresi: 10,
@@ -55,6 +57,14 @@ function sureyiBicimle(saniye) {
   const dakika = Math.floor((saniye % 3600) / 60);
   if (saat === 0) return t('birimDk', dakika);
   return dakika === 0 ? t('birimSa', saat) : t('birimSaDk', saat, dakika);
+}
+
+// Oynatma konumu: 83 -> "1:23", 3723 -> "1:02:03"
+function zamanDamgasi(saniye) {
+  saniye = Math.max(0, Math.floor(saniye || 0));
+  const sa = Math.floor(saniye / 3600), dk = Math.floor((saniye % 3600) / 60), sn = saniye % 60;
+  const iki = n => String(n).padStart(2, '0');
+  return sa > 0 ? `${sa}:${iki(dk)}:${iki(sn)}` : `${dk}:${iki(sn)}`;
 }
 
 // ================= DİL =================

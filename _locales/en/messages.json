@@ -204,6 +204,52 @@
   "kisayolAcKapaKisa": {
     "message": "On / off"
   },
+  "kisayolPip": {
+    "message": "Picture-in-picture (PiP)"
+  },
+  "kisayolPipKisa": {
+    "message": "Picture-in-picture"
+  },
+  "kisayolDongu": {
+    "message": "A-B loop (A, B, off)"
+  },
+  "kisayolDonguKisa": {
+    "message": "A-B loop"
+  },
+  "gostergePip": {
+    "message": "🖼️ Picture-in-picture"
+  },
+  "gostergePipKapandi": {
+    "message": "🖼️ Picture-in-picture closed"
+  },
+  "gostergePipTikla": {
+    "message": "⚠️ Click the video first to use picture-in-picture"
+  },
+  "gostergePipEngelli": {
+    "message": "⚠️ Picture-in-picture is blocked on this page"
+  },
+  "gostergeDonguA": {
+    "message": "🅰️ A: $P1$ · press again for B",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeDongu": {
+    "message": "🔁 $P1$ – $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "gostergeDonguKapali": {
+    "message": "🔁 Loop off"
+  },
   "tekerlek": {
     "message": "Shift + mouse wheel"
   },
@@ -464,6 +510,9 @@
   },
   "hosgeldinIpucu2": {
     "message": "Every site remembers its own speed, e.g. YouTube at 1.75x and a course site at 1.25x."
+  },
+  "hosgeldinIpucu4": {
+    "message": "Use the picture-in-picture shortcut to pop the video into a small always-on-top window, and the A-B loop to replay a section over and over (handy for learning a language or an instrument)."
   },
   "hosgeldinIpucu3": {
     "message": "It also works with embedded videos and audio players on podcast sites."

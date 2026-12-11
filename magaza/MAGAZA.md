@@ -42,6 +42,10 @@ YouTube'da, kurs sitelerinde ve video oynatan her sayfada hızı klavyeden yöne
 ⏩ SARMA
 • Shift+→ / Shift+← ile 10 saniye ileri ya da geri (süre ayarlanabilir)
 
+🖼️ RESİM İÇİNDE RESİM VE A-B DÖNGÜSÜ
+• Alt+P ile videoyu her zaman üstte duran küçük bir pencereye al (engelleyen sitelerde bile)
+• Alt+L ile bir bölümün başını ve sonunu işaretle, o bölüm tekrar tekrar oynasın; dil öğrenirken ve enstrüman çalışırken birebir
+
 🔊 SES YÜKSELTME
 • Sessiz kaydedilmiş videoların sesini %300'e kadar yükselt; patlamayı önleyen sınırlayıcıyla
 
@@ -108,6 +112,10 @@ Control video speed from your keyboard on YouTube, course sites and any page tha
 
 ⏩ SEEKING
 • Shift+→ / Shift+← to skip 10 seconds forward or back (adjustable)
+
+🖼️ PICTURE-IN-PICTURE AND A-B LOOP
+• Alt+P pops the video into a small always-on-top window (even on sites that block it)
+• Alt+L marks the start and end of a section and replays it over and over; perfect for learning a language or an instrument
 
 🔊 VOLUME BOOST
 • Boost quiet videos up to 300%, with a limiter that prevents distortion

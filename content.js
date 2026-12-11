@@ -333,9 +333,91 @@ function sar(yon) {
   return true;
 }
 
-// Eklenti simgesindeki hız rozetini güncellemesi için arka plana haber ver
-// Aynı mesaj popup açıksa ona da ulaşır; popup hız panelini canlı günceller.
-// zorla: hız aynı kalsa da gönder (ör. uyku modu açılıp kapanınca popup'taki not değişsin)
+// --- RESİM İÇİNDE RESİM (PiP) ---
+// Videoyu her zaman üstte duran küçük bir pencereye alır; açıksa kapatır.
+// Bazı siteler videoya disablePictureInPicture koyar; kullanıcı açıkça istediği için kaldırıyoruz.
+// Tarayıcı PiP'i yalnızca kullanıcı etkileşimiyle açar: tuş bu çerçevede basıldıysa sorun yok,
+// başka bir çerçeveden iletildiyse (gömülü oynatıcı) açılmayabilir; o zaman ne yapılacağını söyleriz.
+function pipAcKapa() {
+  const videolar = tumVideolar().filter(v => v.tagName === 'VIDEO');
+  if (videolar.length === 0) return null;
+
+  if (document.pictureInPictureElement) {
+    document.exitPictureInPicture()
+      .then(() => gostergeGuncelle(null, t('gostergePipKapandi')))
+      .catch(() => {});
+    return true;
+  }
+  if (!document.pictureInPictureEnabled) {
+    gostergeGuncelle(null, t('gostergePipEngelli'));
+    return true;
+  }
+
+  // Oynayan video; yoksa ekranda en büyük görünen
+  const video = videolar.find(v => !v.paused) ||
+    videolar.reduce((enIyi, v) => {
+      const alan = v.getBoundingClientRect().width * v.getBoundingClientRect().height;
+      return alan > enIyi.alan ? { v, alan } : enIyi;
+    }, { v: videolar[0], alan: -1 }).v;
+
+  video.disablePictureInPicture = false;
+  video.removeAttribute('disablepictureinpicture');
+  video.requestPictureInPicture()
+    .then(() => gostergeGuncelle(null, t('gostergePip')))
+    .catch((hata) => {
+      gostergeGuncelle(null, t(hata && hata.name === 'NotAllowedError' ? 'gostergePipTikla' : 'gostergePipEngelli'));
+    });
+  return true;
+}
+
+// --- A-B DÖNGÜSÜ ---
+// 1. basış A noktasını, 2. basış B noktasını koyar ve aradaki bölüm tekrar tekrar oynar;
+// 3. basış döngüyü kapatır. Video değişirse (ör. YouTube'da sıradaki video) döngü kendiliğinden biter.
+// timeupdate saniyede ~4 kez geldiği için B'yi kaçırmamak üzere döngü açıkken sık kontrol ediyoruz.
+const donguler = new Map(); // medya -> { a, b, kaynak }
+let donguZamanlayici = null;
+
+function donguleriDenetle() {
+  for (const [medya, d] of donguler) {
+    if (!medya.isConnected || (medya.currentSrc || medya.src) !== d.kaynak) {
+      donguler.delete(medya);
+      continue;
+    }
+    if (d.b !== null && medya.currentTime >= d.b) medya.currentTime = d.a;
+  }
+  if (![...donguler.values()].some(d => d.b !== null)) {
+    clearInterval(donguZamanlayici);
+    donguZamanlayici = null;
+  }
+}
+
+function donguAyarla() {
+  const videolar = tumVideolar();
+  if (videolar.length === 0) return null;
+  const medya = aktifVideoBul(videolar);
+  const d = donguler.get(medya);
+  const simdi = medya.currentTime;
+
+  if (!d) {
+    donguler.set(medya, { a: simdi, b: null, kaynak: medya.currentSrc || medya.src });
+    gostergeGuncelle(null, t('gostergeDonguA', zamanDamgasi(simdi)));
+  } else if (d.b === null) {
+    // B, A'dan önceyse ikisini yer değiştir; çok kısa (yarım saniyeden az) bölüm döngü olmaz
+    let [a, b] = simdi < d.a ? [simdi, d.a] : [d.a, simdi];
+    if (b - a < 0.5) b = Math.min(a + 0.5, isFinite(medya.duration) ? medya.duration : a + 0.5);
+    d.a = a;
+    d.b = b;
+    medya.currentTime = a;
+    gostergeGuncelle(null, t('gostergeDongu', zamanDamgasi(a), zamanDamgasi(b)));
+    if (!donguZamanlayici) donguZamanlayici = setInterval(donguleriDenetle, 50);
+  } else {
+    donguler.delete(medya);
+    donguleriDenetle();
+    gostergeGuncelle(null, t('gostergeDonguKapali'));
+  }
+  return true;
+}
+
 // --- ÇERÇEVELER ARASI KISAYOL İLETİMİ ---
 // Gömülü bir oynatıcıda (ör. bir blogdaki YouTube videosu) video ayrı bir çerçevededir.
 // Odak ana sayfadayken basılan tuş, videonun olmadığı çerçeveye gelir. Bu durumda komutu
@@ -369,6 +451,8 @@ function komutCalistir(komut) {
     case 'tercih': return tercihHizaGec();
     case 'ileri': return sar(1);
     case 'geri': return sar(-1);
+    case 'pip': return pipAcKapa();
+    case 'dongu': return donguAyarla();
   }
   return null;
 }
@@ -381,6 +465,9 @@ function uykuDurumunuUygula(aktif, goster) {
   if (goster) gostergeGuncelle(null, t(aktif ? 'gostergeAktif' : 'gostergeUyku'));
 }
 
+// Eklenti simgesindeki hız rozetini güncellemesi için arka plana haber ver.
+// Aynı mesaj popup açıksa ona da ulaşır; popup hız panelini canlı günceller.
+// zorla: hız aynı kalsa da gönder (ör. uyku modu açılıp kapanınca popup'taki not değişsin)
 function rozetBildir(hiz, zorla = false) {
   if (hiz === sonRozetHizi && !zorla) return;
   sonRozetHizi = hiz;
@@ -686,6 +773,8 @@ window.addEventListener('keydown', (e) => {
   else if (basilanKombinasyon === aktifAyarlar.tusTercih) komut = 'tercih';
   else if (basilanKombinasyon === aktifAyarlar.tusIleri) komut = 'ileri';
   else if (basilanKombinasyon === aktifAyarlar.tusGeri) komut = 'geri';
+  else if (basilanKombinasyon === aktifAyarlar.tusPip) komut = 'pip';
+  else if (basilanKombinasyon === aktifAyarlar.tusDongu) komut = 'dongu';
   if (!komut) return;
 
   let islendi = komutCalistir(komut);
