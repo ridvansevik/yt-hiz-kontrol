@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pro Video Hız Kontrolü",
-  "version": "4.4",
+  "version": "4.5",
   "description": "Tüm videolarda optimize hız kontrolü ve özelleştirilebilir kısayollar.",
   "permissions": [
     "storage",
