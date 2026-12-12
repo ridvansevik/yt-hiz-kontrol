@@ -200,10 +200,11 @@ web geçmişi, kullanıcı etkinliği, web sitesi içeriği toplanmıyor). Ardı
 - Kullanıcı verilerini kredi değerliliğini belirlemek ya da borç vermek amacıyla kullanmıyorum/aktarmıyorum.
 
 ### Gizlilik politikası URL'si
-Veri toplanmadığı için zorunlu değil, ama eklemen önerilir: geniş izinli (her sitede çalışan)
-eklentilerde inceleyiciler ve kullanıcılar gizlilik politikasına bakıyor. `GIZLILIK.md` (Türkçe)
-ve `PRIVACY.md` (İngilizce) dosyalarını herkese açık bir yere (ör. GitHub Gist ya da GitHub
-Pages) koyup bağlantısını bu alana yapıştır.
+```
+https://gist.github.com/ridvansevik/b0fd1f84cd61d6699004d6de196c5364
+```
+Herkese açık GitHub Gist; içinde `GIZLILIK.md` (Türkçe) ve `PRIVACY.md` (İngilizce) var.
+Politikayı değiştirirsen gist'i de aynı şekilde güncelle (bağlantı değişmez).
 
 ---
 
