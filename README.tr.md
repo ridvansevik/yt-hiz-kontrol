@@ -36,7 +36,9 @@ Tüm klavye kısayolları ayarlar sayfasından değiştirilebilir ya da kapatıl
 
 ## Kurulum
 
-Eklenti Chrome Web Store'a gönderildi, inceleme sürüyor. Kaynak koddan kurmak için (Chrome 106 ya da üstü):
+**[Chrome Web Store'dan kur](https://chromewebstore.google.com/detail/pro-video-speed-control/bpgkejaeefakabnpoamjhjogohijmkdd)**
+
+Kaynak koddan kurmak istersen (Chrome 106 ya da üstü):
 
 1. Bu repoyu indir ya da klonla.
 2. `chrome://extensions` sayfasını aç ve **Geliştirici modu**'nu etkinleştir.

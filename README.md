@@ -36,7 +36,9 @@ Every keyboard shortcut can be changed or turned off on the settings page. Short
 
 ## Installation
 
-The extension has been submitted to the Chrome Web Store and is in review. To install it from source (Chrome 106 or later):
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/pro-video-speed-control/bpgkejaeefakabnpoamjhjogohijmkdd)**
+
+To install it from source instead (Chrome 106 or later):
 
 1. Download or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
