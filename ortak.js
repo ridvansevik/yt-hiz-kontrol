@@ -33,6 +33,16 @@ function alanAdiGecerli(site) {
   return typeof site === 'string' && site.length > 0 && site.length <= 253 && /^[a-z0-9.-]+$/i.test(site);
 }
 
+// YouTube kanal bağlantısını kayıt anahtarına çevirir: "/@Kanal/videos" -> "/@kanal".
+// Kanal bağlantısı değilse null. (Kanal kimlikleri büyük/küçük harfe duyarlı, @adlar değil.)
+function kanalAnahtari(yol) {
+  if (typeof yol !== 'string') return null;
+  try { yol = decodeURIComponent(yol); } catch (hata) {}
+  const es = yol.match(/^\/(?:@[^\/?#\s]{1,100}|(?:channel|c|user)\/[^\/?#\s]{1,100})(?=$|[\/?#])/);
+  if (!es) return null;
+  return es[0].startsWith('/@') ? es[0].toLowerCase() : es[0];
+}
+
 // ================= KAZANILAN ZAMAN VE DESTEK =================
 // Destek bağlantısı (ör. Kreosus sayfan). Boş kaldıkça destek notu ve "Destek ol"
 // bölümü hiç görünmez; platformu seçince adresi buraya yazman yeterli.

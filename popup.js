@@ -92,6 +92,40 @@ function paneliGoster(cevap) {
   }
 }
 
+// ================= KALAN SÜRE VE KANAL HIZI =================
+const kanalSabit = document.getElementById('kanalSabit');
+
+// Rozet mesajı gibi bu bilgileri taşımayan cevaplarda satırlar olduğu gibi kalır
+function ekBilgileriGoster(cevap) {
+  const yok = !cevap || cevap.kapali || siteKapali();
+  if (!yok && cevap.kalan === undefined) return;
+
+  const kalanSatiri = document.getElementById('kalanSatiri');
+  kalanSatiri.hidden = yok || cevap.kalan === null || cevap.kalan < 1;
+  if (!kalanSatiri.hidden) {
+    const sure = cevap.kalan / cevap.hiz;
+    const kazanc = cevap.kalan - sure;
+    kalanSatiri.textContent = kazanc >= 60
+      ? t('kalanKazanc', sureyiBicimle(sure), sureyiBicimle(kazanc))
+      : t('kalan', sureyiBicimle(sure));
+  }
+
+  const kanal = yok ? null : cevap.kanal;
+  document.getElementById('kanalSatiri').hidden = !kanal;
+  if (kanal) {
+    const metin = document.getElementById('kanalMetni');
+    metin.textContent = t('kanalEtiket', kanal.ad);
+    metin.title = kanal.ad;
+    kanalSabit.checked = kanal.sabit;
+  }
+}
+
+kanalSabit.addEventListener('change', () => hizGonder({ tip: 'kanalSabitle', acik: kanalSabit.checked }));
+
+// Video ilerledikçe kalan süre güncellensin. Yalnızca ek satırlar yenilenir; kaydırıcılar ve
+// uyarı metni kullanıcı onlarla uğraşırken değişmesin.
+setInterval(async () => ekBilgileriGoster(await sekmeyeGonder({ tip: 'hizSor' })), 1000);
+
 // ================= SES YÜKSELTME =================
 const sesKaydirici = document.getElementById('sesKaydirici');
 const sesDegeri = document.getElementById('sesDegeri');
@@ -113,7 +147,9 @@ sesKaydirici.addEventListener('change', () => {
 });
 
 async function hizGonder(mesaj) {
-  paneliGoster(await sekmeyeGonder(mesaj));
+  const cevap = await sekmeyeGonder(mesaj);
+  paneliGoster(cevap);
+  ekBilgileriGoster(cevap);
 }
 
 // Popup açıkken hız klavyeyle, tekerlekle ya da sitenin kendi menüsünden değişirse

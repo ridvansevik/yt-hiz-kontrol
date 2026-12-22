@@ -344,7 +344,7 @@
     "message": "💾 Back up / Restore"
   },
   "yedekAciklama": {
-    "message": "Download all settings, disabled sites and site speeds as one JSON file, or restore them. Restoring replaces current settings; site speeds are merged with the existing ones."
+    "message": "Download all settings, disabled sites, and site and channel speeds as one JSON file, or restore them. Restoring replaces current settings; speeds are merged with the existing ones."
   },
   "yedegiIndir": {
     "message": "Download backup"
@@ -429,7 +429,7 @@
     "message": "🗑️ Counter reset"
   },
   "yedekIndirildi": {
-    "message": "✅ Backup downloaded ($P1$ site speeds, $P2$ disabled sites).",
+    "message": "✅ Backup downloaded ($P1$ site and channel speeds, $P2$ disabled sites).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -452,7 +452,7 @@
     "message": "Couldn't read the file: it's not valid JSON."
   },
   "geriYukleOnay": {
-    "message": "Restore \"$P1$\"?\n\n• $P2$ settings will replace the current ones\n• $P3$ site speeds will be merged with the existing ones",
+    "message": "Restore \"$P1$\"?\n\n• $P2$ settings will replace the current ones\n• $P3$ site and channel speeds will be merged with the existing ones",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -469,7 +469,7 @@
     "message": "Restore cancelled."
   },
   "geriYuklendi": {
-    "message": "✅ Restored: $P1$ settings, $P2$ site speeds.",
+    "message": "✅ Restored: $P1$ settings, $P2$ site and channel speeds.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -521,7 +521,7 @@
     "message": "Pin the extension: click the puzzle icon in the toolbar and press 📌. The current speed of the tab shows on the icon."
   },
   "hosgeldinIpucu2": {
-    "message": "Every site remembers its own speed, e.g. YouTube at 1.75x and a course site at 1.25x."
+    "message": "Every site remembers its own speed, e.g. YouTube at 1.75x and a course site at 1.25x. On YouTube you can also give a channel its own speed from the popup."
   },
   "hosgeldinIpucu4": {
     "message": "Use the picture-in-picture shortcut to pop the video into a small always-on-top window, and the A-B loop to replay a section over and over (handy for learning a language or an instrument)."
@@ -533,12 +533,54 @@
     "message": "🔒 Why did Chrome say it can \"read and change all your data on all websites\"?"
   },
   "hosgeldinIzinAciklama": {
-    "message": "Videos can appear on any site, so the extension has to run on every page, and Chrome shows this warning in that case. The extension only touches the speed, position and volume of video and audio elements. It doesn't read page content, record anything or connect to any server."
+    "message": "Videos can appear on any site, so the extension has to run on every page, and Chrome shows this warning in that case. The extension only touches the speed, position and volume of video and audio elements. On YouTube it also reads the channel name, for per-channel speeds. Your settings stay in your browser; the extension doesn't connect to any server."
   },
   "hosgeldinAyarlar": {
     "message": "⚙️ Change shortcuts"
   },
   "hosgeldinBitti": {
     "message": "Got it"
+  },
+  "kanalEtiket": {
+    "message": "📺 Channel speed: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kanalIpucu": {
+    "message": "When on, this channel's videos play at their own speed; when off, the general YouTube speed is used"
+  },
+  "kalan": {
+    "message": "⏳ $P1$ left",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kalanKazanc": {
+    "message": "⏳ $P1$ left at this speed, saving $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "kanalHizlariBaslik": {
+    "message": "📺 YouTube channel speeds"
+  },
+  "kanalHizlariAciklama": {
+    "message": "Channels with their own speed. Add one with the channel switch in the popup while watching a video. Stored only on this computer."
+  },
+  "kanalHizYok": {
+    "message": "No channels with their own speed yet."
+  },
+  "kanalHizUnut": {
+    "message": "Forget the speed for this channel"
   }
 }

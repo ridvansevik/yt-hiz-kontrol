@@ -12,12 +12,14 @@ YouTube'da, kurs sitelerinde ve video ya da ses oynatan her sayfada hızı, sarm
 
 - **0.1x ile 16x arası hız**, tam ekranda da görünen hız göstergesiyle
 - **Her siteye kendi hızı:** her site kendi hızını hatırlar, oynatıcı sıfırlarsa hız yeniden uygulanır
+- **YouTube kanalına özel hız:** popup'tan bir kanala kendi hızını ver; gerisi 1.75x oynarken müzik 1x kalsın
+- **Kalan süre:** videonun bu hızla ne kadar süreceğini gör
 - **%300'e kadar ses yükseltme**, patlamayı önleyen sınırlayıcıyla (kopya korumalı videolarda kapalı)
 - Bir bölümü tekrar oynatan **A-B döngüsü** ve **resim içinde resim**
 - **Gömülü oynatıcılar:** odak sayfadayken bile kısayollar videoya ulaşır
 - **Kazanılan zaman:** aylık ve toplam, yalnızca senin tarayıcında sayılır
 - **Yedekleme:** ayarları JSON dosyasına kaydet, başka bilgisayarda geri yükle
-- Tarayıcının diline göre Türkçe ya da İngilizce arayüz
+- Tarayıcının diline göre Türkçe, İngilizce, İspanyolca, Portekizce (Brezilya), Almanca ya da Fransızca arayüz
 
 ## Varsayılan kısayollar
 
@@ -55,7 +57,7 @@ Düz JavaScript; bağımlılık ve derleme adımı yok. Bir dosyayı değiştiri
 | `ortak.js` | Ortak varsayılan ayarlar ve yardımcılar |
 | `popup.*`, `ayarlar.*`, `hosgeldin.*` | Popup, ayarlar sayfası ve karşılama sayfası |
 | `yedek.js` | Ayarları yedekleme ve geri yükleme |
-| `_locales/` | Türkçe ve İngilizce arayüz metinleri |
+| `_locales/` | Arayüz metinleri, her dil için bir klasör |
 | `magaza/` | Mağaza metinleri, görseller, gizlilik politikası ve paketleme betiği |
 
 Mağaza paketini Windows'ta oluşturmak için:

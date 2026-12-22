@@ -41,8 +41,79 @@ function calisiyor() {
   return eklentiAktif && !siteKapali();
 }
 
-// Otomatik uygulanacak hız: siteye özel kayıt varsa o, yoksa genel son hız
+// --- YOUTUBE KANAL HIZLARI ---
+// Kullanıcı popup'tan bir kanala ayrı hız verebilir; o kanalın videolarında site hızı yerine
+// bu kullanılır. Kanalı, izlenen videonun altındaki kanal bağlantısından (ör. "/@kanal") anlıyoruz.
+// Gömülü oynatıcılarda ve YouTube Music'te kapalı.
+const KANAL_DESTEKLI = window === window.top &&
+  ['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(location.hostname);
+let kanal = null;        // İzlenen videonun kanalı: { anahtar, ad } ya da null
+let kanalHizlari = {};   // anahtar -> { hiz, ad }
+
+function kanaliBul() {
+  let baglanti = null;
+  if (location.pathname === '/watch') {
+    baglanti = document.querySelector(
+      'ytd-watch-metadata ytd-video-owner-renderer ytd-channel-name a[href], ytm-slim-owner-renderer a[href]');
+  } else if (location.pathname.startsWith('/shorts/')) {
+    // Shorts alt alta dizilir; izlenen, ekranın ortasında duran
+    const orta = window.innerHeight / 2;
+    const kisa = [...document.querySelectorAll('ytd-reel-video-renderer')].find(oge => {
+      const { top, bottom } = oge.getBoundingClientRect();
+      return top <= orta && bottom >= orta;
+    });
+    baglanti = kisa && kisa.querySelector('yt-reel-channel-bar-view-model a[href], ytd-channel-name a[href]');
+  } else if (document.querySelector('ytd-app[miniplayer-is-active]')) {
+    return kanal; // Video küçük oynatıcıda sürüyor: kanal aynı
+  }
+  if (!baglanti) return null;
+  const anahtar = kanalAnahtari(baglanti.getAttribute('href'));
+  if (!anahtar) return null;
+  return { anahtar, ad: baglanti.textContent.trim().slice(0, 100) || anahtar.slice(1) };
+}
+
+function kanalKaydi() {
+  return (kanal && kanalHizlari[kanal.anahtar]) || null;
+}
+
+// YouTube sayfa yenilemeden video değiştirir ve kanal bilgisini videodan biraz sonra günceller.
+// Bu yüzden düzenli bakıyoruz; hız yalnızca kanal değişimi hedef hızı değiştirdiyse uygulanır,
+// yoksa kullanıcının YouTube menüsünden seçtiği hıza dokunulmaz.
+function kanaliGuncelle() {
+  if (!KANAL_DESTEKLI) return;
+  const yeni = kanaliBul();
+  if ((yeni && yeni.anahtar) === (kanal && kanal.anahtar)) return;
+  const oncekiHedef = hedefHiz();
+  kanal = yeni;
+  if (hedefHiz() !== oncekiHedef) otomatikHiziUygula();
+}
+if (KANAL_DESTEKLI) setInterval(kanaliGuncelle, 1000);
+
+// Popup'taki anahtar: açılınca o anki hız kanala kaydedilir, kapanınca site hızına dönülür
+function kanalSabitle(acik, videolar) {
+  kanaliGuncelle();
+  if (!kanal) return;
+  if (acik) {
+    kanalHizlari[kanal.anahtar] = { hiz: Math.round(aktifVideoBul(videolar).playbackRate * 100) / 100, ad: kanal.ad };
+  } else {
+    delete kanalHizlari[kanal.anahtar];
+    // Bekleyen kayıt silinen kanalı geri getirmesin
+    clearTimeout(kayitZamanlayici);
+  }
+  const { anahtar } = kanal;
+  const kayit = kanalHizlari[anahtar];
+  chrome.storage.local.get({ kanalHizlari: {} }, (yerel) => {
+    if (kayit) yerel.kanalHizlari[anahtar] = kayit;
+    else delete yerel.kanalHizlari[anahtar];
+    chrome.storage.local.set({ kanalHizlari: yerel.kanalHizlari });
+  });
+  if (!acik) otomatikHiziUygula();
+}
+
+// Otomatik uygulanacak hız: kanala özel kayıt, yoksa siteye özel kayıt, o da yoksa genel son hız
 function hedefHiz() {
+  const kayit = kanalKaydi();
+  if (kayit) return kayit.hiz;
   if (aktifAyarlar.siteBazliHiz && siteHizi !== null) return siteHizi;
   return aktifAyarlar.sonKullanilanHiz;
 }
@@ -59,6 +130,7 @@ chrome.storage.onChanged.addListener((degisiklikler, alan) => {
     if (degisiklikler.siteHizlari) {
       siteHizi = (degisiklikler.siteHizlari.newValue || {})[SITE] ?? null;
     }
+    if (degisiklikler.kanalHizlari) kanalHizlari = degisiklikler.kanalHizlari.newValue || {};
     return;
   }
   if (alan !== 'sync') return;
@@ -86,9 +158,18 @@ function videoyaHizUygula(video, hiz) {
 let kayitZamanlayici = null;
 function sonHiziKaydet(hiz) {
   clearTimeout(kayitZamanlayici);
+  // Kanal, yazma gerçekleşene kadar değişebilir; hangi kanala yazılacağını şimdi belirle
+  // (Shorts yalnızca "@ad" verir; ilk kaydedilen adı koru)
+  const kayit = kanalKaydi();
+  const hedefKanal = kayit ? { anahtar: kanal.anahtar, ad: kayit.ad } : null;
   kayitZamanlayici = setTimeout(() => {
     try {
-      if (aktifAyarlar.siteBazliHiz) {
+      if (hedefKanal) {
+        chrome.storage.local.get({ kanalHizlari: {} }, (yerel) => {
+          yerel.kanalHizlari[hedefKanal.anahtar] = { hiz, ad: hedefKanal.ad };
+          chrome.storage.local.set({ kanalHizlari: yerel.kanalHizlari });
+        });
+      } else if (aktifAyarlar.siteBazliHiz) {
         chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
           yerel.siteHizlari[SITE] = hiz;
           chrome.storage.local.set({ siteHizlari: yerel.siteHizlari });
@@ -119,6 +200,7 @@ function otomatikHiziUygula() {
 function videoOlayi(e) {
   if (!medyaMi(e.target)) return;
   medyaVarBildir(e.type === 'play');
+  kanaliGuncelle();
   otomatikHiziUygula();
   // Ses yükseltme açıksa sonradan gelen videolar da (ör. sıradaki Shorts) yükseltilsin
   if (sesKazanci > 1) videoyaSesUygula(e.target);
@@ -295,7 +377,9 @@ function hizKoy(hiz, videolar = tumVideolar()) {
 
   // Manuel hız değişimini hafızaya yaz
   if (aktifAyarlar.otomatikHizAktif) {
-    if (aktifAyarlar.siteBazliHiz) siteHizi = hiz;
+    const kayit = kanalKaydi();
+    if (kayit) kanalHizlari[kanal.anahtar] = { hiz, ad: kayit.ad };
+    else if (aktifAyarlar.siteBazliHiz) siteHizi = hiz;
     else aktifAyarlar.sonKullanilanHiz = hiz;
     sonHiziKaydet(hiz);
   }
@@ -489,6 +573,27 @@ function rozetBildir(hiz, zorla = false) {
   }
 }
 
+// Popup'ta "bu hızla ne kadar kaldı" satırı için içerikte kalan süre (saniye).
+// Canlı yayınlarda süre sonsuz ya da anlamsız büyüktür; YouTube reklamında süre reklama aittir.
+const EN_UZUN_SURE_SN = 48 * 3600;
+function kalanSure(medya) {
+  if (!Number.isFinite(medya.duration) || medya.duration > EN_UZUN_SURE_SN) return null;
+  if (medya.closest('.ad-showing')) return null;
+  return Math.max(0, medya.duration - medya.currentTime);
+}
+
+function popupBilgisi(videolar) {
+  const medya = aktifVideoBul(videolar);
+  return {
+    hiz: medya.playbackRate,
+    aktif: eklentiAktif,
+    ses: sesKazanci,
+    kalan: kalanSure(medya),
+    // Son hızı hatırlama kapalıysa kayıtlı hızlar uygulanmaz; anahtarı hiç göstermeyelim
+    kanal: kanal && aktifAyarlar.otomatikHizAktif ? { ad: kanal.ad, sabit: !!kanalKaydi() } : null
+  };
+}
+
 // Popup'tan gelen istekler. Bu çerçevede video yoksa cevap vermiyoruz ki
 // videonun olduğu çerçeve (ör. gömülü oynatıcı) cevap verebilsin.
 chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
@@ -526,22 +631,23 @@ chrome.runtime.onMessage.addListener((mesaj, gonderen, cevapla) => {
   // Ses yükseltme eşzamansız (AudioContext'in başlatılmasını bekler); cevap sonra gelir
   if (mesaj.tip === 'sesKoy') {
     sesKazanciAyarla(parseFloat(mesaj.oran), videolar).then(sonuc => {
-      cevapla({ ...sonuc, hiz: aktifVideoBul(videolar).playbackRate, aktif: eklentiAktif });
+      cevapla({ ...popupBilgisi(videolar), ...sonuc });
     });
     return true; // Chrome'a cevabın sonra geleceğini söyler
   }
 
-  let hiz;
   if (mesaj.tip === 'hizSor') {
-    hiz = aktifVideoBul(videolar).playbackRate;
+    kanaliGuncelle();
   } else if (mesaj.tip === 'hizKoy') {
-    hiz = hizKoy(parseFloat(mesaj.hiz), videolar);
+    hizKoy(parseFloat(mesaj.hiz), videolar);
   } else if (mesaj.tip === 'hizAdim') {
-    hiz = hiziAyarla(mesaj.yon, false, true);
+    hiziAyarla(mesaj.yon, false, true);
+  } else if (mesaj.tip === 'kanalSabitle') {
+    kanalSabitle(!!mesaj.acik, videolar);
   } else {
     return;
   }
-  cevapla({ hiz, aktif: eklentiAktif, ses: sesKazanci });
+  cevapla(popupBilgisi(videolar));
 });
 
 // --- SES YÜKSELTME (Web Audio) ---
@@ -821,8 +927,10 @@ window.addEventListener('keydown', (e) => {
 // Sayfa açıldığında hafızayı çek ve hemen kontrol et (tüm tanımlardan sonra çalışsın diye en sonda)
 // Site hızları çok sayıda olabileceği için sync yerine local'de tutuluyor (sync'te öğe başı 8 KB sınırı var)
 chrome.storage.sync.get(aktifAyarlar, (ayarlar) => {
-  chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+  chrome.storage.local.get({ siteHizlari: {}, kanalHizlari: {} }, (yerel) => {
     aktifAyarlar = ayarlar;
+    kanalHizlari = yerel.kanalHizlari;
+    kanaliGuncelle();
     siteHizi = yerel.siteHizlari[SITE] ?? null;
     otomatikHiziUygula(); // Sayfada halihazırda video varsa uygula
     if (tumVideolar().length > 0) medyaVarBildir();

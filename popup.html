@@ -52,6 +52,10 @@
     /* Gizli kutu klavyeyle seçilince anahtar belirgin olsun */
     .anahtar input:focus-visible + span { outline: 2px solid #3ea6ff; outline-offset: 2px; }
 
+    #kanalMetni { color: #aaa; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #kalanSatiri { margin-top: 10px; text-align: center; font-size: 12px; color: #aaa; }
+    #kalanSatiri[hidden] { display: none; }
+
     /* --- Siteye kayıtlı hız satırı --- */
     .site-hiz-satiri {
       display: flex; align-items: center; justify-content: space-between;
@@ -182,6 +186,14 @@
     <button class="metin-dugme" id="siteHizUnut" data-i18n-title="siteHizUnutIpucu" data-i18n="unut">Unut</button>
   </div>
 
+  <div class="site-satiri" id="kanalSatiri" hidden>
+    <span id="kanalMetni"></span>
+    <label class="anahtar" data-i18n-title="kanalIpucu">
+      <input type="checkbox" id="kanalSabit" data-i18n-aria="kanalIpucu">
+      <span></span>
+    </label>
+  </div>
+
   <div id="hizPaneli" class="devre-disi">
     <div class="hiz-satiri hiz-kontrol">
       <button class="yuvarlak" id="yavaslatBtn" data-i18n-title="yavaslat" data-i18n-aria="yavaslat">−</button>
@@ -190,6 +202,7 @@
     </div>
     <input type="range" data-i18n-aria="hizKaydiriciEtiket" id="hizKaydirici" class="hiz-kontrol" min="0.25" max="4" step="0.05" value="1">
     <div class="hazir-hizlar hiz-kontrol" id="hazirHizlar"></div>
+    <div id="kalanSatiri" hidden></div>
     <div class="ses-satiri hiz-kontrol" data-i18n-title="sesIpucu">
       <span aria-hidden="true">🔊</span>
       <input type="range" data-i18n-aria="sesKaydiriciEtiket" id="sesKaydirici" min="100" max="300" step="10" value="100">

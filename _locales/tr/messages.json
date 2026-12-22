@@ -344,7 +344,7 @@
     "message": "💾 Yedekle / Geri yükle"
   },
   "yedekAciklama": {
-    "message": "Tüm ayarları, kapalı siteleri ve site hızlarını tek bir JSON dosyasına indir ya da geri yükle. Geri yüklerken ayarlar mevcutların yerine geçer; site hızları mevcutlarla birleştirilir."
+    "message": "Tüm ayarları, kapalı siteleri, site ve kanal hızlarını tek bir JSON dosyasına indir ya da geri yükle. Geri yüklerken ayarlar mevcutların yerine geçer; hızlar mevcutlarla birleştirilir."
   },
   "yedegiIndir": {
     "message": "Yedeği indir"
@@ -429,7 +429,7 @@
     "message": "🗑️ Sayaç sıfırlandı"
   },
   "yedekIndirildi": {
-    "message": "✅ Yedek indirildi ($P1$ site hızı, $P2$ kapalı site).",
+    "message": "✅ Yedek indirildi ($P1$ site ve kanal hızı, $P2$ kapalı site).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -452,7 +452,7 @@
     "message": "Dosya okunamadı: geçerli bir JSON değil."
   },
   "geriYukleOnay": {
-    "message": "\"$P1$\" geri yüklensin mi?\n\n• $P2$ ayar mevcutların yerine geçecek\n• $P3$ site hızı mevcutlarla birleştirilecek",
+    "message": "\"$P1$\" geri yüklensin mi?\n\n• $P2$ ayar mevcutların yerine geçecek\n• $P3$ site ve kanal hızı mevcutlarla birleştirilecek",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -469,7 +469,7 @@
     "message": "Geri yükleme iptal edildi."
   },
   "geriYuklendi": {
-    "message": "✅ Geri yüklendi: $P1$ ayar, $P2$ site hızı.",
+    "message": "✅ Geri yüklendi: $P1$ ayar, $P2$ site ve kanal hızı.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -521,7 +521,7 @@
     "message": "Eklenti simgesini sabitle: araç çubuğundaki yapboz simgesine tıklayıp 📌 işaretine bas. Simgenin üzerinde o sekmedeki hız görünür."
   },
   "hosgeldinIpucu2": {
-    "message": "Her site kendi hızını hatırlar: YouTube 1.75x, kurs sitesi 1.25x gibi."
+    "message": "Her site kendi hızını hatırlar: YouTube 1.75x, kurs sitesi 1.25x gibi. YouTube'da istediğin kanala popup'tan ayrı bir hız da verebilirsin."
   },
   "hosgeldinIpucu4": {
     "message": "Resim içinde resim kısayoluyla videoyu her zaman üstte duran küçük bir pencereye al; A-B döngüsüyle bir bölümü tekrar tekrar oynat (dil öğrenirken ya da enstrüman çalışırken işe yarar)."
@@ -533,12 +533,54 @@
     "message": "🔒 \"Tüm sitelerdeki verilerinizi okuyabilir\" uyarısı neden çıktı?"
   },
   "hosgeldinIzinAciklama": {
-    "message": "Videolar her sitede olabildiği için eklentinin her sayfada çalışması gerekiyor; Chrome bu durumda bu uyarıyı gösterir. Eklenti yalnızca video ve ses öğelerinin hızına, konumuna ve sesine dokunur. Sayfa içeriğini okumaz, hiçbir şey kaydetmez ve hiçbir sunucuya bağlanmaz."
+    "message": "Videolar her sitede olabildiği için eklentinin her sayfada çalışması gerekiyor; Chrome bu durumda bu uyarıyı gösterir. Eklenti yalnızca video ve ses öğelerinin hızına, konumuna ve sesine dokunur. YouTube'da kanala özel hız için bir de kanal adını okur. Ayarların tarayıcında kalır; eklenti hiçbir sunucuya bağlanmaz."
   },
   "hosgeldinAyarlar": {
     "message": "⚙️ Kısayolları değiştir"
   },
   "hosgeldinBitti": {
     "message": "Anladım"
+  },
+  "kanalEtiket": {
+    "message": "📺 Kanala özel hız: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kanalIpucu": {
+    "message": "Açıksa bu kanalın videoları kendi hızıyla oynar; kapalıysa YouTube'un genel hızı kullanılır"
+  },
+  "kalan": {
+    "message": "⏳ $P1$ kaldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kalanKazanc": {
+    "message": "⏳ Bu hızla $P1$ kaldı, $P2$ kazanacaksın",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "kanalHizlariBaslik": {
+    "message": "📺 YouTube kanal hızları"
+  },
+  "kanalHizlariAciklama": {
+    "message": "Kendi hızı olan kanallar. Bir video izlerken popup'taki kanal anahtarıyla eklenir. Yalnızca bu bilgisayarda tutulur."
+  },
+  "kanalHizYok": {
+    "message": "Henüz kendi hızı olan kanal yok."
+  },
+  "kanalHizUnut": {
+    "message": "Bu kanalın hızını unut"
   }
 }

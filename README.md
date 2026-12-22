@@ -12,12 +12,14 @@ A Chrome extension that controls video speed, seeking and volume from your keybo
 
 - **Speed from 0.1x to 16x**, with an on-screen indicator that also works in fullscreen
 - **A speed for every site:** each site remembers its own, and it is applied again if the player resets it
+- **A speed for a YouTube channel:** give a channel its own speed from the popup, e.g. music at 1x while the rest plays at 1.75x
+- **Time left:** see how long the video will take at the current speed
 - **Volume boost up to 300%**, with a limiter against distortion (off for copy-protected videos)
 - **A-B loop** to replay a section, and **picture-in-picture**
 - **Embedded players:** shortcuts reach the video even when the page around it has focus
 - **Time saved:** monthly and total, counted only in your browser
 - **Backup:** export your settings to a JSON file and restore them elsewhere
-- English and Turkish interface, following the browser's language
+- Interface in English, Turkish, Spanish, Portuguese (Brazil), German and French, following the browser's language
 
 ## Default shortcuts
 
@@ -55,7 +57,7 @@ Plain JavaScript, with no dependencies and no build step. After changing a file,
 | `ortak.js` | Shared default settings and helpers |
 | `popup.*`, `ayarlar.*`, `hosgeldin.*` | Popup, settings page and welcome page |
 | `yedek.js` | Settings backup and restore |
-| `_locales/` | Interface text in English and Turkish |
+| `_locales/` | Interface text, one folder per language |
 | `magaza/` | Store listing text, images, privacy policy and packaging script |
 
 To build the store package on Windows:

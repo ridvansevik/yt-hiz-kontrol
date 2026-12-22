@@ -1,0 +1,586 @@
+{
+  "uzantiAdi": {
+    "message": "Pro Video-Geschwindigkeit"
+  },
+  "uzantiAciklamasi": {
+    "message": "Videotempo, Springen und mehr Lautstärke auf jeder Website: eigene Tastenkürzel und gemerktes Tempo pro Website."
+  },
+  "dilKodu": {
+    "message": "de"
+  },
+  "birimSn": {
+    "message": "$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimDk": {
+    "message": "$P1$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSa": {
+    "message": "$P1$ h",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSaDk": {
+    "message": "$P1$ h $P2$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yuzde": {
+    "message": "$P1$ %",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeAktif": {
+    "message": "⚡ Tastenkürzel an"
+  },
+  "gostergeUyku": {
+    "message": "💤 Ruhemodus"
+  },
+  "gostergeIleri": {
+    "message": "⏩ +$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeGeri": {
+    "message": "⏪ −$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeSesYok": {
+    "message": "🔇 Dieses Video lässt sich nicht lauter stellen"
+  },
+  "popupBaslik": {
+    "message": "⚡ Videotempo"
+  },
+  "siteAnahtariIpucu": {
+    "message": "Erweiterung auf dieser Website ein- oder ausschalten"
+  },
+  "siteHizUnutIpucu": {
+    "message": "Gespeichertes Tempo dieser Website vergessen; es gilt dann das allgemeine Tempo"
+  },
+  "unut": {
+    "message": "Vergessen"
+  },
+  "yavaslat": {
+    "message": "Langsamer"
+  },
+  "hizlandir": {
+    "message": "Schneller"
+  },
+  "sesIpucu": {
+    "message": "Macht leise Videos bis zu 300 % lauter. Nach dem Neuladen der Seite gelten wieder 100 %."
+  },
+  "videoAraniyor": {
+    "message": "Video wird gesucht…"
+  },
+  "siteKapaliMesaji": {
+    "message": "🚫 Die Erweiterung ist auf dieser Website aus"
+  },
+  "medyaYok": {
+    "message": "In diesem Tab wurde kein Video oder Audio gefunden. Lade die Seite neu."
+  },
+  "uykuModuMesaji": {
+    "message": "💤 Tastenkürzel sind im Ruhemodus"
+  },
+  "sesEtkilesim": {
+    "message": "🔇 Klicke zuerst auf die Seite, um die Lautstärke zu erhöhen"
+  },
+  "sesKaynak": {
+    "message": "🔇 Dieses Video stammt von einer anderen Website und lässt sich nicht lauter stellen"
+  },
+  "siteKayitliHiz": {
+    "message": "Gespeichertes Tempo der Website: $P1$x",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBuAy": {
+    "message": "⏱️ Diesen Monat hast du $P1$ durch schnelleres Abspielen gespart",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanToplamIpucu": {
+    "message": "Gesamt: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBos": {
+    "message": "⏱️ Hier siehst du, wie viel Zeit du durch schnelleres Abspielen sparst"
+  },
+  "destekNotuBaslik": {
+    "message": "🎉 Du hast $P1$ durch schnelleres Abspielen gespart!",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "destekNotuKahve": {
+    "message": "Wenn dir das hilft, kannst du dem Entwickler einen Kaffee spendieren."
+  },
+  "destekNotuKahvePuan": {
+    "message": "Wenn dir das hilft, kannst du dem Entwickler einen Kaffee spendieren oder die Erweiterung im Store bewerten."
+  },
+  "destekOl": {
+    "message": "☕ Unterstützen"
+  },
+  "puanVer": {
+    "message": "⭐ Bewerten"
+  },
+  "kapat": {
+    "message": "Schließen"
+  },
+  "ayarlarDugmesi": {
+    "message": "⚙️ Einstellungen"
+  },
+  "ayarlarSayfaBasligi": {
+    "message": "Einstellungen – Pro Video-Geschwindigkeit"
+  },
+  "ayarlarBaslik": {
+    "message": "Einstellungen"
+  },
+  "ayarlarAltBaslik": {
+    "message": "Pro Video-Geschwindigkeit · Änderungen werden sofort gespeichert"
+  },
+  "kisayollarBaslik": {
+    "message": "⌨️ Tastenkürzel"
+  },
+  "kisayollarAciklama": {
+    "message": "Klicke in ein Feld und drücke eine Tastenkombination. Mit der Rücktaste schaltest du ein Kürzel aus. Kürzel funktionieren nur, wenn die Seite ein Video enthält und du nicht in ein Textfeld schreibst."
+  },
+  "kisayolSifirla": {
+    "message": "Zurück auf 1x"
+  },
+  "kisayolTercih": {
+    "message": "Zum Lieblingstempo / zurück"
+  },
+  "kisayolTercihKisa": {
+    "message": "Lieblingstempo"
+  },
+  "kisayolIleri": {
+    "message": "Vorspringen"
+  },
+  "kisayolGeri": {
+    "message": "Zurückspringen"
+  },
+  "kisayolAcKapa": {
+    "message": "Tastenkürzel an / aus (Ruhemodus)"
+  },
+  "kisayolAcKapaKisa": {
+    "message": "An / aus"
+  },
+  "kisayolPip": {
+    "message": "Bild-in-Bild (PiP)"
+  },
+  "kisayolPipKisa": {
+    "message": "Bild-in-Bild"
+  },
+  "kisayolDongu": {
+    "message": "A-B-Schleife (A, B, aus)"
+  },
+  "kisayolDonguKisa": {
+    "message": "A-B-Schleife"
+  },
+  "gostergePip": {
+    "message": "🖼️ Bild-in-Bild"
+  },
+  "gostergePipKapandi": {
+    "message": "🖼️ Bild-in-Bild geschlossen"
+  },
+  "gostergePipTikla": {
+    "message": "⚠️ Klicke zuerst auf das Video, um Bild-in-Bild zu nutzen"
+  },
+  "gostergePipEngelli": {
+    "message": "⚠️ Bild-in-Bild ist auf dieser Seite blockiert"
+  },
+  "gostergeDonguA": {
+    "message": "🅰️ A: $P1$ · für B noch einmal drücken",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeDongu": {
+    "message": "🔁 $P1$ – $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "gostergeDonguKapali": {
+    "message": "🔁 Schleife aus"
+  },
+  "gostergeSarmaYok": {
+    "message": "⚠️ Springen und Schleifen funktionieren auf dieser Website nicht"
+  },
+  "sesKoruma": {
+    "message": "🔇 Dieses Video ist kopiergeschützt und lässt sich nicht lauter stellen"
+  },
+  "hizKaydiriciEtiket": {
+    "message": "Wiedergabetempo"
+  },
+  "sesKaydiriciEtiket": {
+    "message": "Lautstärke-Verstärkung"
+  },
+  "tekerlek": {
+    "message": "Umschalt + Mausrad"
+  },
+  "tekerlekAciklama": {
+    "message": "schneller / langsamer"
+  },
+  "hizBaslik": {
+    "message": "⚡ Tempo"
+  },
+  "adimEtiket": {
+    "message": "Schrittweite"
+  },
+  "adimAciklama": {
+    "message": "Wie stark sich das Tempo pro Tastendruck ändert (unter 1x höchstens 0.1)"
+  },
+  "tercihHizEtiket": {
+    "message": "Lieblingstempo (x)"
+  },
+  "sarmaEtiket": {
+    "message": "Sprungweite (s)"
+  },
+  "sonHizEtiket": {
+    "message": "Letztes Tempo merken"
+  },
+  "sonHizAciklama": {
+    "message": "Neue Videos starten mit dem zuletzt genutzten Tempo"
+  },
+  "siteBazliEtiket": {
+    "message": "Eigenes Tempo pro Website"
+  },
+  "siteBazliAciklama": {
+    "message": "Wenn aus, gilt ein Tempo für alle Websites"
+  },
+  "varsayilanDugme": {
+    "message": "Tastenkürzel und Tempo-Einstellungen zurücksetzen"
+  },
+  "zamanBaslik": {
+    "message": "⏱️ Gesparte Zeit"
+  },
+  "zamanAciklama": {
+    "message": "Zeit, die du mit mehr als 1x gespart hast. Stumme Vorschauen zählen nicht. Wird nur auf diesem Computer gespeichert."
+  },
+  "buAy": {
+    "message": "Diesen Monat"
+  },
+  "toplam": {
+    "message": "Gesamt"
+  },
+  "sayaciSifirla": {
+    "message": "Zähler zurücksetzen"
+  },
+  "destekAciklama": {
+    "message": "Diese Erweiterung ist kostenlos, werbefrei und sammelt keine Daten. Wenn sie dir hilft, kannst du den Entwickler mit einem Kaffee unterstützen."
+  },
+  "puanVerUzun": {
+    "message": "⭐ Im Store bewerten"
+  },
+  "siteHizlariBaslik": {
+    "message": "📌 Tempo pro Website"
+  },
+  "siteHizlariAciklama": {
+    "message": "Gemerktes Tempo je Website. Bleibt auf diesem Computer und wird nicht synchronisiert."
+  },
+  "tumunuUnut": {
+    "message": "Alle vergessen"
+  },
+  "kapaliBaslik": {
+    "message": "🚫 Deaktivierte Websites"
+  },
+  "kapaliAciklama": {
+    "message": "Auf diesen Websites lässt die Erweiterung Tastenkürzel, Mausrad und Videotempo unberührt."
+  },
+  "kapaliGirdi": {
+    "message": "beispiel.de oder eine vollständige Adresse"
+  },
+  "ekle": {
+    "message": "Hinzufügen"
+  },
+  "yedekBaslik": {
+    "message": "💾 Sichern / Wiederherstellen"
+  },
+  "yedekAciklama": {
+    "message": "Lade alle Einstellungen, deaktivierten Websites sowie das Tempo von Websites und Kanälen als JSON-Datei herunter oder stelle sie wieder her. Dabei werden die aktuellen Einstellungen ersetzt; Tempo-Einträge werden mit den vorhandenen zusammengeführt."
+  },
+  "yedegiIndir": {
+    "message": "Sicherung herunterladen"
+  },
+  "yedekSec": {
+    "message": "Sicherungsdatei wählen"
+  },
+  "kaydedilemedi": {
+    "message": "⚠️ Speichern fehlgeschlagen: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kaydedildi": {
+    "message": "✅ Gespeichert"
+  },
+  "kisayolCakisma": {
+    "message": "⚠️ $P1$ wird schon für „$P2$“ verwendet",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "varsayilanOnay": {
+    "message": "Tastenkürzel und Tempo-Einstellungen zurücksetzen?\nTempo pro Website und deaktivierte Websites bleiben erhalten."
+  },
+  "kisayolPlaceholder": {
+    "message": "Aus · klicken und Taste drücken"
+  },
+  "siteHizYok": {
+    "message": "Noch kein Tempo gespeichert."
+  },
+  "siteHizUnutKisa": {
+    "message": "Tempo dieser Website vergessen"
+  },
+  "siteUnutuldu": {
+    "message": "🗑️ Tempo vergessen: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kapaliYok": {
+    "message": "Keine deaktivierten Websites."
+  },
+  "yenidenAc": {
+    "message": "Auf dieser Website wieder einschalten"
+  },
+  "tumunuUnutOnay": {
+    "message": "Gespeichertes Tempo aller Websites ($P1$) vergessen?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tumuUnutuldu": {
+    "message": "🗑️ Tempo aller Websites vergessen"
+  },
+  "gecersizSite": {
+    "message": "⚠️ Gib eine gültige Website ein (z. B. beispiel.de)"
+  },
+  "zatenListede": {
+    "message": "$P1$ steht schon auf der Liste",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sayacSifirlaOnay": {
+    "message": "Zähler für gesparte Zeit zurücksetzen? Das lässt sich nicht rückgängig machen."
+  },
+  "sayacSifirlandi": {
+    "message": "🗑️ Zähler zurückgesetzt"
+  },
+  "yedekIndirildi": {
+    "message": "✅ Sicherung heruntergeladen (Tempo für Websites und Kanäle: $P1$, deaktivierte Websites: $P2$).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yedekDegil": {
+    "message": "Diese Datei ist keine Sicherung von Pro Video-Geschwindigkeit."
+  },
+  "yedekYeni": {
+    "message": "Diese Sicherung stammt aus einer neueren Version der Erweiterung. Aktualisiere zuerst die Erweiterung."
+  },
+  "dosyaBuyuk": {
+    "message": "Die Datei ist zu groß (über 1 MB) und kann keine Sicherung sein."
+  },
+  "jsonDegil": {
+    "message": "Die Datei konnte nicht gelesen werden: kein gültiges JSON."
+  },
+  "geriYukleOnay": {
+    "message": "„$P1$“ wiederherstellen?\n\n• Einstellungen, die die aktuellen ersetzen: $P2$\n• Tempo-Einträge für Websites und Kanäle, die zusammengeführt werden: $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "geriYuklemeIptal": {
+    "message": "Wiederherstellung abgebrochen."
+  },
+  "geriYuklendi": {
+    "message": "✅ Wiederhergestellt. Einstellungen: $P1$, Tempo für Websites und Kanäle: $P2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "atlananlar": {
+    "message": "Übersprungen, weil ungültig: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hosgeldinSayfaBasligi": {
+    "message": "Willkommen – Pro Video-Geschwindigkeit"
+  },
+  "hosgeldinBaslik": {
+    "message": "Alles bereit! 🎉"
+  },
+  "hosgeldinAltBaslik": {
+    "message": "Du kannst das Videotempo jetzt auf jeder Website über die Tastatur steuern."
+  },
+  "hosgeldinKisayollar": {
+    "message": "⌨️ Deine Tastenkürzel"
+  },
+  "hosgeldinKisayolNotu": {
+    "message": "Öffne ein Video und probiere sie aus. Beim Schreiben in Textfeldern sind die Kürzel inaktiv und stören dich nicht."
+  },
+  "hosgeldinDeneBaslik": {
+    "message": "🎬 Hier ausprobieren"
+  },
+  "hosgeldinDeneAciklama": {
+    "message": "Drücke deine Kürzel auf dieser Seite oder nutze die Schaltflächen. Bei echten Videos erscheint dieselbe Anzeige."
+  },
+  "demoBaslik": {
+    "message": "Beispielvideo"
+  },
+  "demoHiz": {
+    "message": "Tempo"
+  },
+  "hosgeldinIpuclariBaslik": {
+    "message": "💡 Tipps"
+  },
+  "hosgeldinIpucu1": {
+    "message": "Hefte die Erweiterung an: Klicke in der Symbolleiste auf das Puzzle-Symbol und dann auf 📌. Das Symbol zeigt das Tempo des Tabs."
+  },
+  "hosgeldinIpucu2": {
+    "message": "Jede Website merkt sich ihr eigenes Tempo, z. B. YouTube mit 1.75x und eine Kursseite mit 1.25x. Auf YouTube kannst du im Fenster der Erweiterung auch einem Kanal ein eigenes Tempo geben."
+  },
+  "hosgeldinIpucu4": {
+    "message": "Mit dem Bild-in-Bild-Kürzel holst du das Video in ein kleines Fenster, das immer im Vordergrund bleibt. Die A-B-Schleife wiederholt einen Abschnitt immer wieder (praktisch beim Lernen einer Sprache oder eines Instruments)."
+  },
+  "hosgeldinIpucu3": {
+    "message": "Funktioniert auch mit eingebetteten Videos und Audioplayern auf Podcast-Seiten."
+  },
+  "hosgeldinIzinBaslik": {
+    "message": "🔒 Warum sagt Chrome, sie könne „alle deine Daten auf allen Websites lesen und ändern“?"
+  },
+  "hosgeldinIzinAciklama": {
+    "message": "Videos können auf jeder Website vorkommen. Deshalb muss die Erweiterung auf jeder Seite laufen, und Chrome zeigt dann diese Warnung. Die Erweiterung ändert nur Tempo, Position und Lautstärke von Video- und Audioelementen. Auf YouTube liest sie außerdem den Kanalnamen, für das Tempo pro Kanal. Deine Einstellungen bleiben in deinem Browser; die Erweiterung verbindet sich mit keinem Server."
+  },
+  "hosgeldinAyarlar": {
+    "message": "⚙️ Tastenkürzel ändern"
+  },
+  "hosgeldinBitti": {
+    "message": "Verstanden"
+  },
+  "kanalEtiket": {
+    "message": "📺 Kanaltempo: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kanalIpucu": {
+    "message": "Wenn an, laufen Videos dieses Kanals mit eigenem Tempo; wenn aus, gilt das allgemeine YouTube-Tempo"
+  },
+  "kalan": {
+    "message": "⏳ Noch $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kalanKazanc": {
+    "message": "⏳ Noch $P1$ bei diesem Tempo, du sparst $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "kanalHizlariBaslik": {
+    "message": "📺 Tempo pro YouTube-Kanal"
+  },
+  "kanalHizlariAciklama": {
+    "message": "Kanäle mit eigenem Tempo. Füge sie beim Ansehen eines Videos mit dem Kanalschalter im Fenster der Erweiterung hinzu. Wird nur auf diesem Computer gespeichert."
+  },
+  "kanalHizYok": {
+    "message": "Noch keine Kanäle mit eigenem Tempo."
+  },
+  "kanalHizUnut": {
+    "message": "Tempo dieses Kanals vergessen"
+  }
+}

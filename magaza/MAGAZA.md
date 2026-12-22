@@ -53,14 +53,16 @@ YouTube'da, kurs sitelerinde ve video oynatan her sayfada hızı klavyeden yöne
 📌 HER SİTEYE KENDİ HIZI
 • YouTube 1.75x, kurs sitesi 1.25x... Her site kendi hızını hatırlar
 • Yeni videolar ve Shorts geçişleri otomatik olarak doğru hızla başlar
+• YouTube'da bir kanala popup'tan ayrı hız ver: dersler 1.75x, müzik 1x
 • Site oynatıcıyı 1x'e geri alırsa hız yeniden uygulanır
 
 ⏱️ KAZANDIĞIN ZAMAN
+• Videonun bu hızla ne kadar süreceğini popup'ta gör
 • Hızlandırarak bu ay ve toplamda ne kadar zaman kazandığını gör
 • Aylık döküm Ayarlar sayfasında; sayaç yalnızca senin tarayıcında tutulur
 
-🌍 TÜRKÇE VE İNGİLİZCE
-• Eklenti tarayıcının diline göre Türkçe ya da İngilizce açılır
+🌍 6 DİL
+• Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca; tarayıcının diline göre açılır
 
 🎛️ KULLANIŞLI POPUP
 • Anlık hız, hazır hız düğmeleri (0.75x–3x), kaydırıcı ve ses yükseltme
@@ -83,7 +85,7 @@ Araçlar (Tools)
 ```
 
 ### Dil
-Eklenti iki dilli (`_locales/tr` ve `_locales/en`). Mağaza panelinde varsayılan dil olarak
+Eklenti altı dilli (`_locales/`: en, tr, es, pt_BR, de, fr). Mağaza panelinde varsayılan dil olarak
 **English** seçili gelir (manifest'teki `default_locale`). "Mağaza girişi" sayfasında dil
 seçiciden Türkçe'yi de ekleyip yukarıdaki Türkçe metinleri oraya, aşağıdaki İngilizce
 metinleri İngilizce girişine yapıştır. Ad ve kısa açıklama manifest'ten, her dil için
@@ -125,9 +127,11 @@ Control video speed from your keyboard on YouTube, course sites and any page tha
 📌 A SPEED FOR EVERY SITE
 • YouTube at 1.75x, a course site at 1.25x... every site remembers its own speed
 • New videos and Shorts start at the right speed automatically
+• Give a YouTube channel its own speed from the popup: lectures at 1.75x, music at 1x
 • If a site resets its player to 1x, your speed is applied again
 
 ⏱️ TIME SAVED
+• See in the popup how long the video will take at the current speed
 • See how much time you've saved this month and in total by speeding up
 • Monthly breakdown on the Settings page; the counter stays in your browser
 
@@ -141,12 +145,127 @@ Control video speed from your keyboard on YouTube, course sites and any page tha
 • Shortcuts never fire in text boxes and leave keys alone on pages without video
 • Back up your settings to a JSON file and restore them on another computer
 
-🌍 ENGLISH AND TURKISH
-• The extension follows your browser's language
+🌍 6 LANGUAGES
+• English, Turkish, Spanish, Portuguese, German and French, following your browser's language
 
 🔒 PRIVACY
 The extension collects no data and connects to no server. Your settings are stored only
 in your browser (and in your Google account if Chrome sync is on).
+```
+
+### Diğer dillerin ayrıntılı açıklamaları
+Ad ve kısa açıklama `messages.json` dosyalarından gelir; panelde her dili seçip yalnızca açıklamayı yapıştır.
+
+**İspanyolca (Español)**
+```
+Controla la velocidad de los videos con el teclado en YouTube, sitios de cursos y cualquier página con video.
+
+⚡ VELOCIDAD
+• Ctrl+↑ / Ctrl+↓ para acelerar o ralentizar, R para volver a 1x
+• Mayús + rueda del ratón para el ajuste fino, G para tu velocidad preferida
+• De 0.1x a 16x, con un indicador en pantalla
+
+📌 CADA SITIO Y CADA CANAL A SU VELOCIDAD
+• Cada sitio recuerda su propia velocidad
+• En YouTube puedes dar a un canal su propia velocidad
+
+⏳ TIEMPO
+• Mira cuánto falta a la velocidad actual y cuánto tiempo has ahorrado este mes
+
+🔊 MÁS VOLUMEN
+• Sube el volumen hasta un 300 % (no disponible en videos protegidos contra copia)
+
+🔁 Y ADEMÁS
+• Saltos de 10 segundos, bucle A-B e imagen en imagen
+• Funciona con videos incrustados y reproductores de audio
+• Todos los atajos se pueden cambiar o desactivar; copia de seguridad en un archivo JSON
+
+🔒 PRIVACIDAD
+La extensión no envía datos a ningún servidor. Tus ajustes se guardan solo en tu navegador (y en tu cuenta de Google si la sincronización de Chrome está activada).
+```
+
+**Portekizce – Brezilya (Português – Brasil)**
+```
+Controle a velocidade dos vídeos pelo teclado no YouTube, em sites de cursos e em qualquer página com vídeo.
+
+⚡ VELOCIDADE
+• Ctrl+↑ / Ctrl+↓ para acelerar ou desacelerar, R para voltar a 1x
+• Shift + roda do mouse para o ajuste fino, G para a sua velocidade preferida
+• De 0.1x a 16x, com um indicador na tela
+
+📌 CADA SITE E CADA CANAL NA SUA VELOCIDADE
+• Cada site lembra a própria velocidade
+• No YouTube você pode dar a um canal a própria velocidade
+
+⏳ TEMPO
+• Veja quanto falta na velocidade atual e quanto tempo você economizou no mês
+
+🔊 MAIS VOLUME
+• Aumente o volume em até 300% (indisponível em vídeos protegidos contra cópia)
+
+🔁 E MAIS
+• Saltos de 10 segundos, loop A-B e picture-in-picture
+• Funciona com vídeos incorporados e players de áudio
+• Todos os atalhos podem ser alterados ou desativados; backup em um arquivo JSON
+
+🔒 PRIVACIDADE
+A extensão não envia dados a nenhum servidor. Suas configurações ficam apenas no seu navegador (e na sua conta do Google, se a sincronização do Chrome estiver ativada).
+```
+
+**Almanca (Deutsch)**
+```
+Steuere das Videotempo per Tastatur: auf YouTube, Kursseiten und jeder Seite mit Videos.
+
+⚡ TEMPO
+• Strg+↑ / Strg+↓ für schneller oder langsamer, R für zurück auf 1x
+• Umschalt + Mausrad zum Feinabstimmen, G für dein Lieblingstempo
+• Von 0.1x bis 16x, mit Anzeige auf dem Bildschirm
+
+📌 EIGENES TEMPO FÜR JEDE WEBSITE UND JEDEN KANAL
+• Jede Website merkt sich ihr eigenes Tempo
+• Auf YouTube kannst du einem Kanal ein eigenes Tempo geben
+
+⏳ ZEIT
+• Sieh, wie lange das Video beim aktuellen Tempo noch dauert und wie viel Zeit du diesen Monat gespart hast
+
+🔊 MEHR LAUTSTÄRKE
+• Bis zu 300 % lauter (nicht bei kopiergeschützten Videos)
+
+🔁 AUSSERDEM
+• 10-Sekunden-Sprünge, A-B-Schleife und Bild-in-Bild
+• Funktioniert mit eingebetteten Videos und Audioplayern
+• Alle Tastenkürzel lassen sich ändern oder ausschalten; Sicherung als JSON-Datei
+
+🔒 DATENSCHUTZ
+Die Erweiterung sendet keine Daten an einen Server. Deine Einstellungen bleiben in deinem Browser (und in deinem Google-Konto, wenn die Chrome-Synchronisierung an ist).
+```
+
+**Fransızca (Français)**
+```
+Contrôlez la vitesse des vidéos au clavier sur YouTube, les sites de cours et toute page contenant une vidéo.
+
+⚡ VITESSE
+• Ctrl+↑ / Ctrl+↓ pour accélérer ou ralentir, R pour revenir à 1x
+• Maj + molette pour un réglage fin, G pour votre vitesse préférée
+• De 0.1x à 16x, avec un indicateur à l'écran
+
+📌 UNE VITESSE PAR SITE ET PAR CHAÎNE
+• Chaque site mémorise sa propre vitesse
+• Sur YouTube, vous pouvez donner à une chaîne sa propre vitesse
+
+⏳ TEMPS
+• Voyez combien de temps il reste à la vitesse actuelle et combien vous en avez gagné ce mois-ci
+
+🔊 PLUS DE VOLUME
+• Amplifiez le son jusqu'à 300 % (sauf pour les vidéos protégées contre la copie)
+
+🔁 ET AUSSI
+• Sauts de 10 secondes, boucle A-B et image dans l'image
+• Fonctionne avec les vidéos intégrées et les lecteurs audio
+• Tous les raccourcis peuvent être modifiés ou désactivés ; sauvegarde dans un fichier JSON
+
+🔒 CONFIDENTIALITÉ
+L'extension n'envoie aucune donnée à un serveur. Vos paramètres restent dans votre navigateur (et dans votre compte Google si la synchronisation de Chrome est activée).
 ```
 
 ### Görseller (`magaza/gorseller/`)
@@ -174,7 +293,7 @@ Web sayfalarındaki HTML5 videoların oynatma hızını, sarmasını ve ses sevi
 
 **storage**
 ```
-Kullanıcının kısayol ayarlarını, siteye özel hızlarını, eklentinin kapalı olduğu siteleri ve hızlandırarak kazandığı toplam süreyi saklamak için. Hepsi kullanıcının tarayıcısında kalır.
+Kullanıcının kısayol ayarlarını, siteye ve YouTube kanalına özel hızlarını, eklentinin kapalı olduğu siteleri ve hızlandırarak kazandığı toplam süreyi saklamak için. Hepsi kullanıcının tarayıcısında kalır.
 ```
 
 **activeTab**
@@ -184,7 +303,11 @@ Araç çubuğu penceresi açıldığında, o sekmenin alan adını göstermek ve
 
 **Ana makine izni (content_scripts: <all_urls>)**
 ```
-Video her sitede bulunabildiği için (YouTube, kurs ve haber siteleri, gömülü oynatıcılar) içerik betiğinin her sayfada ve çerçevede çalışması gerekir. Betik yalnızca sayfadaki <video> ve oynatıcı olarak kullanılan <audio> öğelerinin oynatma hızını, konumunu ve ses kazancını değiştirir; sayfa içeriğini okumaz, kaydetmez ve hiçbir yere göndermez.
+Video her sitede bulunabildiği için (YouTube, kurs ve haber siteleri, gömülü oynatıcılar) içerik betiğinin her sayfada ve çerçevede çalışması gerekir. Betik yalnızca sayfadaki <video> ve oynatıcı olarak kullanılan <audio> öğelerinin oynatma hızını, konumunu ve ses kazancını değiştirir. YouTube'da, kanala özel hız için yalnızca izlenen videonun kanal adını ve bağlantısını okur; bu bilgi kullanıcı o kanala hız verirse yalnızca tarayıcıda saklanır. Başka sayfa içeriği okunmaz, hiçbir yere veri gönderilmez.
+```
+İngilizcesi (panelde bunu kullan):
+```
+Videos can be on any site (YouTube, course and news sites, embedded players), so the content script must run on every page and frame. It only changes the playback speed, position and volume gain of <video> elements and <audio> elements used as players. On YouTube it also reads the channel name and link of the video being watched, for per-channel speeds; this is stored locally only if the user gives that channel its own speed. No other page content is read and no data is sent anywhere.
 ```
 
 ### Uzaktan kod (Remote code)
@@ -215,7 +338,7 @@ Politikayı değiştirirsen gist'i de aynı şekilde güncelle (bağlantı deği
       YouTube (normal + Shorts + tam ekran), gömülü bir oynatıcı, popup, ayarlar sayfası
 - [ ] Tarayıcı dili İngilizceyken de denedin (Chrome'u `--lang=en` ile başlatarak);
       ilk kurulumda karşılama sayfası açıldı
-- [ ] Yeni bir metin eklediysen `_locales/tr` ve `_locales/en` dosyalarının ikisine de ekledin
+- [ ] Yeni bir metin eklediysen `_locales` altındaki altı dilin hepsine ekledin
 - [ ] `paketle.ps1` ile zip yeniden oluşturuldu
 - [ ] Ekran görüntüleri güncel arayüzü gösteriyor
 - [ ] Geliştirici hesabı açıldı (tek seferlik kayıt ücreti var) ve iletişim e-postası doğrulandı

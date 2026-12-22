@@ -1,0 +1,586 @@
+{
+  "uzantiAdi": {
+    "message": "Pro Contrôle de Vitesse Vidéo"
+  },
+  "uzantiAciklamasi": {
+    "message": "Vitesse des vidéos, sauts et volume amplifié sur tous les sites : raccourcis personnalisables, vitesse mémorisée par site."
+  },
+  "dilKodu": {
+    "message": "fr"
+  },
+  "birimSn": {
+    "message": "$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimDk": {
+    "message": "$P1$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSa": {
+    "message": "$P1$ h",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSaDk": {
+    "message": "$P1$ h $P2$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yuzde": {
+    "message": "$P1$ %",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeAktif": {
+    "message": "⚡ Raccourcis activés"
+  },
+  "gostergeUyku": {
+    "message": "💤 Mode veille"
+  },
+  "gostergeIleri": {
+    "message": "⏩ +$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeGeri": {
+    "message": "⏪ −$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeSesYok": {
+    "message": "🔇 Impossible d'amplifier le son de cette vidéo"
+  },
+  "popupBaslik": {
+    "message": "⚡ Vitesse vidéo"
+  },
+  "siteAnahtariIpucu": {
+    "message": "Activer ou désactiver l'extension sur ce site"
+  },
+  "siteHizUnutIpucu": {
+    "message": "Oublier la vitesse enregistrée pour ce site ; la vitesse générale sera utilisée"
+  },
+  "unut": {
+    "message": "Oublier"
+  },
+  "yavaslat": {
+    "message": "Ralentir"
+  },
+  "hizlandir": {
+    "message": "Accélérer"
+  },
+  "sesIpucu": {
+    "message": "Amplifie le son des vidéos trop faibles jusqu'à 300 %. Revient à 100 % au rechargement de la page."
+  },
+  "videoAraniyor": {
+    "message": "Recherche d'une vidéo…"
+  },
+  "siteKapaliMesaji": {
+    "message": "🚫 L'extension est désactivée sur ce site"
+  },
+  "medyaYok": {
+    "message": "Aucune vidéo ni aucun lecteur audio dans cet onglet. Essayez de recharger la page."
+  },
+  "uykuModuMesaji": {
+    "message": "💤 Les raccourcis sont en mode veille"
+  },
+  "sesEtkilesim": {
+    "message": "🔇 Cliquez d'abord sur la page pour amplifier le son"
+  },
+  "sesKaynak": {
+    "message": "🔇 Cette vidéo vient d'un autre site, son volume ne peut pas être amplifié"
+  },
+  "siteKayitliHiz": {
+    "message": "Vitesse enregistrée du site : $P1$x",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBuAy": {
+    "message": "⏱️ Vous avez gagné $P1$ ce mois-ci en accélérant",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanToplamIpucu": {
+    "message": "Total : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBos": {
+    "message": "⏱️ Le temps gagné en accélérant s'affiche ici"
+  },
+  "destekNotuBaslik": {
+    "message": "🎉 Vous avez gagné $P1$ en accélérant !",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "destekNotuKahve": {
+    "message": "Si elle vous est utile, vous pouvez offrir un café au développeur."
+  },
+  "destekNotuKahvePuan": {
+    "message": "Si elle vous est utile, vous pouvez offrir un café au développeur ou la noter sur le store."
+  },
+  "destekOl": {
+    "message": "☕ Soutenir"
+  },
+  "puanVer": {
+    "message": "⭐ Noter"
+  },
+  "kapat": {
+    "message": "Fermer"
+  },
+  "ayarlarDugmesi": {
+    "message": "⚙️ Paramètres"
+  },
+  "ayarlarSayfaBasligi": {
+    "message": "Paramètres – Pro Contrôle de Vitesse Vidéo"
+  },
+  "ayarlarBaslik": {
+    "message": "Paramètres"
+  },
+  "ayarlarAltBaslik": {
+    "message": "Pro Contrôle de Vitesse Vidéo · les modifications sont enregistrées aussitôt"
+  },
+  "kisayollarBaslik": {
+    "message": "⌨️ Raccourcis"
+  },
+  "kisayollarAciklama": {
+    "message": "Cliquez sur une case et appuyez sur une combinaison de touches. Appuyez sur Retour arrière pour désactiver un raccourci. Les raccourcis ne fonctionnent que si la page contient une vidéo et que vous n'êtes pas en train d'écrire dans un champ de texte."
+  },
+  "kisayolSifirla": {
+    "message": "Revenir à 1x"
+  },
+  "kisayolTercih": {
+    "message": "Passer à la vitesse préférée / revenir"
+  },
+  "kisayolTercihKisa": {
+    "message": "Vitesse préférée"
+  },
+  "kisayolIleri": {
+    "message": "Avancer"
+  },
+  "kisayolGeri": {
+    "message": "Reculer"
+  },
+  "kisayolAcKapa": {
+    "message": "Activer / désactiver les raccourcis (mode veille)"
+  },
+  "kisayolAcKapaKisa": {
+    "message": "Activer / désactiver"
+  },
+  "kisayolPip": {
+    "message": "Image dans l'image (PiP)"
+  },
+  "kisayolPipKisa": {
+    "message": "Image dans l'image"
+  },
+  "kisayolDongu": {
+    "message": "Boucle A-B (A, B, arrêt)"
+  },
+  "kisayolDonguKisa": {
+    "message": "Boucle A-B"
+  },
+  "gostergePip": {
+    "message": "🖼️ Image dans l'image"
+  },
+  "gostergePipKapandi": {
+    "message": "🖼️ Image dans l'image fermée"
+  },
+  "gostergePipTikla": {
+    "message": "⚠️ Cliquez d'abord sur la vidéo pour utiliser l'image dans l'image"
+  },
+  "gostergePipEngelli": {
+    "message": "⚠️ L'image dans l'image est bloquée sur cette page"
+  },
+  "gostergeDonguA": {
+    "message": "🅰️ A : $P1$ · appuyez encore pour B",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeDongu": {
+    "message": "🔁 $P1$ – $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "gostergeDonguKapali": {
+    "message": "🔁 Boucle désactivée"
+  },
+  "gostergeSarmaYok": {
+    "message": "⚠️ Les sauts et la boucle ne fonctionnent pas sur ce site"
+  },
+  "sesKoruma": {
+    "message": "🔇 Cette vidéo est protégée contre la copie, son volume ne peut pas être amplifié"
+  },
+  "hizKaydiriciEtiket": {
+    "message": "Vitesse de lecture"
+  },
+  "sesKaydiriciEtiket": {
+    "message": "Amplification du volume"
+  },
+  "tekerlek": {
+    "message": "Maj + molette de la souris"
+  },
+  "tekerlekAciklama": {
+    "message": "accélère / ralentit"
+  },
+  "hizBaslik": {
+    "message": "⚡ Vitesse"
+  },
+  "adimEtiket": {
+    "message": "Pas de vitesse"
+  },
+  "adimAciklama": {
+    "message": "Variation de la vitesse à chaque appui (0.1 maximum en dessous de 1x)"
+  },
+  "tercihHizEtiket": {
+    "message": "Vitesse préférée (x)"
+  },
+  "sarmaEtiket": {
+    "message": "Durée du saut (s)"
+  },
+  "sonHizEtiket": {
+    "message": "Mémoriser la dernière vitesse"
+  },
+  "sonHizAciklama": {
+    "message": "Les nouvelles vidéos démarrent à la dernière vitesse utilisée"
+  },
+  "siteBazliEtiket": {
+    "message": "Vitesse distincte par site"
+  },
+  "siteBazliAciklama": {
+    "message": "Si désactivé, une seule vitesse est utilisée sur tous les sites"
+  },
+  "varsayilanDugme": {
+    "message": "Réinitialiser les raccourcis et la vitesse"
+  },
+  "zamanBaslik": {
+    "message": "⏱️ Temps gagné"
+  },
+  "zamanAciklama": {
+    "message": "Temps gagné en regardant à plus de 1x. Les aperçus sans son ne comptent pas. Enregistré uniquement sur cet ordinateur."
+  },
+  "buAy": {
+    "message": "Ce mois-ci"
+  },
+  "toplam": {
+    "message": "Total"
+  },
+  "sayaciSifirla": {
+    "message": "Remettre à zéro"
+  },
+  "destekAciklama": {
+    "message": "Cette extension est gratuite, sans publicité et ne collecte aucune donnée. Si elle vous est utile, vous pouvez soutenir le développeur en lui offrant un café."
+  },
+  "puanVerUzun": {
+    "message": "⭐ Noter sur le store"
+  },
+  "siteHizlariBaslik": {
+    "message": "📌 Vitesses par site"
+  },
+  "siteHizlariAciklama": {
+    "message": "Vitesses mémorisées pour chaque site. Conservées sur cet ordinateur, non synchronisées."
+  },
+  "tumunuUnut": {
+    "message": "Tout oublier"
+  },
+  "kapaliBaslik": {
+    "message": "🚫 Sites désactivés"
+  },
+  "kapaliAciklama": {
+    "message": "Sur ces sites, l'extension ne touche ni aux raccourcis, ni à la molette, ni à la vitesse des vidéos."
+  },
+  "kapaliGirdi": {
+    "message": "exemple.com ou une adresse complète"
+  },
+  "ekle": {
+    "message": "Ajouter"
+  },
+  "yedekBaslik": {
+    "message": "💾 Sauvegarder / Restaurer"
+  },
+  "yedekAciklama": {
+    "message": "Téléchargez tous les paramètres, les sites désactivés et les vitesses des sites et des chaînes dans un fichier JSON, ou restaurez-les. La restauration remplace les paramètres actuels ; les vitesses sont fusionnées avec celles existantes."
+  },
+  "yedegiIndir": {
+    "message": "Télécharger la sauvegarde"
+  },
+  "yedekSec": {
+    "message": "Choisir un fichier"
+  },
+  "kaydedilemedi": {
+    "message": "⚠️ Échec de l'enregistrement : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kaydedildi": {
+    "message": "✅ Enregistré"
+  },
+  "kisayolCakisma": {
+    "message": "⚠️ $P1$ est déjà utilisé pour « $P2$ »",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "varsayilanOnay": {
+    "message": "Réinitialiser les raccourcis et les paramètres de vitesse ?\nLes vitesses par site et les sites désactivés ne changeront pas."
+  },
+  "kisayolPlaceholder": {
+    "message": "Désactivé · cliquez et appuyez"
+  },
+  "siteHizYok": {
+    "message": "Aucune vitesse enregistrée pour l'instant."
+  },
+  "siteHizUnutKisa": {
+    "message": "Oublier la vitesse de ce site"
+  },
+  "siteUnutuldu": {
+    "message": "🗑️ Vitesse oubliée : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kapaliYok": {
+    "message": "Aucun site désactivé."
+  },
+  "yenidenAc": {
+    "message": "Réactiver sur ce site"
+  },
+  "tumunuUnutOnay": {
+    "message": "Oublier les vitesses enregistrées de tous les sites ($P1$) ?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tumuUnutuldu": {
+    "message": "🗑️ Toutes les vitesses par site ont été oubliées"
+  },
+  "gecersizSite": {
+    "message": "⚠️ Saisissez un site valide (ex. : exemple.com)"
+  },
+  "zatenListede": {
+    "message": "$P1$ est déjà dans la liste",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sayacSifirlaOnay": {
+    "message": "Remettre à zéro le compteur de temps gagné ? Cette action est irréversible."
+  },
+  "sayacSifirlandi": {
+    "message": "🗑️ Compteur remis à zéro"
+  },
+  "yedekIndirildi": {
+    "message": "✅ Sauvegarde téléchargée (vitesses de sites et de chaînes : $P1$ ; sites désactivés : $P2$).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yedekDegil": {
+    "message": "Ce fichier n'est pas une sauvegarde de Pro Contrôle de Vitesse Vidéo."
+  },
+  "yedekYeni": {
+    "message": "Cette sauvegarde provient d'une version plus récente de l'extension. Mettez d'abord l'extension à jour."
+  },
+  "dosyaBuyuk": {
+    "message": "Le fichier est trop volumineux (plus de 1 Mo) pour être une sauvegarde."
+  },
+  "jsonDegil": {
+    "message": "Impossible de lire le fichier : ce n'est pas un JSON valide."
+  },
+  "geriYukleOnay": {
+    "message": "Restaurer « $P1$ » ?\n\n• Paramètres qui remplaceront les actuels : $P2$\n• Vitesses de sites et de chaînes à fusionner avec celles existantes : $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "geriYuklemeIptal": {
+    "message": "Restauration annulée."
+  },
+  "geriYuklendi": {
+    "message": "✅ Restauration terminée. Paramètres : $P1$ ; vitesses de sites et de chaînes : $P2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "atlananlar": {
+    "message": "Ignorés car non valides : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hosgeldinSayfaBasligi": {
+    "message": "Bienvenue – Pro Contrôle de Vitesse Vidéo"
+  },
+  "hosgeldinBaslik": {
+    "message": "Tout est prêt ! 🎉"
+  },
+  "hosgeldinAltBaslik": {
+    "message": "Vous pouvez maintenant contrôler la vitesse des vidéos au clavier sur tous les sites."
+  },
+  "hosgeldinKisayollar": {
+    "message": "⌨️ Vos raccourcis"
+  },
+  "hosgeldinKisayolNotu": {
+    "message": "Ouvrez une vidéo et essayez-les. Les raccourcis sont inactifs quand vous écrivez dans un champ de texte, ils ne vous gêneront donc pas."
+  },
+  "hosgeldinDeneBaslik": {
+    "message": "🎬 Essayez ici"
+  },
+  "hosgeldinDeneAciklama": {
+    "message": "Utilisez vos raccourcis sur cette page ou les boutons pour les tester. Le même indicateur s'affiche sur les vraies vidéos."
+  },
+  "demoBaslik": {
+    "message": "Vidéo d'exemple"
+  },
+  "demoHiz": {
+    "message": "Vitesse"
+  },
+  "hosgeldinIpuclariBaslik": {
+    "message": "💡 Astuces"
+  },
+  "hosgeldinIpucu1": {
+    "message": "Épinglez l'extension : cliquez sur l'icône en forme de puzzle dans la barre d'outils, puis sur 📌. L'icône affiche la vitesse de l'onglet."
+  },
+  "hosgeldinIpucu2": {
+    "message": "Chaque site mémorise sa propre vitesse, par exemple YouTube à 1.75x et un site de cours à 1.25x. Sur YouTube, vous pouvez aussi donner à une chaîne sa propre vitesse depuis la fenêtre de l'extension."
+  },
+  "hosgeldinIpucu4": {
+    "message": "Le raccourci d'image dans l'image place la vidéo dans une petite fenêtre toujours visible, et la boucle A-B répète un passage autant que vous voulez (pratique pour apprendre une langue ou un instrument)."
+  },
+  "hosgeldinIpucu3": {
+    "message": "Fonctionne aussi avec les vidéos intégrées et les lecteurs audio des sites de podcasts."
+  },
+  "hosgeldinIzinBaslik": {
+    "message": "🔒 Pourquoi Chrome dit-il qu'elle peut « lire et modifier toutes vos données sur tous les sites Web » ?"
+  },
+  "hosgeldinIzinAciklama": {
+    "message": "Une vidéo peut se trouver sur n'importe quel site : l'extension doit donc s'exécuter sur toutes les pages, et Chrome affiche alors cet avertissement. L'extension ne touche qu'à la vitesse, à la position et au volume des éléments vidéo et audio. Sur YouTube, elle lit aussi le nom de la chaîne, pour les vitesses par chaîne. Vos paramètres restent dans votre navigateur ; l'extension ne se connecte à aucun serveur."
+  },
+  "hosgeldinAyarlar": {
+    "message": "⚙️ Modifier les raccourcis"
+  },
+  "hosgeldinBitti": {
+    "message": "Compris"
+  },
+  "kanalEtiket": {
+    "message": "📺 Vitesse de la chaîne : $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kanalIpucu": {
+    "message": "Si activé, les vidéos de cette chaîne ont leur propre vitesse ; sinon, la vitesse générale de YouTube s'applique"
+  },
+  "kalan": {
+    "message": "⏳ Il reste $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kalanKazanc": {
+    "message": "⏳ Il reste $P1$ à cette vitesse, $P2$ de gagné",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "kanalHizlariBaslik": {
+    "message": "📺 Vitesses par chaîne YouTube"
+  },
+  "kanalHizlariAciklama": {
+    "message": "Chaînes ayant leur propre vitesse. Ajoutez-en une avec l'interrupteur de chaîne dans la fenêtre de l'extension pendant une vidéo. Enregistré uniquement sur cet ordinateur."
+  },
+  "kanalHizYok": {
+    "message": "Aucune chaîne n'a encore sa propre vitesse."
+  },
+  "kanalHizUnut": {
+    "message": "Oublier la vitesse de cette chaîne"
+  }
+}

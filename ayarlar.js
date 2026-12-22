@@ -30,6 +30,7 @@ const ISARET_KUTULARI = {
 
 let ayarlar = { ...VARSAYILAN_AYARLAR };
 let siteHizlari = {};
+let kanalHizlari = {};
 
 // ================= BİLDİRİM =================
 let bildirimZamanlayici = null;
@@ -185,6 +186,18 @@ function siteHizlariniCiz() {
     }));
 }
 
+function kanalHizlariniCiz() {
+  listeCiz(document.getElementById('kanalHizListesi'),
+    Object.keys(kanalHizlari).sort((a, b) => kanalHizlari[a].ad.localeCompare(kanalHizlari[b].ad)),
+    t('kanalHizYok'),
+    anahtar => siteSatiri(kanalHizlari[anahtar].ad, `${kanalHizlari[anahtar].hiz}x`, t('kanalHizUnut'), () => {
+      const { ad } = kanalHizlari[anahtar];
+      const yeni = { ...kanalHizlari };
+      delete yeni[anahtar];
+      chrome.storage.local.set({ kanalHizlari: yeni }, () => bildir(t('siteUnutuldu', ad)));
+    }));
+}
+
 function kapaliSiteleriCiz() {
   listeCiz(document.getElementById('kapaliSiteListesi'), [...ayarlar.kapaliSiteler].sort(),
     t('kapaliYok'),
@@ -291,6 +304,10 @@ chrome.storage.onChanged.addListener((degisiklikler, alan) => {
     siteHizlari = degisiklikler.siteHizlari.newValue || {};
     siteHizlariniCiz();
   }
+  if (alan === 'local' && degisiklikler.kanalHizlari) {
+    kanalHizlari = degisiklikler.kanalHizlari.newValue || {};
+    kanalHizlariniCiz();
+  }
   if (alan === 'local' && degisiklikler.zamanIstatistigi) {
     zamanIstatistigi = degisiklikler.zamanIstatistigi.newValue || { ...BOS_ZAMAN_ISTATISTIGI };
     zamaniCiz();
@@ -305,9 +322,11 @@ chrome.storage.onChanged.addListener((degisiklikler, alan) => {
 
 // ================= AÇILIŞ =================
 chrome.storage.sync.get(VARSAYILAN_AYARLAR, (yuklenen) => {
-  chrome.storage.local.get({ siteHizlari: {}, zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
+  chrome.storage.local.get({ siteHizlari: {}, kanalHizlari: {}, zamanIstatistigi: BOS_ZAMAN_ISTATISTIGI }, (yerel) => {
     ayarlar = yuklenen;
     siteHizlari = yerel.siteHizlari;
+    kanalHizlari = yerel.kanalHizlari;
+    kanalHizlariniCiz();
     zamanIstatistigi = yerel.zamanIstatistigi;
     zamaniCiz();
     formuDoldur();

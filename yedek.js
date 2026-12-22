@@ -14,14 +14,15 @@ function sonucGoster(metin, hata = false) {
 // ================= DIŞA AKTAR =================
 document.getElementById('disaAktarBtn').addEventListener('click', () => {
   chrome.storage.sync.get(VARSAYILAN_AYARLAR, (ayarlar) => {
-    chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    chrome.storage.local.get({ siteHizlari: {}, kanalHizlari: {} }, (yerel) => {
       const yedek = {
         bicim: YEDEK_BICIMI,
         surum: YEDEK_SURUMU,
         eklentiSurumu: chrome.runtime.getManifest().version,
         tarih: new Date().toISOString(),
         ayarlar,
-        siteHizlari: yerel.siteHizlari
+        siteHizlari: yerel.siteHizlari,
+        kanalHizlari: yerel.kanalHizlari
       };
 
       const dosya = new Blob([JSON.stringify(yedek, null, 2)], { type: 'application/json' });
@@ -31,7 +32,7 @@ document.getElementById('disaAktarBtn').addEventListener('click', () => {
       baglanti.click();
       setTimeout(() => URL.revokeObjectURL(baglanti.href), 1000);
 
-      const siteSayisi = Object.keys(yerel.siteHizlari).length;
+      const siteSayisi = Object.keys(yerel.siteHizlari).length + Object.keys(yerel.kanalHizlari).length;
       sonucGoster(t('yedekIndirildi', siteSayisi, ayarlar.kapaliSiteler.length));
     });
   });
@@ -90,7 +91,19 @@ function yedegiDogrula(veri) {
     }
   }
 
-  return { ayarlar, siteHizlari, atlananlar };
+  // Eski sürümlerin yedeklerinde bulunmaz
+  const kanalHizlari = {};
+  const gelenKanallar = (veri.kanalHizlari && typeof veri.kanalHizlari === 'object') ? veri.kanalHizlari : {};
+  for (const [yol, kayit] of Object.entries(gelenKanallar)) {
+    const anahtar = kanalAnahtari(yol);
+    const sayi = Number(kayit && kayit.hiz);
+    if (anahtar && Number.isFinite(sayi) && sayi >= 0.1 && sayi <= 16) {
+      const ad = typeof kayit.ad === 'string' && kayit.ad.trim() ? kayit.ad.trim().slice(0, 100) : anahtar.slice(1);
+      kanalHizlari[anahtar] = { hiz: Math.round(sayi * 100) / 100, ad };
+    }
+  }
+
+  return { ayarlar, siteHizlari, kanalHizlari, atlananlar };
 }
 
 
@@ -110,7 +123,7 @@ document.getElementById('dosyaGirdisi').addEventListener('change', async (e) => 
   }
 
   const ayarSayisi = Object.keys(sonuc.ayarlar).length;
-  const siteSayisi = Object.keys(sonuc.siteHizlari).length;
+  const siteSayisi = Object.keys(sonuc.siteHizlari).length + Object.keys(sonuc.kanalHizlari).length;
   const onay = confirm(t('geriYukleOnay', dosya.name, ayarSayisi, siteSayisi));
   if (!onay) {
     sonucGoster(t('geriYuklemeIptal'));
@@ -118,9 +131,12 @@ document.getElementById('dosyaGirdisi').addEventListener('change', async (e) => 
   }
 
   chrome.storage.sync.set(sonuc.ayarlar, () => {
-    chrome.storage.local.get({ siteHizlari: {} }, (yerel) => {
+    chrome.storage.local.get({ siteHizlari: {}, kanalHizlari: {} }, (yerel) => {
       const birlesik = { ...yerel.siteHizlari, ...sonuc.siteHizlari };
-      chrome.storage.local.set({ siteHizlari: birlesik }, () => {
+      chrome.storage.local.set({
+        siteHizlari: birlesik,
+        kanalHizlari: { ...yerel.kanalHizlari, ...sonuc.kanalHizlari }
+      }, () => {
         let metin = t('geriYuklendi', ayarSayisi, siteSayisi);
         if (sonuc.atlananlar.length > 0) {
           metin += `\n${t('atlananlar', sonuc.atlananlar.join(', '))}`;

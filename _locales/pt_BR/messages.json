@@ -1,0 +1,586 @@
+{
+  "uzantiAdi": {
+    "message": "Pro Controle de Velocidade de Vídeo"
+  },
+  "uzantiAciklamasi": {
+    "message": "Velocidade de vídeo, saltos e mais volume em qualquer site: atalhos personalizáveis e velocidade salva por site."
+  },
+  "dilKodu": {
+    "message": "pt-BR"
+  },
+  "birimSn": {
+    "message": "$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimDk": {
+    "message": "$P1$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSa": {
+    "message": "$P1$ h",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "birimSaDk": {
+    "message": "$P1$ h $P2$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yuzde": {
+    "message": "$P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeAktif": {
+    "message": "⚡ Atalhos ativados"
+  },
+  "gostergeUyku": {
+    "message": "💤 Modo de espera"
+  },
+  "gostergeIleri": {
+    "message": "⏩ +$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeGeri": {
+    "message": "⏪ −$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeSesYok": {
+    "message": "🔇 Não é possível aumentar o volume deste vídeo"
+  },
+  "popupBaslik": {
+    "message": "⚡ Velocidade do vídeo"
+  },
+  "siteAnahtariIpucu": {
+    "message": "Ativar ou desativar a extensão neste site"
+  },
+  "siteHizUnutIpucu": {
+    "message": "Esquecer a velocidade salva deste site; a velocidade geral será usada"
+  },
+  "unut": {
+    "message": "Esquecer"
+  },
+  "yavaslat": {
+    "message": "Mais devagar"
+  },
+  "hizlandir": {
+    "message": "Mais rápido"
+  },
+  "sesIpucu": {
+    "message": "Aumenta o volume de vídeos baixos em até 300%. Volta a 100% quando a página é recarregada."
+  },
+  "videoAraniyor": {
+    "message": "Procurando um vídeo…"
+  },
+  "siteKapaliMesaji": {
+    "message": "🚫 A extensão está desativada neste site"
+  },
+  "medyaYok": {
+    "message": "Nenhum vídeo ou áudio encontrado nesta aba. Tente recarregar a página."
+  },
+  "uykuModuMesaji": {
+    "message": "💤 Os atalhos estão em modo de espera"
+  },
+  "sesEtkilesim": {
+    "message": "🔇 Clique na página antes de aumentar o volume"
+  },
+  "sesKaynak": {
+    "message": "🔇 Este vídeo vem de outro site, por isso não é possível aumentar o volume"
+  },
+  "siteKayitliHiz": {
+    "message": "Velocidade salva deste site: $P1$x",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBuAy": {
+    "message": "⏱️ Você economizou $P1$ este mês acelerando vídeos",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanToplamIpucu": {
+    "message": "Total: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "zamanBos": {
+    "message": "⏱️ O tempo que você economiza acelerando aparece aqui"
+  },
+  "destekNotuBaslik": {
+    "message": "🎉 Você economizou $P1$ acelerando vídeos!",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "destekNotuKahve": {
+    "message": "Se ela ajuda você, que tal pagar um café para o desenvolvedor?"
+  },
+  "destekNotuKahvePuan": {
+    "message": "Se ela ajuda você, que tal pagar um café para o desenvolvedor ou avaliá-la na loja?"
+  },
+  "destekOl": {
+    "message": "☕ Apoiar"
+  },
+  "puanVer": {
+    "message": "⭐ Avaliar"
+  },
+  "kapat": {
+    "message": "Fechar"
+  },
+  "ayarlarDugmesi": {
+    "message": "⚙️ Configurações"
+  },
+  "ayarlarSayfaBasligi": {
+    "message": "Configurações – Pro Controle de Velocidade de Vídeo"
+  },
+  "ayarlarBaslik": {
+    "message": "Configurações"
+  },
+  "ayarlarAltBaslik": {
+    "message": "Pro Controle de Velocidade de Vídeo · as alterações são salvas na hora"
+  },
+  "kisayollarBaslik": {
+    "message": "⌨️ Atalhos"
+  },
+  "kisayollarAciklama": {
+    "message": "Clique em uma caixa e pressione uma combinação de teclas. Pressione Backspace para desativar um atalho. Os atalhos só funcionam quando a página tem um vídeo e você não está digitando em uma caixa de texto."
+  },
+  "kisayolSifirla": {
+    "message": "Voltar para 1x"
+  },
+  "kisayolTercih": {
+    "message": "Ir para a velocidade preferida / voltar"
+  },
+  "kisayolTercihKisa": {
+    "message": "Velocidade preferida"
+  },
+  "kisayolIleri": {
+    "message": "Avançar"
+  },
+  "kisayolGeri": {
+    "message": "Retroceder"
+  },
+  "kisayolAcKapa": {
+    "message": "Ativar / desativar atalhos (modo de espera)"
+  },
+  "kisayolAcKapaKisa": {
+    "message": "Ativar / desativar"
+  },
+  "kisayolPip": {
+    "message": "Picture-in-picture (PiP)"
+  },
+  "kisayolPipKisa": {
+    "message": "Picture-in-picture"
+  },
+  "kisayolDongu": {
+    "message": "Loop A-B (A, B, desligar)"
+  },
+  "kisayolDonguKisa": {
+    "message": "Loop A-B"
+  },
+  "gostergePip": {
+    "message": "🖼️ Picture-in-picture"
+  },
+  "gostergePipKapandi": {
+    "message": "🖼️ Picture-in-picture fechado"
+  },
+  "gostergePipTikla": {
+    "message": "⚠️ Clique no vídeo antes de usar o picture-in-picture"
+  },
+  "gostergePipEngelli": {
+    "message": "⚠️ O picture-in-picture está bloqueado nesta página"
+  },
+  "gostergeDonguA": {
+    "message": "🅰️ A: $P1$ · pressione de novo para B",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gostergeDongu": {
+    "message": "🔁 $P1$ – $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "gostergeDonguKapali": {
+    "message": "🔁 Loop desligado"
+  },
+  "gostergeSarmaYok": {
+    "message": "⚠️ Saltos e loop não funcionam neste site"
+  },
+  "sesKoruma": {
+    "message": "🔇 Este vídeo é protegido contra cópia, por isso não é possível aumentar o volume"
+  },
+  "hizKaydiriciEtiket": {
+    "message": "Velocidade de reprodução"
+  },
+  "sesKaydiriciEtiket": {
+    "message": "Aumento de volume"
+  },
+  "tekerlek": {
+    "message": "Shift + roda do mouse"
+  },
+  "tekerlekAciklama": {
+    "message": "acelera / desacelera"
+  },
+  "hizBaslik": {
+    "message": "⚡ Velocidade"
+  },
+  "adimEtiket": {
+    "message": "Passo da velocidade"
+  },
+  "adimAciklama": {
+    "message": "Quanto a velocidade muda a cada toque (no máximo 0.1 abaixo de 1x)"
+  },
+  "tercihHizEtiket": {
+    "message": "Velocidade preferida (x)"
+  },
+  "sarmaEtiket": {
+    "message": "Duração do salto (s)"
+  },
+  "sonHizEtiket": {
+    "message": "Lembrar a última velocidade"
+  },
+  "sonHizAciklama": {
+    "message": "Novos vídeos começam na última velocidade usada"
+  },
+  "siteBazliEtiket": {
+    "message": "Velocidade separada por site"
+  },
+  "siteBazliAciklama": {
+    "message": "Quando desativado, uma só velocidade é usada em todos os sites"
+  },
+  "varsayilanDugme": {
+    "message": "Restaurar atalhos e configurações de velocidade"
+  },
+  "zamanBaslik": {
+    "message": "⏱️ Tempo economizado"
+  },
+  "zamanAciklama": {
+    "message": "Tempo economizado assistindo acima de 1x. Prévias sem som não contam. Fica salvo apenas neste computador."
+  },
+  "buAy": {
+    "message": "Este mês"
+  },
+  "toplam": {
+    "message": "Total"
+  },
+  "sayaciSifirla": {
+    "message": "Zerar contador"
+  },
+  "destekAciklama": {
+    "message": "Esta extensão é gratuita, sem anúncios e não coleta dados. Se ela ajuda você, apoie o desenvolvedor pagando um café."
+  },
+  "puanVerUzun": {
+    "message": "⭐ Avaliar na loja"
+  },
+  "siteHizlariBaslik": {
+    "message": "📌 Velocidades por site"
+  },
+  "siteHizlariAciklama": {
+    "message": "Velocidades lembradas para cada site. Ficam neste computador e não são sincronizadas."
+  },
+  "tumunuUnut": {
+    "message": "Esquecer todas"
+  },
+  "kapaliBaslik": {
+    "message": "🚫 Sites desativados"
+  },
+  "kapaliAciklama": {
+    "message": "Nestes sites a extensão não mexe nos atalhos, na roda do mouse nem na velocidade do vídeo."
+  },
+  "kapaliGirdi": {
+    "message": "exemplo.com ou um endereço completo"
+  },
+  "ekle": {
+    "message": "Adicionar"
+  },
+  "yedekBaslik": {
+    "message": "💾 Backup e restauração"
+  },
+  "yedekAciklama": {
+    "message": "Baixe todas as configurações, os sites desativados e as velocidades de sites e canais em um arquivo JSON, ou restaure-os. A restauração substitui as configurações atuais; as velocidades são combinadas com as existentes."
+  },
+  "yedegiIndir": {
+    "message": "Baixar backup"
+  },
+  "yedekSec": {
+    "message": "Escolher arquivo de backup"
+  },
+  "kaydedilemedi": {
+    "message": "⚠️ Não foi possível salvar: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kaydedildi": {
+    "message": "✅ Salvo"
+  },
+  "kisayolCakisma": {
+    "message": "⚠️ $P1$ já é usado para \"$P2$\"",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "varsayilanOnay": {
+    "message": "Restaurar os atalhos e as configurações de velocidade?\nAs velocidades por site e os sites desativados não mudam."
+  },
+  "kisayolPlaceholder": {
+    "message": "Desativado · clique e pressione uma tecla"
+  },
+  "siteHizYok": {
+    "message": "Nenhuma velocidade salva ainda."
+  },
+  "siteHizUnutKisa": {
+    "message": "Esquecer a velocidade deste site"
+  },
+  "siteUnutuldu": {
+    "message": "🗑️ Velocidade esquecida: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kapaliYok": {
+    "message": "Nenhum site desativado."
+  },
+  "yenidenAc": {
+    "message": "Ativar novamente neste site"
+  },
+  "tumunuUnutOnay": {
+    "message": "Esquecer as velocidades salvas de todos os sites ($P1$)?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tumuUnutuldu": {
+    "message": "🗑️ Todas as velocidades por site foram esquecidas"
+  },
+  "gecersizSite": {
+    "message": "⚠️ Digite um site válido (ex.: exemplo.com)"
+  },
+  "zatenListede": {
+    "message": "$P1$ já está na lista",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sayacSifirlaOnay": {
+    "message": "Zerar o contador de tempo economizado? Isso não pode ser desfeito."
+  },
+  "sayacSifirlandi": {
+    "message": "🗑️ Contador zerado"
+  },
+  "yedekIndirildi": {
+    "message": "✅ Backup baixado (velocidades de sites e canais: $P1$; sites desativados: $P2$).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "yedekDegil": {
+    "message": "Este arquivo não é um backup do Pro Controle de Velocidade de Vídeo."
+  },
+  "yedekYeni": {
+    "message": "Este backup foi feito com uma versão mais nova da extensão. Atualize a extensão primeiro."
+  },
+  "dosyaBuyuk": {
+    "message": "O arquivo é grande demais (mais de 1 MB); não pode ser um backup."
+  },
+  "jsonDegil": {
+    "message": "Não foi possível ler o arquivo: não é um JSON válido."
+  },
+  "geriYukleOnay": {
+    "message": "Restaurar \"$P1$\"?\n\n• Configurações que substituirão as atuais: $P2$\n• Velocidades de sites e canais que serão combinadas com as existentes: $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "geriYuklemeIptal": {
+    "message": "Restauração cancelada."
+  },
+  "geriYuklendi": {
+    "message": "✅ Restaurado. Configurações: $P1$; velocidades de sites e canais: $P2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "atlananlar": {
+    "message": "Ignorados por serem inválidos: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hosgeldinSayfaBasligi": {
+    "message": "Boas-vindas – Pro Controle de Velocidade de Vídeo"
+  },
+  "hosgeldinBaslik": {
+    "message": "Tudo pronto! 🎉"
+  },
+  "hosgeldinAltBaslik": {
+    "message": "Agora você pode controlar a velocidade dos vídeos pelo teclado em qualquer site."
+  },
+  "hosgeldinKisayollar": {
+    "message": "⌨️ Seus atalhos"
+  },
+  "hosgeldinKisayolNotu": {
+    "message": "Abra um vídeo e experimente. Os atalhos não funcionam enquanto você digita em uma caixa de texto, então não atrapalham."
+  },
+  "hosgeldinDeneBaslik": {
+    "message": "🎬 Experimente aqui"
+  },
+  "hosgeldinDeneAciklama": {
+    "message": "Pressione seus atalhos nesta página ou use os botões para testar. O mesmo indicador aparece nos vídeos de verdade."
+  },
+  "demoBaslik": {
+    "message": "Vídeo de exemplo"
+  },
+  "demoHiz": {
+    "message": "Velocidade"
+  },
+  "hosgeldinIpuclariBaslik": {
+    "message": "💡 Dicas"
+  },
+  "hosgeldinIpucu1": {
+    "message": "Fixe a extensão: clique no ícone de quebra-cabeça da barra e pressione 📌. O ícone mostra a velocidade da aba."
+  },
+  "hosgeldinIpucu2": {
+    "message": "Cada site lembra a própria velocidade: por exemplo, YouTube a 1.75x e um site de cursos a 1.25x. No YouTube você também pode dar a um canal a própria velocidade na janela da extensão."
+  },
+  "hosgeldinIpucu4": {
+    "message": "Use o atalho de picture-in-picture para colocar o vídeo em uma janelinha sempre visível, e o loop A-B para repetir um trecho várias vezes (ótimo para aprender um idioma ou um instrumento)."
+  },
+  "hosgeldinIpucu3": {
+    "message": "Também funciona com vídeos incorporados e players de áudio em sites de podcast."
+  },
+  "hosgeldinIzinBaslik": {
+    "message": "🔒 Por que o Chrome diz que ela pode \"ler e alterar todos os seus dados em todos os sites\"?"
+  },
+  "hosgeldinIzinAciklama": {
+    "message": "Vídeos podem estar em qualquer site, então a extensão precisa rodar em todas as páginas, e o Chrome mostra esse aviso nesses casos. A extensão só mexe na velocidade, na posição e no volume dos elementos de vídeo e áudio. No YouTube ela também lê o nome do canal, para as velocidades por canal. Suas configurações ficam no seu navegador; a extensão não se conecta a nenhum servidor."
+  },
+  "hosgeldinAyarlar": {
+    "message": "⚙️ Alterar atalhos"
+  },
+  "hosgeldinBitti": {
+    "message": "Entendi"
+  },
+  "kanalEtiket": {
+    "message": "📺 Velocidade do canal: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kanalIpucu": {
+    "message": "Quando ativado, os vídeos deste canal usam a própria velocidade; quando desativado, a velocidade geral do YouTube"
+  },
+  "kalan": {
+    "message": "⏳ Faltam $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "kalanKazanc": {
+    "message": "⏳ Faltam $P1$ nesta velocidade; você economiza $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "kanalHizlariBaslik": {
+    "message": "📺 Velocidades por canal do YouTube"
+  },
+  "kanalHizlariAciklama": {
+    "message": "Canais com a própria velocidade. Adicione um com o botão do canal na janela da extensão enquanto assiste a um vídeo. Ficam salvos apenas neste computador."
+  },
+  "kanalHizYok": {
+    "message": "Nenhum canal com velocidade própria ainda."
+  },
+  "kanalHizUnut": {
+    "message": "Esquecer a velocidade deste canal"
+  }
+}
